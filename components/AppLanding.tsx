@@ -62,14 +62,11 @@ export default function AppLanding() {
         </div>
 
         <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-          Fitness, for all.
+          Support for prediabetes care
         </p>
         <h1 className="font-display text-5xl sm:text-6xl mb-4">Get the Phool Gobhi app</h1>
-        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto mb-3">
-          Book pay-per-session gym access, check in by QR, and track your streak — all from your phone.
-        </p>
-        <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
-          ₹20 credited to your wallet on sign-up. No membership. No shame.
+        <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto mb-8">
+          Log Indian meals and strength workouts, then compare your baseline and follow-up HbA1c results over 90 days.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
@@ -88,8 +85,8 @@ export default function AppLanding() {
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <Link href="/gyms" className="btn-primary inline-block">
-            Browse gyms on the web
+          <Link href="/how-it-works" className="btn-primary inline-block">
+            See how it works
           </Link>
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-ghost inline-block">
             💬 WhatsApp us

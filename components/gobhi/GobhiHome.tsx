@@ -67,11 +67,11 @@ export default function GobhiHome({ androidUrl, iosUrl }: { androidUrl: string; 
         <button className="header-cta" id="get-app">Get the app <span aria-hidden="true">↓</span></button>
       </div>
     </header>
-    <h1 id="story-heading" className="sr-only" tabIndex={-1}>Hi, I am Gobhi. Your health and fitness expert. Let’s hit your goals, together.</h1>
-    <div className="sr-only"><p>Your training, daily habits and little wins, together with Phool Gobhi.</p><ul><li>Build a weekly plan that fits home, your gym, or wellbeing.</li><li>Ask Gobhi for a sample routine, review it and choose what to save.</li><li>See the same plan and completed habits in Today.</li><li>Find fitness buddies, chat with matches and share your personal records.</li><li>Explore the Map.</li><li>Log your water and food.</li><li>Record workout sets, reps and weights.</li><li>Look back at your history.</li><li>Celebrate your progress with Gobhi coins.</li></ul></div>
+    <h1 id="story-heading" className="sr-only" tabIndex={-1}>Track your HbA1c over 90 days</h1>
+    <p className="sr-only">Support your prediabetes care with a dated baseline report, Indian meal logs and strength workouts. Compare your follow-up result with your clinician.</p>
     <div className="world"><canvas id="story-canvas" role="img" aria-label="Follow Gobhi from a wave hello into an interactive day with the Phool Gobhi app. Scroll to explore, or use the app controls to try logging."/></div>
     <section className="scene-copy" id="scene-copy" aria-live="polite" hidden><p className="eyebrow" id="scene-kicker"/><h2 id="scene-heading" tabIndex={-1}/><p id="scene-description"/></section>
-    <div className="intro-caption" id="intro-caption"><span>GOOD HABITS. A LITTLE COMPANY.</span><button className="text-button" id="start-story">Come, take a look <span>↓</span></button></div>
+    <div className="intro-caption" id="intro-caption"><span>SUPPORT FOR PREDIABETES CARE</span><button className="text-button" id="start-story">See how it works <span>↓</span></button></div>
     <div className="story-controls">
     <nav className="phone-nav-targets" aria-label="App preview navigation">{['Home','Train','Map','Buddies','You'].map(tab=><button key={tab} data-phone-tab={tab} aria-label={`App preview: ${tab}`} hidden>{tab}</button>)}</nav>
     <button id="phone-water-row" className="demo-action phone-hotspot" aria-label="Open water log from Today" hidden/>
@@ -93,7 +93,7 @@ export default function GobhiHome({ androidUrl, iosUrl }: { androidUrl: string; 
     <div className="scroll-hint" id="scroll-hint"><i/><span>SCROLL TO FOLLOW GOBHI</span></div>
     <div className="scroll-story" id="story-track">{journeyChapters.slice(0, -1).map(id => <div key={id} id={id}/>)}
       <div id="join">
-    <div className="join-panel" id="join-panel" hidden><p className="eyebrow">YOUR GOALS. YOUR PEOPLE. YOUR EVERYDAY.</p><h2 id="join-heading" tabIndex={-1}>Let’s get<br/><span>going.</span></h2><p>Your goals, habits and fitness buddies.<br/>A little better, together with Phool Gobhi.</p>
+    <div className="join-panel" id="join-panel" hidden><h2 id="join-heading" tabIndex={-1}>Start with an<br/><span>HbA1c baseline.</span></h2><p>Log Indian meals and strength workouts. Compare dated HbA1c results around Day 90 with your clinician.</p>
       <StoreLinks androidUrl={androidUrl} iosUrl={iosUrl} primary/>
       <button className="replay text-button" id="replay">Say hi again <span>↺</span></button><SiteLinks/>
     </div>
@@ -113,7 +113,7 @@ export default function GobhiHome({ androidUrl, iosUrl }: { androidUrl: string; 
     </div>
     <div className="no-webgl-message">
       <Image src="/gobhi/gobhi.png" width={100} height={100} alt="Gobhi, your fitness buddy"/>
-      <h2 tabIndex={-1}>A little better,<br/>together.</h2><p>Your water, food, workouts and little wins. Bring your everyday together with Phool Gobhi.</p>
+      <h2 tabIndex={-1}>Track your HbA1c<br/>over 90 days.</h2><p>Log Indian meals and strength workouts, then compare your dated results with your clinician.</p>
       <StoreLinks androidUrl={androidUrl} iosUrl={iosUrl}/>
       <button className="text-button" onClick={() => location.reload()}>Meet Gobhi in 3D <span>↻</span></button>
       <SiteLinks/>
