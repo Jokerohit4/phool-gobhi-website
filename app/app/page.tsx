@@ -7,7 +7,7 @@ const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL ?? '';
 export const metadata: Metadata = {
   title: 'Get the Phool Gobhi App',
   description:
-    'Download the Phool Gobhi app — pay-per-session gym access in Gurugram. Book sessions, check in by QR, and skip the membership.',
+    'Track Indian meals and strength workouts and compare dated HbA1c results over 90 days with the Phool Gobhi app.',
   alternates: { canonical: '/app' },
   robots: { index: false, follow: false },
 };
