@@ -18,7 +18,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'how-to-start-your-fitness-journey-in-gurugram',
     title: 'How to Start Your Fitness Journey in Gurugram',
-    excerpt: 'A beginner-friendly guide to picking a gym, trying it out, and actually sticking with it — without signing anything for a year first.',
+    excerpt: 'Choose a Gurugram gym, build a strength routine, and track the workouts you can fit into your week.',
     category: 'Fitness Tips',
     date: 'July 20, 2026',
     author: 'Rohitashwa Singh',
@@ -40,7 +40,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Try Before You Commit',
         paragraphs: [
           'This is where most gym-hunting advice falls apart in India: it assumes you can freely sample a few gyms before choosing. In practice, most gyms only sell monthly or annual memberships, so "trying" one means paying for a full month whether you go three times or thirty.',
-          'Pay-per-session platforms (Phool Gobhi being one of them, since we’re obviously biased) exist specifically to close that gap — you book and pay for a single visit, see how the equipment, crowd, and trainers feel, and decide from there. No sunk cost if it’s not a fit.',
+          'Metabolic Strength Access gives you one ₹2,000/month membership across participating Gurugram gyms. Look for a gym you can reach comfortably and an opening that fits your week.',
         ],
       },
       {
@@ -53,15 +53,15 @@ export const blogPosts: BlogPost[] = [
         heading: 'Your First Week Checklist',
         paragraphs: [
           'Book one session, not five. Show up with a simple plan — even "20 minutes cardio, 20 minutes machines" is enough for day one. Don’t chase soreness; consistency beats intensity in week one. And don’t judge the whole experience off a single bad session — try the same gym at a different time before writing it off.',
-          'Once you’ve found a place that actually fits your schedule and workout style, browsing verified gyms near you on Phool Gobhi is a good next step — no membership required to get started, just book a session and go.',
+          'Log your workouts and usual Indian meals as you get started. If you are tracking HbA1c, save a dated baseline to compare with a follow-up around Day 90.',
         ],
       },
     ],
   },
   {
     slug: 'flexible-gym-memberships-why-they-work',
-    title: 'Flexible Gym Memberships: Why They Work',
-    excerpt: 'The case against 12-month gym contracts — and what actually happens when you switch to paying per session instead.',
+    title: 'Build a Strength Routine with a Flexible Gym Membership',
+    excerpt: 'How a monthly network membership can fit around work, travel, and changing schedules.',
     category: 'Lifestyle',
     date: 'July 17, 2026',
     author: 'Rohitashwa Singh',
@@ -81,20 +81,20 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Life Doesn’t Move in 12-Month Blocks',
         paragraphs: [
-          'Work travel, a new job across town, an injury that benches you for six weeks, moving apartments, a busy quarter — none of these care what your membership contract says. A flexible pay-per-session model just means your fitness spending matches your actual life, instead of the other way around.',
+          'Work travel, a new job across town, or a busy quarter can change when and where you train. Choose a membership you can review as your routine changes.',
         ],
       },
       {
-        heading: 'What "Pay Per Session" Actually Means in Practice',
+        heading: 'How Metabolic Strength Access Works',
         paragraphs: [
-          'It’s exactly what it sounds like: you book a specific session at a specific gym, pay for that visit, and that’s it. No auto-renewal, no annual lock-in, no fee for the months you don’t go. If your schedule changes next month, nothing carries over that you need to "use up."',
+          'Phool Gobhi’s ₹2,000/month network membership covers eligible visits at participating Gurugram gyms during your 30-day term. Check availability and book in the app. You can choose whether to renew.',
         ],
       },
       {
-        heading: 'When a Membership Still Makes Sense',
+        heading: 'Pick a Schedule You Can Keep',
         paragraphs: [
-          'To be fair to memberships: if you already know exactly which gym you’ll use, at exactly what frequency, for the foreseeable future, a membership can work out cheaper per visit. The problem is most people don’t actually know that going in — which is exactly why starting with single sessions, and only switching to a longer plan once your routine is genuinely stable, is the lower-risk order to do things in.',
-          'If you’re at the "figuring it out" stage, that’s what pay-per-session booking on Phool Gobhi is built for.',
+          'Pick a participating gym near home and see which network options are near work. Note the days you actually train before deciding whether to renew.',
+          'If you are also tracking prediabetes, 30-day and 90-day Metabolic Guidance can help you plan meal and workout habits between dated HbA1c readings.',
         ],
       },
     ],
@@ -175,7 +175,7 @@ export const blogPosts: BlogPost[] = [
         heading: 'Simple Post-Workout Meals and Snacks',
         paragraphs: [
           'You don’t need imported supplements to get this right. Paneer or eggs with a roti, a banana with peanut butter, sprouts chaat, dal with rice, buttermilk with roasted chana, or a basic whey shake if you’re short on time — any of these cover protein and carbs without much planning.',
-          'Fuel the session properly, and we’ll handle making the booking part easy — browse gyms near you on Phool Gobhi whenever you’re ready for the next one.',
+          'Log the Indian meals you already eat alongside your strength workouts so you can review your routine over time.',
         ],
       },
     ],
@@ -207,15 +207,15 @@ export const blogPosts: BlogPost[] = [
         ],
       },
       {
-        heading: 'How Pay-Per-Session Can Actually Cost Less',
+        heading: 'Budget for the Routine You Want to Keep',
         paragraphs: [
-          'If you’re realistically going to train 2–3 times a week, paying per session often works out cheaper than an annual membership sized for someone going 5 times a week — because you’re only ever paying for the sessions you actually use, not a flat rate designed around best-case attendance.',
+          'If you want a gym, compare the total cost, travel time, and hours you can use. Metabolic Strength Access is ₹2,000/month across participating Gurugram gyms.',
         ],
       },
       {
         heading: 'Budgeting for Consistency Without Overspending',
         paragraphs: [
-          'A practical approach: start with free options to build the habit, add 1–2 paid sessions a week once you’re showing up consistently, and only consider a membership once you know your real frequency. That order avoids paying upfront for a routine you haven’t proven to yourself yet.',
+          'Start with a routine you can keep, then consider gym access once you know which days and locations suit you.',
         ],
       },
     ],
@@ -243,7 +243,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Lower the Barrier to Starting',
         paragraphs: [
-          'A lot of consistency problems are really just friction problems — a gym that’s inconveniently located, a membership that makes switching gyms feel wasteful, a plan that’s too rigid for a busy week. Being able to book a single session at whichever gym is actually convenient that day removes a surprising amount of the "I’ll go tomorrow" excuse.',
+          'Choose a gym near somewhere you already go. With network access you can look for participating gyms near home or work and book an available slot.',
         ],
       },
       {

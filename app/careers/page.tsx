@@ -191,7 +191,7 @@ export default function CareersPage() {
           >
             <p>
               We don&apos;t have a fixed list of open roles right now — we&apos;re a tiny team building the product,
-              gym network, and everything in between. If you&apos;re excited about pay-per-session fitness in India and
+              gym network, and everything in between. If you&apos;re excited about preventive metabolic health in India and
               think you can help us move faster (engineering, growth, operations, whatever you&apos;re good at), we want
               to hear from you.
             </p>

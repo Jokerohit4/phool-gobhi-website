@@ -85,7 +85,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="sticker !rounded-3xl bg-cream-100 dark:bg-gray-900 p-8 text-center mt-12">
           <h2 className="font-display text-2xl md:text-3xl mb-3">Ready to book a session?</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Browse gyms near you — no membership, just pay per session.
+            Explore Metabolic Strength Access across participating Gurugram gyms for ₹2,000/month.
           </p>
           <Link href="/gyms" className="btn-primary inline-block">
             Find a Gym 🥦

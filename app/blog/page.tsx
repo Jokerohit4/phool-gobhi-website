@@ -5,7 +5,7 @@ import { blogPosts } from '@/lib/blogPosts';
 
 export const metadata: Metadata = {
   title: 'Blog | Phool Gobhi',
-  description: 'Fitness tips, gym guides, nutrition basics, and budget-friendly workout advice for Gurugram — from the team building pay-per-session gym access.',
+  description: 'Practical guides to Indian meals, strength training, HbA1c tracking, and building a routine in Gurugram.',
   alternates: { canonical: '/blog' },
 };
 

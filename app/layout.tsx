@@ -46,17 +46,20 @@ const bebasNeue = Bebas_Neue({
   subsets: ['latin'],
 });
 
+const brandTitle = 'Phool Gobhi — Track Indian Meals, Strength Workouts & 90-Day HbA1c Trends';
+const brandDescription = 'Understand your metabolic health with Phool Gobhi. Log Indian meals and strength workouts, then compare dated HbA1c results over 90 days.';
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.phoolgobhi.com'),
-  title: 'Phool Gobhi — Your health and fitness expert',
-  description: 'Meet Gobhi. Bring your water, food, workouts, history and little wins together with Phool Gobhi, your everyday health and fitness expert.',
-  keywords: 'Phool Gobhi, fitness buddy, water logging, food journal, workout logging, fitness history, Gobhi coins, gym access',
+  title: brandTitle,
+  description: brandDescription,
+  keywords: 'Phool Gobhi, preventive metabolic health, Indian meal tracking, strength workout logging, prediabetes care, 90-day HbA1c trends, Gurugram gym membership',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Phool Gobhi — Your health and fitness expert',
-    description: 'Your training, daily habits and little wins. Meet Gobhi and bring your everyday together.',
+    title: brandTitle,
+    description: brandDescription,
     url: 'https://www.phoolgobhi.com',
     siteName: 'Phool Gobhi',
   },

@@ -27,8 +27,8 @@ export default function PrivacyPage() {
           <div className="card-premium p-6 space-y-3">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">1. Who we are</h2>
             <p>
-              Phool Gobhi (&quot;we&quot;, &quot;us&quot;) operates a marketplace that lets you book gym
-              sessions and memberships, and match with workout buddies. This policy explains what personal
+              Phool Gobhi (&quot;we&quot;, &quot;us&quot;) helps you track meals, workouts, and health records.
+              The platform also supports gym bookings, memberships, and workout buddies. This policy explains what personal
               data we collect, why we collect it, and the choices you have.
             </p>
           </div>
