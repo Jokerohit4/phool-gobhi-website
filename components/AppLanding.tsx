@@ -66,7 +66,7 @@ export default function AppLanding() {
         </p>
         <h1 className="font-display text-5xl sm:text-6xl mb-4">Get the Phool Gobhi app</h1>
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto mb-8">
-          Log Indian meals and strength workouts, then compare your baseline and follow-up HbA1c results over 90 days.
+          The veg that lifts. Log Indian meals and strength workouts, then compare your baseline and follow-up HbA1c results over 90 days.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">

@@ -51,7 +51,7 @@ export default function GobhiHome({ androidUrl, iosUrl }: { androidUrl: string; 
     <div className="story-progress" aria-hidden="true"><i/></div>
     <header className="masthead">
       <a className="brand" href="#hello" aria-label="Phool Gobhi home"><Image src="/gobhi/gobhi.png" width={42} height={42} alt="" priority/><span>phool<br/>gobhi</span></a>
-      <span className="edition" aria-hidden="true">BLOOD SUGAR HABITS, DAY BY DAY.</span>
+      <span className="edition" aria-hidden="true">90 DAYS. NO SUGAR-COATING.</span>
       <div className="masthead-actions">
         <details className="story-menu"><summary aria-label="Explore Phool Gobhi"><span aria-hidden="true">☰</span><span className="menu-label">Explore</span></summary><nav aria-label="Website">
           <p className="menu-heading">Take the tour</p>
@@ -93,7 +93,7 @@ export default function GobhiHome({ androidUrl, iosUrl }: { androidUrl: string; 
     <div className="scroll-hint" id="scroll-hint"><i/><span>SCROLL TO FOLLOW GOBHI</span></div>
     <div className="scroll-story" id="story-track">{journeyChapters.slice(0, -1).map(id => <div key={id} id={id}/>)}
       <div id="join">
-    <div className="join-panel" id="join-panel" hidden><h2 id="join-heading" tabIndex={-1}>Start with an<br/><span>HbA1c baseline.</span></h2><p>Living with prediabetes or diabetes? Log Indian meals and strength workouts. Compare dated HbA1c results around Day 90 with your clinician.</p>
+    <div className="join-panel" id="join-panel" hidden><h2 id="join-heading" tabIndex={-1}>Don’t leave your<br/><span>HbA1c on read.</span></h2><p>Living with prediabetes or diabetes? Start with a baseline, then log Indian meals and strength workouts. Compare dated HbA1c results around Day 90 with your clinician.</p>
       <StoreLinks androidUrl={androidUrl} iosUrl={iosUrl} primary/>
       <button className="replay text-button" id="replay">Say hi again <span>↺</span></button><SiteLinks/>
     </div>
@@ -107,7 +107,7 @@ export default function GobhiHome({ androidUrl, iosUrl }: { androidUrl: string; 
         audience="customer"
         minVisibleMs={0}
         mascotSize={88}
-        message="Gobhi’s warming up to track your first 90 days…"
+        message="Gobhi’s prepping your first 90 days. No sugar-coating."
         className="gobhi-loading-content"
       />
     </div>

@@ -23,22 +23,22 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 const STEPS = [
   {
     n: '01',
-    title: 'Add your Day-0 baseline',
+    title: 'Day 0: meet your number',
     body: 'Upload a recent HbA1c lab report to your health vault. Gobhi reads out the numbers and you check each one before it is saved, so nothing counts until you say so.',
   },
   {
     n: '02',
-    title: 'Log Indian meals, the easy way',
+    title: 'Thali in, data out',
     body: 'Snap a photo of your thali or pick a saved meal. Dal-chawal, roti-sabzi, whatever you actually ate. Connect Apple Health or Google Fit so activity and sleep come in without typing.',
   },
   {
     n: '03',
-    title: 'Build strength',
+    title: 'Lift. Log. Repeat.',
     body: 'Follow a strength routine at home or at a gym and log each session. In Gurugram, the gym network membership covers eligible visits at participating partner gyms.',
   },
   {
     n: '04',
-    title: 'Compare at Day 90',
+    title: 'Day 90: the follow-up',
     body: 'Around Day 90, add your follow-up HbA1c report. Gobhi lines it up against your baseline and your logs so you and your clinician can see what changed. The 90-day Metabolic Guidance plan includes your Day-90 HbA1c test. We do not diagnose or promise outcomes.',
   },
 ];
@@ -91,7 +91,7 @@ export default function HowItWorksPage() {
               Blood sugar habits for people with prediabetes or diabetes
             </p>
             <h1 className="font-display text-6xl md:text-7xl mb-4">
-              <PosterOutline>Day 0 to Day 90.</PosterOutline> <PosterFill color="terracotta">Gobhi keeps track.</PosterFill>
+              <PosterOutline>Day 0 to Day 90.</PosterOutline> <PosterFill color="terracotta">Gobhi keeps the receipts.</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
               Log Indian meals and strength workouts, and compare dated HbA1c results over 90 days.
