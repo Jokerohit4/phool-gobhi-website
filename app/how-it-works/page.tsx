@@ -23,23 +23,23 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 const STEPS = [
   {
     n: '01',
-    title: 'Tell Gobhi your goal',
-    body: 'Pick what you are working toward: fitness at home or at your gym, building better habits, or looking after your wellbeing. Gobhi builds a weekly plan that fits your routine, with room for rest.',
+    title: 'Add your Day-0 baseline',
+    body: 'Upload a recent HbA1c lab report to your health vault. Gobhi reads out the numbers and you check each one before it is saved, so nothing counts until you say so.',
   },
   {
     n: '02',
-    title: 'Log your day, the easy way',
-    body: 'Water, meals, workouts and more, each in a tap or two. Snap a photo of your food, and connect Apple Health or Google Fit so your activity and sleep can come in without typing. Every little log counts.',
+    title: 'Log Indian meals, the easy way',
+    body: 'Snap a photo of your thali or pick a saved meal. Dal-chawal, roti-sabzi, whatever you actually ate. Connect Apple Health or Google Fit so activity and sleep come in without typing.',
   },
   {
     n: '03',
-    title: 'Add your health records',
-    body: 'Upload your lab reports to your health vault. Gobhi reads out the numbers, and you check them before they are saved, so nothing counts until you say so.',
+    title: 'Build strength',
+    body: 'Follow a strength routine at home or at a gym and log each session. In Gurugram, the gym network membership covers eligible visits at participating partner gyms.',
   },
   {
     n: '04',
-    title: 'See how you are really doing',
-    body: 'Your health score, trends over time and a weekly recap show how things are changing, with context around each reading instead of one number on its own. Streaks, gym buddies and Gobhi coins keep you coming back.',
+    title: 'Compare at Day 90',
+    body: 'Around Day 90, add your follow-up HbA1c report. Gobhi lines it up against your baseline and your logs so you and your clinician can see what changed. The 90-day Metabolic Guidance plan includes your Day-90 HbA1c test. We do not diagnose or promise outcomes.',
   },
 ];
 
@@ -55,6 +55,11 @@ const CONTROL_CARDS = [
     body: 'Phool Gobhi does not diagnose conditions or estimate your odds of getting a disease. It helps you make everyday choices and organise your information for a conversation with your doctor.',
   },
   {
+    icon: '💊',
+    title: 'Check with your doctor first',
+    body: 'If you take diabetes medication or insulin, talk to your doctor before changing your meals or exercise. Phool Gobhi does not adjust medication or replace your doctor’s advice.',
+  },
+  {
     icon: '🤝',
     title: 'Better together',
     body: 'Find a gym buddy, chat with your matches and share your wins. Showing up is easier when someone is showing up with you.',
@@ -63,8 +68,8 @@ const CONTROL_CARDS = [
 
 const COMING_CARDS = [
   {
-    title: 'Useful early signals',
-    body: 'When something drifts from your usual pattern, a practical next step to consider that week.',
+    title: 'More blood markers',
+    body: 'Beyond HbA1c, we plan to bring lipid, liver and thyroid reports into the same vault, so your trends sit in one place.',
   },
   {
     title: 'Regular check-ins',
@@ -83,14 +88,14 @@ export default function HowItWorksPage() {
         <div className="container-custom max-w-3xl relative z-10">
           <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-              Preventive metabolic health for everyday life in India
+              Blood sugar habits for people with prediabetes or diabetes
             </p>
             <h1 className="font-display text-6xl md:text-7xl mb-4">
-              <PosterOutline>Set a goal.</PosterOutline> <PosterFill color="terracotta">Gobhi keeps track.</PosterFill>
+              <PosterOutline>Day 0 to Day 90.</PosterOutline> <PosterFill color="terracotta">Gobhi keeps track.</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
               Log Indian meals and strength workouts, and compare dated HbA1c results over 90 days.
-              Explore 30-day or 90-day Metabolic Guidance in the app.
+              Add 90-day Metabolic Guidance in the app: launch price ₹13,000 (list price ₹20,000), with your Day-90 HbA1c test included.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/#join" className="btn-primary inline-block">
@@ -146,7 +151,7 @@ export default function HowItWorksPage() {
               Built to be <span className="gradient-text">trusted</span>
             </h2>
           </motion.div>
-          <div className="grid sm:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 gap-6">
             {CONTROL_CARDS.map((card, i) => (
               <motion.div
                 key={card.title}
@@ -205,9 +210,9 @@ export default function HowItWorksPage() {
       <section className="section-padding">
         <div className="container-custom max-w-3xl">
           <motion.div {...fadeUp} className="sticker !rounded-3xl bg-cream-100 dark:bg-gray-900 p-10 text-center">
-            <h2 className="font-display text-3xl md:text-4xl mb-3">Your first little win starts with a tap</h2>
+            <h2 className="font-display text-3xl md:text-4xl mb-3">Start with Day 0</h2>
             <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
-              Meet Gobhi, set a goal and log your first glass of water. It takes about a minute.
+              Add your baseline report and log your first meal. Then check back at Day 90.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/#join" className="btn-primary inline-block">

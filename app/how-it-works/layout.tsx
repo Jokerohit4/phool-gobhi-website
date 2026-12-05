@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'How Phool Gobhi Works — Your Health Companion',
-  description: 'Set a goal, log your day, add your health records and see how you are really doing. How Phool Gobhi helps you build healthy habits and understand your health over time.',
+  title: 'How Phool Gobhi Works — Track Meals, Strength & HbA1c',
+  description: 'Add your Day-0 HbA1c baseline, log Indian meals and strength workouts, then compare your Day-90 result. Built for people with prediabetes or diabetes.',
   alternates: { canonical: '/how-it-works' },
 };
 
