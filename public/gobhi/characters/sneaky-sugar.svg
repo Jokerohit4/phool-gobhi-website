@@ -1,25 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 280" role="img" aria-label="Sneaky Sugar, a sugar cube hiding behind an ingredient label"><title>Sneaky Sugar, a sugar cube hiding behind an ingredient label</title><ellipse cx="120" cy="266" rx="70" ry="7" fill="#000" opacity=".12"/>
-<path d="M82 52 L98 38 L152 38 L166 52 Z" fill="#fff" stroke="#94A3B8" stroke-width="3" stroke-linejoin="round"/>
-<rect x="76" y="52" width="90" height="82" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
-<g fill="#BAE6FD"><circle cx="90" cy="120" r="2.5"/><circle cx="152" cy="64" r="2.5"/><circle cx="84" cy="70" r="2"/><circle cx="156" cy="118" r="2"/></g>
-<ellipse cx="120" cy="46" rx="50" ry="9" fill="#3B2A24"/>
-<path d="M90 46 Q90 20 120 20 Q150 20 150 46 Z" fill="#3B2A24"/>
-<rect x="91" y="34" width="58" height="7" fill="#FF6B4A"/>
-<circle cx="102" cy="86" r="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>
-<circle cx="140" cy="86" r="10" fill="#fff" stroke="#475569" stroke-width="2.5"/>
-<circle cx="107" cy="87" r="4.5" fill="#1F1410"/>
-<circle cx="145" cy="87" r="4.5" fill="#1F1410"/>
-<path d="M92 72 L112 77" stroke="#475569" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-<path d="M130 77 L150 72" stroke="#475569" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-<path d="M99 110 Q120 98 143 110 Q131 121 121 112 Q111 121 99 110 Z" fill="#3B2A24"/>
-<rect x="45" y="122" width="150" height="140" rx="10" fill="#FFFDF7" stroke="#1F2937" stroke-width="3"/>
-<circle cx="88" cy="124" r="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
-<circle cx="152" cy="124" r="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
-<text x="58" y="150" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1F2937">INGREDIENTS</text>
-<line x1="58" y1="156" x2="182" y2="156" stroke="#1F2937" stroke-width="1.5"/>
-<text x="58" y="173" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#374151">Wheat flour, edible oil,</text>
-<rect x="74" y="177" width="78" height="14" rx="3" fill="#FACC15" opacity=".7"/>
-<text x="58" y="188" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#374151">salt, maltodextrin,</text>
-<text x="58" y="205" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#374151">invert syrup, dextrose,</text>
-<text x="58" y="222" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#374151">emulsifier (471).</text>
-<text x="58" y="247" font-family="Arial, Helvetica, sans-serif" font-size="9" font-style="italic" fill="#6B7280">Read the label.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300" role="img" aria-label="Sneaky Sugar, a sugar cube hiding behind an ingredient label"><title>Sneaky Sugar, a sugar cube hiding behind an ingredient label</title><ellipse cx="120" cy="290" rx="80" ry="9" fill="#3A1D12" opacity=".12"/>
+<defs><clipPath id="snkClip"><rect x="68" y="66" width="104" height="96" rx="20"/></clipPath></defs>
+<rect x="68" y="66" width="104" height="96" rx="20" fill="#EAF6FF"/>
+<rect x="140" y="60" width="40" height="110" fill="#CFE8FA" clip-path="url(#snkClip)"/>
+<rect x="76" y="76" width="10" height="56" rx="5" fill="#fff"/>
+<g fill="#9CCBEE"><circle cx="88" cy="148" r="3"/><circle cx="154" cy="82" r="3"/><circle cx="152" cy="146" r="2.5"/><circle cx="160" cy="114" r="2"/></g>
+<rect x="68" y="66" width="104" height="96" rx="20" fill="none" stroke="#3A1D12" stroke-width="6"/>
+<path d="M86 66 Q86 28 120 28 Q154 28 154 66 Z" fill="#4A2F26" stroke="#3A1D12" stroke-width="6" stroke-linejoin="round"/>
+<path d="M87 58 L153 58 L154 66 L86 66 Z" fill="#FF6A3D"/>
+<ellipse cx="120" cy="68" rx="58" ry="11" fill="#4A2F26" stroke="#3A1D12" stroke-width="6"/>
+<ellipse cx="102" cy="104" rx="13" ry="14" fill="#fff" stroke="#3A1D12" stroke-width="4"/>
+<ellipse cx="138" cy="104" rx="13" ry="14" fill="#fff" stroke="#3A1D12" stroke-width="4"/>
+<circle cx="108" cy="105" r="6" fill="#3A1D12"/><circle cx="144" cy="105" r="6" fill="#3A1D12"/>
+<circle cx="110" cy="102" r="2" fill="#fff"/><circle cx="146" cy="102" r="2" fill="#fff"/>
+<path d="M88 86 L114 94" stroke="#3A1D12" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M126 94 L152 86" stroke="#3A1D12" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M94 130 Q108 114 120 126 Q132 114 146 130 Q132 140 120 132 Q108 140 94 130 Z" fill="#4A2F26" stroke="#3A1D12" stroke-width="3" stroke-linejoin="round"/>
+<path d="M108 146 Q120 154 134 144" stroke="#3A1D12" stroke-width="5" stroke-linecap="round" fill="none"/>
+<rect x="42" y="152" width="156" height="138" rx="14" fill="#FFFDF7" stroke="#3A1D12" stroke-width="6"/>
+<circle cx="84" cy="154" r="11" fill="#fff" stroke="#3A1D12" stroke-width="5"/>
+<circle cx="156" cy="154" r="11" fill="#fff" stroke="#3A1D12" stroke-width="5"/>
+<text x="58" y="188" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1" fill="#3A1D12">INGREDIENTS</text>
+<rect x="58" y="195" width="124" height="3" rx="1.5" fill="#CBD5E1"/>
+<rect x="58" y="208" width="104" height="8" rx="4" fill="#DDE2E8"/>
+<rect x="58" y="222" width="120" height="8" rx="4" fill="#DDE2E8"/>
+<rect x="54" y="238" width="132" height="24" rx="7" fill="#FFD84D"/>
+<text x="62" y="255" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#3A1D12">maltodextrin</text>
+<rect x="58" y="270" width="84" height="8" rx="4" fill="#DDE2E8"/></svg>
