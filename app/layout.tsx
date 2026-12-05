@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.phoolgobhi.com'),
   title: brandTitle,
   description: brandDescription,
-  keywords: 'Phool Gobhi, preventive metabolic health, Indian meal tracking, strength workout logging, prediabetes care, 90-day HbA1c trends, Gurugram gym membership',
+  keywords: 'Phool Gobhi, prediabetes, diabetes lifestyle tracking India, HbA1c tracker, Indian meal tracking for diabetes, strength workout logging, 90-day HbA1c trends, Gurugram gym membership',
   alternates: {
     canonical: '/',
   },
