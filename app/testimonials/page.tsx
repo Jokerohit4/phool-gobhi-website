@@ -4,7 +4,7 @@ import ReviewForm from '@/components/testimonials/ReviewForm';
 
 export const metadata: Metadata = {
   title: 'What Users Say About Us — Phool Gobhi',
-  description: 'Real reviews from Phool Gobhi customers about pay-per-session gym access in Gurugram.',
+  description: 'Read reviews from people using Phool Gobhi and its partner gyms in Gurugram.',
   alternates: { canonical: '/testimonials' },
 };
 

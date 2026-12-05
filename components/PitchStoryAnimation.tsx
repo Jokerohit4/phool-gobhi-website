@@ -39,7 +39,7 @@ export default function PitchStoryAnimation() {
       { t0: 9, t1: 16, sub: 'Life happens. You stop. The money keeps going.' },
       { t0: 16, t1: 21, sub: 'You paid for a year of guilt.' },
       { t0: 21, t1: 26, sub: "The gym's model? Built for people not to come." },
-      { t0: 26, t1: 30, sub: 'Pay only when you show up. That’s Phool Gobhi.' },
+      { t0: 26, t1: 30, sub: 'Train with one network membership across participating Gurugram gyms.' },
     ];
 
     // ── Audio ────────────────────────────────────────────
@@ -272,7 +272,7 @@ export default function PitchStoryAnimation() {
       ctx!.fillStyle = BRT; ctx!.font = 'bold 11px monospace'; ctx!.textAlign = 'center';
       ctx!.fillText('Phool Gobhi', cx, ry + 56);
       ctx!.fillStyle = DIM; ctx!.font = '8px monospace';
-      ctx!.fillText('Pay-per-Session Fitness', cx, ry + 70);
+      ctx!.fillText('Metabolic Health', cx, ry + 70);
       ctx!.strokeStyle = BDR; ctx!.lineWidth = 1;
       ctx!.beginPath(); ctx!.moveTo(rx + 7, ry + 80); ctx!.lineTo(rx + w - 7, ry + 80); ctx!.stroke();
       rr(rx + 10, ry + 90, w - 20, 52, 4, BDR);
@@ -281,10 +281,10 @@ export default function PitchStoryAnimation() {
       ctx!.fillStyle = DIM; ctx!.font = '8px monospace';
       ctx!.fillText('09:00 AM · 1 slot available', cx, ry + 120);
       ctx!.fillStyle = GLD; ctx!.font = 'bold 9px monospace';
-      ctx!.fillText('₹299 / session', cx, ry + 134);
+      ctx!.fillText('Included with membership', cx, ry + 134);
       rr(cx - 44, ry + 155, 88, 26, 4, GRN);
       ctx!.fillStyle = TXT; ctx!.font = 'bold 10px monospace';
-      ctx!.fillText('Book Session', cx, ry + 173);
+      ctx!.fillText('Book Visit', cx, ry + 173);
       ctx!.restore();
     }
 
@@ -451,7 +451,7 @@ export default function PitchStoryAnimation() {
       ctx!.fillStyle = BRT; ctx!.font = 'bold 26px monospace'; ctx!.textAlign = 'center';
       ctx!.fillText('Phool Gobhi', W / 2, 42);
       ctx!.fillStyle = DIM; ctx!.font = '11px monospace';
-      ctx!.fillText('The pay-per-session gym marketplace', W / 2, 62);
+      ctx!.fillText('Indian meals, strength workouts and HbA1c tracking', W / 2, 62);
       ctx!.globalAlpha = 1;
 
       drawPhone(W / 2, 235, ease(prog(t, 0.1, 0.5)));
@@ -478,7 +478,7 @@ export default function PitchStoryAnimation() {
 
       ctx!.globalAlpha = ease(prog(t, 0.84, 1));
       ctx!.fillStyle = BRT; ctx!.font = 'bold 13px monospace'; ctx!.textAlign = 'center';
-      ctx!.fillText('No lock-in. No guilt. Just fitness.', W / 2, 440);
+      ctx!.fillText('Metabolic Strength Access · ₹2,000/month in Gurugram', W / 2, 440);
       ctx!.globalAlpha = 1;
     }
 
@@ -623,7 +623,7 @@ export default function PitchStoryAnimation() {
           {'⛶'}
         </button>
         <p ref={subTextRef} className="flex-1 text-xs sm:text-sm italic text-gray-400 min-h-[1.2em]">
-          A 30-second animated story about why gym memberships are broken.
+          A 30-second story about getting back to strength training with Metabolic Strength Access.
         </p>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-800">

@@ -54,7 +54,7 @@ export default function Footer() {
               </span>
             </motion.div>
             <p className="text-sm leading-relaxed font-medium text-gray-600 dark:text-gray-500">
-              Your health and fitness expert, for goals, habits and little wins. No shame about skipping leg day. Gobhi remembers, but he doesn&apos;t judge. (He judges a little.)
+              Track Indian meals, strength workouts and dated HbA1c results in one place.
             </p>
           </motion.div>
 

@@ -175,7 +175,7 @@ export default function PitchDeckContent() {
             <ul className="space-y-4 text-gray-700 dark:text-gray-300">
               {[
                 <><strong className="text-gray-900 dark:text-white">The mission:</strong> close the gap between India&apos;s national fitness goal and the 49.4% of adults who are physically inactive.</>,
-                <><strong className="text-gray-900 dark:text-white">The first move:</strong> remove the #1 barrier — rigid, upfront memberships — with pay-per-session gym access.</>,
+                <><strong className="text-gray-900 dark:text-white">The first move:</strong> help people track Indian meals, strength workouts, and dated HbA1c results over 90 days.</>,
                 <><strong className="text-gray-900 dark:text-white">Built:</strong> MVP live end-to-end — customer + partner apps, payments, booking, check-in.</>,
                 <><strong className="text-gray-900 dark:text-white">Validated:</strong> 30 Gurugram gyms surveyed directly — 9 ready to onboard now, 14 more interested pending an MVP demo.</>,
                 <><strong className="text-gray-900 dark:text-white">Launching:</strong> August 1, 2026 — Delhi NCR.</>,
@@ -197,10 +197,10 @@ export default function PitchDeckContent() {
           <motion.div {...fadeUp}>
             <Eyebrow>Executive Summary</Eyebrow>
             <h2 className="text-3xl sm:text-4xl font-display mb-6">
-              A flexible fitness marketplace — <span className="gradient-text">and a first step.</span>
+              Preventive metabolic health <span className="gradient-text">for India.</span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-              Phool Gobhi is a flexible fitness marketplace that lets users discover and access gyms and fitness centers in their locality without the hassle of long-term memberships. Users pay per session, explore different workout styles, and build a fitness habit without a financial leap of faith.
+              Phool Gobhi connects everyday habits with dated blood report results. Members in Gurugram can build a strength routine through Metabolic Strength Access, a ₹2,000/month network membership. Eligible customers can choose 30-day or 90-day Metabolic Guidance.
             </p>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed">
               As the previous sections show, this is our first move in a larger mission: closing the gap between India&apos;s national fitness ambitions and the reality that nearly half its adults don&apos;t move enough. We are seeking pre-seed investment to scale an MVP that is already built, onboard partner gyms already validated through direct outreach, and build traction through a focused Delhi NCR launch on{' '}
@@ -235,7 +235,7 @@ export default function PitchDeckContent() {
           <motion.div {...fadeUp}>
             <Eyebrow>Our Approach</Eyebrow>
             <h2 className="text-3xl sm:text-4xl font-display mb-4">
-              Book a gym session the way you&apos;d book <span className="gradient-text">a cab.</span>
+              Build a strength routine with <span className="gradient-text">one network membership.</span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 mb-8">
               The previous sections laid out the problem in full — inactivity, dropout, and a government-proven appetite with nowhere to land. Here&apos;s our answer, dramatized in 30 seconds:
@@ -247,14 +247,14 @@ export default function PitchDeckContent() {
           <motion.div {...fadeUp} className="grid sm:grid-cols-2 gap-4">
             <Card title="Aggregated Access">
               <ul className="space-y-2">
-                <li>— Discover nearby gyms with transparent, pay-per-session pricing</li>
-                <li>— Instant, real-time slot booking — no lock-in, no upfront leap of faith</li>
+                <li>— Find participating Gurugram gyms through Metabolic Strength Access</li>
+                <li>— Book available slots at participating gyms in the app</li>
               </ul>
             </Card>
             <Card title="Aligned Incentives">
               <ul className="space-y-2">
                 <li>— Gyms earn from idle off-peak capacity instead of losing it</li>
-                <li>— Users pay only for sessions they actually attend</li>
+                <li>— Members get access across the network for ₹2,000/month</li>
               </ul>
             </Card>
           </motion.div>
@@ -324,7 +324,7 @@ export default function PitchDeckContent() {
               <strong className="text-emerald-600 dark:text-emerald-400">77% of gyms surveyed showed real interest</strong> — driven by the promise of new footfall and a digital presence most don&apos;t currently have.
             </p>
             <div className="grid sm:grid-cols-2 gap-4">
-              <Card title="Customer Signal">In parallel customer conversations, response has been close to unanimous — the flexibility and independence of pay-per-session access resonates immediately, with no meaningful pushback on the model.</Card>
+              <Card title="Customer Offer">Track Indian meals, strength workouts, and HbA1c readings alongside access to participating Gurugram gyms.</Card>
               <Card title="Product Readiness">MVP is built and live end-to-end — customer + partner Android apps, Razorpay-powered wallet payments, gym discovery, slot booking, and QR check-in, on a backend already deployed on Google Cloud Run.</Card>
             </div>
           </motion.div>
@@ -427,7 +427,7 @@ export default function PitchDeckContent() {
               Multiple lines, <span className="gradient-text">one core loop.</span>
             </h2>
             <div className="grid sm:grid-cols-2 gap-4">
-              <Card title="Core">Platform commission per session (5–20%), depending on the booking cycle.</Card>
+              <Card title="Core">Metabolic Strength Access at ₹2,000/month, with optional 30-day and 90-day Metabolic Guidance.</Card>
               <Card title="Add-on">Subscription revenue for priority features and bundled sessions.</Card>
               <Card title="Ecosystem">Sponsored listings and local brand integrations.</Card>
               <Card title="Future">Corporate wellness partnerships.</Card>

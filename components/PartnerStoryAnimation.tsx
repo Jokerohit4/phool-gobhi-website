@@ -10,10 +10,10 @@ interface Scene {
 
 const SCENES: Scene[] = [
   { t0: 0, t1: 3.2, sub: 'Your gym has empty hours every single day.' },
-  { t0: 3.2, t1: 6.6, sub: 'Nearby, someone opens Phool Gobhi looking for one session — not a 12-month contract.' },
+  { t0: 3.2, t1: 6.6, sub: 'A Metabolic Strength Access member finds an available slot at your gym.' },
   { t0: 6.6, t1: 10.6, sub: 'They book, walk in, and scan a QR code to check in.' },
-  { t0: 10.6, t1: 14.6, sub: 'You keep 80% of every session — credited to your wallet automatically.' },
-  { t0: 14.6, t1: 18, sub: 'No listing fee. No monthly cost. Just more people walking through your door.' },
+  { t0: 10.6, t1: 14.6, sub: 'An eligible visit records a payout through your gym’s settlement channel.' },
+  { t0: 14.6, t1: 18, sub: 'Join Metabolic Strength Access and help members train regularly.' },
 ];
 const TOTAL = 18;
 
@@ -140,7 +140,7 @@ export default function PartnerStoryAnimation() {
       ctx!.fillStyle = DIM; ctx!.font = '8px monospace';
       ctx!.fillText('7:00 PM · 1 slot left', cx, topY + 36);
       ctx!.fillStyle = GLD; ctx!.font = 'bold 10px monospace';
-      ctx!.fillText('₹299 / session', cx, topY + 54);
+      ctx!.fillText('Network access', cx, topY + 54);
       rr(cx - 38, topY + 64, 76, 22, 4, GRN);
       ctx!.fillStyle = TXT; ctx!.font = 'bold 9px monospace';
       ctx!.fillText('Book Session', cx, topY + 79);
@@ -277,13 +277,13 @@ export default function PartnerStoryAnimation() {
       ctx!.globalAlpha = 1;
     }
 
-    // ── Scene 4: the payout split ─────────────────────────
+    // ── Scene 4: the two payout channels ──────────────────
     function s4(t: number) {
       drawBg();
       ctx!.textAlign = 'center';
       ctx!.globalAlpha = ease(prog(t, 0, 0.2));
       ctx!.fillStyle = DIM; ctx!.font = 'bold 11px monospace';
-      ctx!.fillText('SESSION COMPLETE · ₹299', W / 2, 55);
+      ctx!.fillText('ELIGIBLE NETWORK VISIT', W / 2, 55);
       ctx!.globalAlpha = 1;
 
       drawCoin(W / 2, 110, 16, ease(prog(t, 0.1, 0.35)));
@@ -297,19 +297,19 @@ export default function PartnerStoryAnimation() {
       ctx!.beginPath(); ctx!.moveTo(W / 2, 130); ctx!.lineTo(520, 230); ctx!.stroke();
       ctx!.restore();
 
-      drawWallet(280, 300, ease(prog(t, 0.45, 0.7)), 'YOUR WALLET · 80%', '₹239');
+      drawWallet(280, 300, ease(prog(t, 0.45, 0.7)), 'PARTNER WALLET', '₹75');
       ctx!.save();
       ctx!.globalAlpha = ease(prog(t, 0.5, 0.75)) * 0.85;
       rr(520 - 55, 260, 110, 66, 6, BG2, TER, 1.5);
       ctx!.fillStyle = DIM; ctx!.font = '9px monospace';
-      ctx!.fillText('PLATFORM · 20%', 520, 288);
+      ctx!.fillText('BANK RECORD', 520, 288);
       ctx!.fillStyle = TER; ctx!.font = 'bold 15px monospace';
-      ctx!.fillText('₹60', 520, 312);
+      ctx!.fillText('₹75', 520, 312);
       ctx!.restore();
 
       ctx!.globalAlpha = ease(prog(t, 0.72, 1));
       ctx!.fillStyle = BRT; ctx!.font = 'bold 13px monospace';
-      ctx!.fillText('Credited automatically. No invoices to chase.', W / 2, 400);
+      ctx!.fillText('Standard rate shown. One channel applies per visit.', W / 2, 400);
       ctx!.globalAlpha = 1;
     }
 
@@ -337,10 +337,10 @@ export default function PartnerStoryAnimation() {
 
       ctx!.globalAlpha = ease(prog(t, 0.55, 0.85));
       ctx!.fillStyle = TXT; ctx!.font = 'bold 16px monospace';
-      ctx!.fillText('No listing fee. No monthly cost.', W / 2, 340);
+      ctx!.fillText('Metabolic Strength Access', W / 2, 340);
       ctx!.globalAlpha = ease(prog(t, 0.65, 0.95));
       ctx!.fillStyle = GLD; ctx!.font = 'bold 14px monospace';
-      ctx!.fillText('Just more people walking through your door.', W / 2, 365);
+      ctx!.fillText('Help members build a regular strength routine.', W / 2, 365);
       ctx!.globalAlpha = 1;
     }
 
@@ -437,7 +437,7 @@ export default function PartnerStoryAnimation() {
           {'⛶'}
         </button>
         <p ref={subTextRef} className="flex-1 text-xs sm:text-sm italic text-gray-400 min-h-[1.2em]">
-          An 18-second animated walkthrough of how a booking turns into money in your wallet.
+          An 18-second walkthrough of how a network visit is recorded for payout.
         </p>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gray-800">

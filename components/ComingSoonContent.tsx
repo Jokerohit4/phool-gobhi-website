@@ -15,7 +15,7 @@ export default function ComingSoonContent({ launchAt }: Props) {
         <span className="text-emerald-600 dark:text-emerald-400 font-semibold tracking-wide uppercase text-sm">Gurugram</span>
         <h1 className="font-display text-5xl sm:text-6xl text-stroke stroke-terracotta">Phool Gobhi is almost here</h1>
         <p className="text-lg text-gray-700 dark:text-gray-300 max-w-xl">
-          Pay-per-session gym access, no membership. We&apos;re opening the doors soon — bookings and gym listings unlock at launch.
+          Metabolic Strength Access brings strength training to participating Gurugram gyms through one ₹2,000/month network membership. Gym listings and bookings open at launch.
         </p>
       </div>
 

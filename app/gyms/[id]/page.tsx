@@ -49,13 +49,13 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     // Gateway unreachable / gym not found — fall back to generic metadata.
     return {
       title: 'Gym Details | Phool Gobhi',
-      description: 'Book a pay-per-session gym slot in Gurugram — no membership required.',
+      description: 'Explore gym facilities and learn about Metabolic Strength Access across participating Gurugram gyms.',
     };
   }
-  const title = `${gym.name} — Book a Session in ${gym.city} | Phool Gobhi`;
+  const title = `${gym.name} in ${gym.city} | Phool Gobhi`;
   const description = gym.description
     ? gym.description.slice(0, 155)
-    : `Book a pay-per-session slot at ${gym.name} in ${gym.city}. No membership, no long-term commitment — pay ₹${gym.sessionPrice} per session.`;
+    : `Explore facilities, training options, and booking details for ${gym.name} in ${gym.city}.`;
   return {
     title,
     description,

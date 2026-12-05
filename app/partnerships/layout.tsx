@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Partner Your Gym With Phool Gobhi',
-  description: 'List your gym on Phool Gobhi and fill empty session slots with pay-per-visit customers in Gurugram — no membership admin, just more footfall.',
+  description: 'Join Metabolic Strength Access, the Phool Gobhi network that connects Gurugram gyms with members building a strength routine.',
   alternates: { canonical: '/partnerships' },
 };
 

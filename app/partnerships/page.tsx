@@ -31,7 +31,7 @@ const STEPS = [
   {
     n: '02',
     title: 'Add your gym',
-    body: 'Photos, verification documents, amenities, and your own per-slot pricing. You decide what a session costs, not us.',
+    body: 'Add photos, verification documents, amenities, and the hours members can book.',
   },
   {
     n: '03',
@@ -41,25 +41,25 @@ const STEPS = [
   {
     n: '04',
     title: 'Get booked, get paid',
-    body: 'Customers nearby book open slots, check in by QR or geofenced self check-in, and your share lands in your wallet automatically.',
+    body: 'Network members book available slots. Verified check-ins are recorded for payout through your gym’s settlement channel.',
   },
 ];
 
 const MODEL_CARDS = [
   {
     icon: '💸',
-    title: 'One commission. That’s it.',
-    body: 'No listing fee, no monthly subscription, no setup cost. Phool Gobhi takes a single, transparent 20% commission per session — you keep 80% of every booking.',
+    title: 'One membership across the network',
+    body: 'Members pay ₹2,000/month for Metabolic Strength Access at participating Gurugram gyms.',
   },
   {
     icon: '👛',
-    title: 'Automatic, transparent payouts',
-    body: 'Every completed session credits your Phool Gobhi wallet in real time, already net of commission — no reconciling invoices. When you want it in your bank account, our team processes the payout.',
+    title: 'Payouts for eligible visits',
+    body: 'The standard network payout is ₹75 per eligible visit. Your gym’s agreed rate and settlement channel apply.',
   },
   {
     icon: '🎛️',
-    title: 'You set the price',
-    body: 'You control per-slot pricing in your dashboard — peak, off-peak, weekend, whatever fits your gym. We just bring you the customer.',
+    title: 'Manage your availability',
+    body: 'Set the bookable hours and capacity that fit your gym’s schedule.',
   },
   {
     icon: '🚪',
@@ -70,12 +70,12 @@ const MODEL_CARDS = [
 
 const FAQS = [
   {
-    q: 'How much does Phool Gobhi actually take?',
-    a: 'A flat 20% commission on the price of each completed session — you set that price, we don\'t mark it up. There is no separate listing fee or monthly charge on top of that.',
+    q: 'How much does my gym receive for a network visit?',
+    a: 'The standard rate is ₹75 per eligible network visit. Any agreed gym-specific payout rate takes precedence.',
   },
   {
     q: 'How and when do I get paid?',
-    a: "Your share of every completed session is credited to your Phool Gobhi wallet automatically, the moment the session closes out. You can watch that balance grow in real time from your partner dashboard. Payouts from wallet to your bank account are currently processed by our team on request — self-serve instant withdrawal is on our roadmap.",
+    a: 'Eligible QR check-ins can credit your partner wallet or record a bank settlement, depending on your setup. Manually verified attendance can settle at completion. Bank settlement entries record the amount owed for settlement by our team.',
   },
   {
     q: 'Is there a contract or minimum commitment?',
@@ -154,8 +154,8 @@ export default function PartnershipsPage() {
               <PosterOutline>Partner</PosterOutline> <PosterFill color="terracotta">With Gobhi</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-              Your gym already has empty hours every day. We fill them with customers who pay per session — you keep
-              running your gym exactly the way you already do.
+              Join Metabolic Strength Access and help Gurugram members build a regular strength routine.
+              Members can book at participating gyms through one network membership.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/partner/apply" className="btn-primary inline-block">
@@ -182,7 +182,7 @@ export default function PartnershipsPage() {
           <motion.div {...fadeUp} className="text-center mb-10">
             <Eyebrow>See It In 18 Seconds</Eyebrow>
             <h2 className="text-3xl sm:text-4xl font-display mb-3">
-              From <span className="gradient-text">empty slot</span> to <span className="gradient-text">wallet credit</span>
+              From <span className="gradient-text">member booking</span> to <span className="gradient-text">visit payout</span>
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
               This is the entire loop, start to finish — no fine print hiding in a PDF.

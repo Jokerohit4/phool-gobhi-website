@@ -200,8 +200,7 @@ export default function BookingConfirmClient({
       <ProfileCompletionGate>
         {status === 'needs-subscription' ? (
           <p className="text-sm text-amber-600 dark:text-amber-400">
-            This class is included with an active subscription at this gym, and doesn&apos;t have a pay-per-session
-            option. Purchase a subscription above to book it.
+            This class requires an active subscription at this gym. Purchase a subscription above to book it.
           </p>
         ) : status === 'needs-topup' ? (
           <div className="space-y-4">

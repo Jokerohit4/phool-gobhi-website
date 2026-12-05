@@ -28,8 +28,10 @@ export default function TermsPage() {
           <div className="card-premium p-6 space-y-3">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">1. What Phool Gobhi is</h2>
             <p>
-              Phool Gobhi (&quot;we&quot;, &quot;us&quot;, &quot;the platform&quot;) is a marketplace that connects
-              customers with independent, third-party gyms (&quot;partner gyms&quot;) for pay-per-session access.
+              Phool Gobhi (&quot;we&quot;, &quot;us&quot;, &quot;the platform&quot;) helps you track meals, workouts,
+              and dated blood report results for preventive wellness. When offered in the app, Metabolic Strength
+              Access is our ₹2,000/month network membership at participating Gurugram gyms. We also offer 30-day
+              and 90-day Metabolic Guidance plans for eligible customers.
               We are not a gym operator. Partner gyms are independently owned and operated businesses — we do not
               control, supervise, or take responsibility for the condition of their premises, equipment, staff, or
               instruction. Your use of any partner gym&apos;s facilities is at your own risk and subject to that
@@ -61,15 +63,16 @@ export default function TermsPage() {
           <div className="card-premium p-6 space-y-3">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">3. Wallet, payments &amp; refunds</h2>
             <p>
-              Sessions are paid for out of your Phool Gobhi wallet balance, which you top up via Razorpay in fixed
-              amounts. Wallet balances do not expire and carry forward, but are not currently redeemable for cash —
+              Separately charged bookings use your Phool Gobhi wallet balance, which you top up via Razorpay in
+              fixed amounts. Wallet balances do not expire and carry forward, but are not currently redeemable for cash —
               see our{' '}
               <Link href="/policies/cancellation" className="text-emerald-600 dark:text-emerald-400 underline">
                 Cancellation Policy
               </Link>{' '}
               for how much is refunded to your wallet when you cancel a session, and on what notice.
-              Subscriptions are purchased upfront from your wallet balance for a fixed period and do not
-              auto-renew — you choose to purchase again when a subscription ends.
+              Network memberships and Metabolic Guidance plans use direct Razorpay checkout. The app shows the
+              price, plan length, and applicable refund terms before payment. These plans renew only when you choose to
+              purchase another term. Existing gym-specific passes follow the terms shown when you purchased them.
             </p>
           </div>
 

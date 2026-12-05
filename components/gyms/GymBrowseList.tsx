@@ -56,7 +56,10 @@ export default function GymBrowseList() {
 
   return (
     <div className="section-padding container-custom">
-      <h1 className="text-3xl font-bold mb-6">Find a gym</h1>
+      <h1 className="text-3xl font-bold mb-2">Metabolic Strength Access</h1>
+      <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">
+        ₹2,000/month for strength training across participating Gurugram gyms. Check membership availability in the app.
+      </p>
       <input
         type="search"
         placeholder="Search by gym name or city…"

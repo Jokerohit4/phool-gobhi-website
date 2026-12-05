@@ -83,13 +83,14 @@ export default function HowItWorksPage() {
         <div className="container-custom max-w-3xl relative z-10">
           <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-              A health companion for everyday life
+              Preventive metabolic health for everyday life in India
             </p>
             <h1 className="font-display text-6xl md:text-7xl mb-4">
               <PosterOutline>Set a goal.</PosterOutline> <PosterFill color="terracotta">Gobhi keeps track.</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-              Four steps from &ldquo;I want to feel better&rdquo; to a clearer picture of your health, one little win at a time.
+              Log Indian meals and strength workouts, and compare dated HbA1c results over 90 days.
+              Explore 30-day or 90-day Metabolic Guidance in the app.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/#join" className="btn-primary inline-block">
