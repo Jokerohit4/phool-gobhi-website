@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { WHATSAPP_URL } from '@/lib/contact';
+import TrackedLink from './TrackedLink';
 import { brandInstagram, brandLinkedIn } from '@/lib/brand';
 
 const links = [
@@ -24,7 +25,7 @@ export default function JourneyFooter() {
             {links.map(({ href, label }) => (
               <li key={href}><Link href={href} className="inline-flex min-h-11 items-center hover:underline">{label}</Link></li>
             ))}
-            <li><a href={WHATSAPP_URL} className="inline-flex min-h-11 items-center hover:underline">WhatsApp</a></li>
+            <li><TrackedLink cta="whatsapp_journey_footer" href={WHATSAPP_URL} className="inline-flex min-h-11 items-center hover:underline">WhatsApp</TrackedLink></li>
             <li><a href={brandLinkedIn} className="inline-flex min-h-11 items-center hover:underline">LinkedIn</a></li>
             <li><a href={brandInstagram} className="inline-flex min-h-11 items-center hover:underline">Instagram</a></li>
           </ul>

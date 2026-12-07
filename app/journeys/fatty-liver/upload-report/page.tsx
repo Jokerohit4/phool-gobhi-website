@@ -3,7 +3,7 @@ import Link from 'next/link';
 import UploadReportForm from '@/app/story/upload-report/UploadReportForm';
 import { reportJourneys } from '@/lib/health-journeys/report-routes';
 
-export const metadata: Metadata = { title: 'Upload your report · Phool Gobhi', robots: { index: false } };
+export const metadata: Metadata = { title: 'Upload your report | Phool Gobhi', robots: { index: false } };
 
 export default function FattyLiverUploadPage() {
   const routes = reportJourneys['fatty-liver'];

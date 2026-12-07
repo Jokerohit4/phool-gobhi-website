@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { reportJourneys, reportReviewPath } from '@/lib/health-journeys/report-routes';
 import ReportReview from './ReportReview';
 
-export const metadata: Metadata = { title: 'Review your report · Phool Gobhi', robots: { index: false } };
+export const metadata: Metadata = { title: 'Review your report | Phool Gobhi', robots: { index: false } };
 
 export default async function ReviewReportPage({ searchParams }: { searchParams: Promise<{ report?: string; journey?: string }> }) {
   const { report, journey: requestedJourney } = await searchParams;
