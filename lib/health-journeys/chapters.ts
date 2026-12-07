@@ -1,5 +1,6 @@
 export const liverTestBookingPath = '/journeys/fatty-liver/book-test';
 export const liverReportUploadPath = '/journeys/fatty-liver/upload-report';
+export const buildMusclePath = '/journeys/build-muscle';
 
 export const journeyChapters = {
   weight: {
@@ -19,6 +20,25 @@ export const journeyChapters = {
       { label: 'Rewards', title: 'Showing up earns rewards.', body: 'Eligible logs can earn Gobhi Coins. In the sample week, see a reward appear when you follow through on a planned action.', visual: 'coins' },
       { label: 'Get back on track', title: 'Missed Wednesday? Try Friday.', body: 'Life moves things around. Get a next step you can try, such as moving a session to a day that fits or picking one meal to log today.', visual: 'recover' },
       { label: 'Reach your goal', title: 'See how far you’ve come.', body: 'Check off the milestones you meet and see what still needs work. The self-guided weight-management journey is free.', visual: 'review' },
+    ],
+  },
+  'build-muscle': {
+    label: 'Free muscle-building plan',
+    title: 'Build Muscle',
+    poster: '/journeys/build-muscle-studio.webp',
+    mobilePoster: '/journeys/build-muscle-studio-mobile.webp',
+    alt: 'Gobhi stands between two lavender training dumbbells on a studio platform.',
+    next: '#sample-week',
+    nextLabel: 'Try the free plan',
+    stops: [.65, 1.55, 2.55, 3.55, 4.55, 5.55, 6.60],
+    scenes: [
+      { label: 'Your starting point', title: 'Build muscle. Start for free.', body: 'Tell Gobhi where you train and how much time you can make. Try a routine that fits the equipment you have at home or at the gym.', visual: 'strength-start' },
+      { label: 'Your goal', title: 'Progress one rep at a time.', body: 'Pick a starting lift and record your reps and load. When you can repeat the sets with good form, try a few more reps or a small increase in weight. That’s progressive overload.', visual: 'goal' },
+      { label: 'Your training week', title: 'Make room for strength and rest.', body: 'Plan two or three training sessions around your week. Practice a mix of lower-body, pushing and pulling exercises, with recovery time between workouts.', visual: 'plan' },
+      { label: 'Training and recovery', title: 'Give your muscles time to recover.', body: 'Log your workouts, include protein in meals and make time for sleep. Food and rest help you recover between sessions.', visual: 'lift' },
+      { label: 'Rewards', title: 'Give yourself credit for showing up.', body: 'Log a planned action and try collecting sample Gobhi Coins. Eligible activities in the app can earn rewards.', visual: 'coins' },
+      { label: 'Get back on track', title: 'Missed a session? Move it.', body: 'Find another day for the workout or choose a shorter session. Use the reps and load you logged last time as your starting point.', visual: 'recover' },
+      { label: 'Progress', title: 'See what you can build on.', body: 'Compare the same exercise across sessions. More reps at the same load or the same reps at a higher load can show progress. Keep going with your free plan in the app.', visual: 'review' },
     ],
   },
   'fatty-liver': {

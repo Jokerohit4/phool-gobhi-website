@@ -13,6 +13,8 @@ function ease(start: number, end: number, time: number) {
 type StudioTint = { light: Vec3; dark: Vec3; base: Vec3 };
 const sceneTints: Record<(typeof journeyChapters)[JourneyName]['scenes'][number]['visual'], StudioTint> = {
   start: { light: [.88, .92, .84], dark: [.10, .21, .16], base: [.65, .75, .61] },
+  'strength-start': { light: [.91, .88, .96], dark: [.21, .16, .29], base: [.68, .59, .78] },
+  lift: { light: [.90, .87, .94], dark: [.18, .15, .26], base: [.64, .55, .72] },
   goal: { light: [.91, .88, .95], dark: [.21, .17, .29], base: [.68, .61, .76] },
   plan: { light: [.84, .90, .91], dark: [.12, .22, .27], base: [.56, .69, .75] },
   meal: { light: [.96, .90, .78], dark: [.25, .18, .12], base: [.80, .67, .47] },
@@ -24,6 +26,7 @@ const sceneTints: Record<(typeof journeyChapters)[JourneyName]['scenes'][number]
   report: { light: [.96, .91, .82], dark: [.26, .19, .13], base: [.78, .66, .47] },
 };
 const ink = '#263e32';
+const lavender = [.61, .47, .76];
 
 function plate(c: SceneContext, parent: ReturnType<SceneContext['matrix']>) {
   c.draw(c.sphere, [0, -.02, 0], [1.05, .10, 1.05], [0, 0, 0], [.61, .63, .58], null, { gloss: .76 }, parent);
@@ -74,14 +77,16 @@ function label(text: string, foreground: string, background: string, size = 72):
   };
 }
 
-const calendar = (weight: boolean): Paint => (g, w, h) => {
+const calendar = (journey: JourneyName): Paint => (g, w, h) => {
+  const liver = journey === 'fatty-liver';
+  const muscle = journey === 'build-muscle';
   g.fillStyle = '#f9f7ed';
   g.fillRect(0, 0, w, h);
-  g.fillStyle = weight ? '#cde2cd' : '#cadce1';
+  g.fillStyle = muscle ? '#ddd3ea' : liver ? '#cadce1' : '#cde2cd';
   g.fillRect(0, 0, w, 224);
   g.fillStyle = ink;
   g.font = '800 56px GobhiWork, sans-serif';
-  g.fillText(weight ? 'YOUR WEEK' : 'YOUR GUIDED PLAN', 52, 133, w - 104);
+  g.fillText(muscle ? 'YOUR TRAINING WEEK' : liver ? 'YOUR GUIDED PLAN' : 'YOUR WEEK', 52, 133, w - 104);
   g.font = '600 30px GobhiWork, sans-serif';
   g.fillText('Sample schedule', 53, 186);
   ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach((day, i) => {
@@ -106,7 +111,8 @@ const calendar = (weight: boolean): Paint => (g, w, h) => {
     }
   });
   g.textAlign = 'left';
-  const rows = weight ? ['Strength sessions', 'Meals and habits'] : ['Trainer support', 'Nutritionist guidance'];
+  const rows = muscle ? ['Home or gym sessions', 'Sets, reps and load']
+    : liver ? ['Trainer support', 'Nutritionist guidance'] : ['Strength sessions', 'Meals and habits'];
   rows.forEach((text, i) => {
     const y = 583 + i * 136;
     g.fillStyle = i ? '#ece6d9' : '#dbe7d5';
@@ -132,7 +138,6 @@ const documentPage: Paint = (g, w, h) => {
 };
 
 export function createHealthJourneyScene(journey: JourneyName): ScrollScene {
-  const weight = journey === 'weight';
   const { scenes } = journeyChapters[journey];
   let time = 0;
   let fontsReady = false;
@@ -159,37 +164,40 @@ export function createHealthJourneyScene(journey: JourneyName): ScrollScene {
   }
 
   function phone(c: SceneContext, key: 'meal' | 'review', position: Vec3, rotation: Vec3, size: number) {
+    const trainingReview = journey === 'build-muscle' && key === 'review';
     const parent = c.matrix(position, [size, size, size], rotation);
     const texture = cardTexture(c, key, 720, 1500, (g, w, h) => {
       g.fillStyle = '#f9f8ee';
       g.fillRect(0, 0, w, h);
-      g.fillStyle = '#264635';
+      g.fillStyle = trainingReview ? '#4c395f' : '#264635';
       g.fillRect(0, 0, w, 392);
       g.fillStyle = '#f7f9e9';
       g.font = '600 29px GobhiWork, sans-serif';
       g.fillText(key === 'meal' ? 'MONDAY · LUNCH' : 'THIS WEEK', 50, 154);
       g.font = '800 64px GobhiWork, sans-serif';
-      g.fillText(key === 'meal' ? 'On your plate' : 'On record', 50, 249, w - 100);
+      g.fillText(key === 'meal' ? 'On your plate' : trainingReview ? 'Training review' : 'On record', 50, 249, w - 100);
       if (key === 'meal') {
         g.font = '600 34px GobhiWork, sans-serif';
         g.fillStyle = '#f1f4de';
         g.fillText('Dal, rice and sabzi', 52, 313);
       } else {
-        g.fillStyle = '#57786a';
+        g.fillStyle = trainingReview ? '#795e8f' : '#57786a';
         g.beginPath();
         g.roundRect(53, 314, 614, 19, 9);
         g.fill();
-        g.fillStyle = '#bce3a3';
+        g.fillStyle = trainingReview ? '#e1c6f0' : '#bce3a3';
         g.beginPath();
         g.roundRect(53, 314, 414, 19, 9);
         g.fill();
       }
       const rows = key === 'meal'
         ? [['Protein', '18 g'], ['Carbs', '62 g'], ['Fat', '12 g']]
-        : [['Meals', 'Dal and rice · Mon'], ['Training', '1 session · 3 sets'], ['Habits', '3 days on record']];
+        : trainingReview
+          ? [['Sessions', '2 of 2 recorded'], ['Working sets', '6 sets this week'], ['Dumbbell bench press', '8 reps · 6 kg']]
+          : [['Meals', 'Dal and rice · Mon'], ['Training', '1 session · 3 sets'], ['Habits', '3 days on record']];
       rows.forEach(([heading, detail], index) => {
         const y = 460 + index * 262;
-        g.fillStyle = index === 1 ? '#eadfc9' : '#e1ead8';
+        g.fillStyle = trainingReview ? '#ebe1f2' : index === 1 ? '#eadfc9' : '#e1ead8';
         g.beginPath();
         g.roundRect(47, y, 626, 211, 28);
         g.fill();
@@ -285,6 +293,11 @@ export function createHealthJourneyScene(journey: JourneyName): ScrollScene {
             shoe(c, transform([x - 1.03, .16 + off, .84], .63, [0, .75, -.04]));
             break;
           }
+          case 'strength-start':
+            c.model('wave', [x - .42, off, -.32], turn + .04, 1, 'all', 1.03);
+            dumbbell(c, transform([x + .71, .45 + off, .58], .80, [.09, .49 + turn, -.13]), lavender);
+            dumbbell(c, transform([x - .91, .29 + off, .65], .52, [.04, -.33 + turn, .12]), [.48, .35, .64]);
+            break;
           case 'impact':
             liverShape ??= createLiverMesh(c);
             liver(c, liverShape, transform([x - .12, 1.53 + off + bob, .12], 1.04,
@@ -308,12 +321,29 @@ export function createHealthJourneyScene(journey: JourneyName): ScrollScene {
             break;
           case 'plan':
             dumbbell(c, transform([x - .58, .52 + off, .77], .76, [.08, turn + .24, -.21]));
-            card(c, 'calendar', 720, 1032, calendar(weight), [x + .58, 1.60 + off + bob, -.08],
+            card(c, 'calendar', 720, 1032, calendar(journey), [x + .58, 1.60 + off + bob, -.08],
               [.55, .56, 1.3], [-.08, turn -.14, .10], [.42, .56, .62]);
             break;
           case 'meal':
             plate(c, transform([x - .64, .82 + off, .62], .89, [.75, turn, -.07]));
             phone(c, 'meal', [x + .90, 1.51 + off + bob, .19], [.06, turn - .16, -.11], .82);
+            break;
+          case 'lift':
+            dumbbell(c, transform([x - .80, 1.05 + off + bob, .52], .81, [.17, turn + .40, -.34]), lavender);
+            card(c, 'strength-log', 720, 510, (g, w, h) => {
+              g.fillStyle = '#fbf8ef';
+              g.fillRect(0, 0, w, h);
+              g.fillStyle = '#604c78';
+              g.font = '800 58px GobhiWork, sans-serif';
+              g.fillText('TRAINING LOG', 56, 123);
+              g.font = '600 34px GobhiWork, sans-serif';
+              g.fillText('Sample gym session', 58, 179);
+              g.fillStyle = '#ddd3ea';
+              g.fillRect(56, 243, w - 112, 154);
+              g.fillStyle = '#3b2c50';
+              g.font = '800 48px GobhiWork, sans-serif';
+              g.fillText('2 sets · 8 reps · 6 kg', 76, 336, w - 152);
+            }, [x + .51, 1.62 + off, -.08], [.67, .49, 1.3], [-.08, turn - .18, .10], lavender);
             break;
           case 'coins':
             coins(c, x, 1.48 + off, turn, idle);

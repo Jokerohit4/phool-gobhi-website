@@ -16,4 +16,9 @@ describe('sample workout recovery', () => {
     expect(recoveryMove(['Mon', 'Wed', 'Sat'], { Fri: completed }, null)).toBeNull();
     expect(recoveryMove(['Mon', 'Wed', 'Sat'], { Wed: completed }, null)).toBeNull();
   });
+
+  it('can move a missed strength session to Thursday when Saturday is a training day', () => {
+    expect(recoveryMove(['Mon', 'Wed', 'Sat'], { Mon: completed }, null, 'Thu')).toEqual({ from: 'Wed', to: 'Thu' });
+    expect(recoveryMove(['Mon', 'Wed', 'Sat'], { Thu: completed }, null, 'Thu')).toBeNull();
+  });
 });

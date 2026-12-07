@@ -3,10 +3,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import JourneyHeader from './journeys/JourneyHeader';
 import HomeJourneyMotion from '@/components/home/HomeJourneyMotion';
+import { buildMusclePath } from '@/lib/health-journeys/chapters';
 import './journeys/journeys.css';
 
 const title = 'Phool Gobhi · Choose your health journey';
-const description = 'Meet Gobhi and choose where to start. Explore everyday health and fitness, type 2 diabetes and prediabetes, weight management, or fatty liver.';
+const description = 'Meet Gobhi and choose where to start. Explore everyday health and fitness, type 2 diabetes and prediabetes, weight management, fatty liver support, or building muscle.';
 
 export const metadata: Metadata = {
   title,
@@ -48,6 +49,14 @@ const journeys = [
     image: '/journeys/fatty-liver-studio-mobile.webp',
     theme: 'liver',
   },
+  {
+    category: 'Build Muscle',
+    title: 'I want to build muscle',
+    description: 'Get a free home or gym plan and see how to progress your lifts.',
+    href: buildMusclePath,
+    image: '/journeys/build-muscle-card.webp',
+    theme: 'muscle',
+  },
 ] as const;
 
 export default function Home() {
@@ -84,10 +93,10 @@ export default function Home() {
                 <li key={href}>
                   <Link href={href} prefetch={false} className={`hj-card hj-card-${theme}`}>
                     <div className="hj-card-art" aria-hidden="true">
-                      <Image src={image} alt="" fill sizes="(max-width: 690px) 90px, (max-width: 1000px) 45vw, 285px" />
+                      <Image src={image} alt="" fill sizes="(max-width: 690px) 21vw, (max-width: 1340px) 10vw, 134px" />
                     </div>
                     <div className="hj-card-copy">
-                      <p className="hj-card-category">{category}</p>
+                      <p className="hj-card-category">{category}{theme === 'muscle' && <> <span className="hj-card-free">Free</span></>}</p>
                       <h3>{label}</h3>
                       <p className="hj-card-summary">{summary}</p>
                     </div>

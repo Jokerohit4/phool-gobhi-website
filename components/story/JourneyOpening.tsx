@@ -75,7 +75,7 @@ export default function JourneyOpening({ journey }: { journey: JourneyName }) {
                           <a className="rs-text-link" href={chapter.next}>{chapter.nextLabel} <span aria-hidden="true">↓</span></a>
                         </>
                       : <a className={visual === 'report' ? 'rs-text-link' : 'rs-button rs-primary'} href={`#report-beat-${index + 2}`} data-report-next={index + 1}>{index === 0 ? 'Follow the journey' : 'Next scene'} <span aria-hidden="true">↓</span></a>}
-                    {index === 0 && <a className="rs-text-link" href={chapter.next}>Try the plan</a>}
+                    {index === 0 && <a className="rs-text-link" href={chapter.next}>{journey === 'build-muscle' ? chapter.nextLabel : 'Try the plan'}</a>}
                   </div>
                 </article>
               ))}

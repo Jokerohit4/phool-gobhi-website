@@ -5,8 +5,8 @@ import Link from 'next/link';
 import JourneyDownloads from './JourneyDownloads';
 import { useEffect, useRef, useState } from 'react';
 import { liverReportUploadPath, liverTestBookingPath, type JourneyName } from '@/lib/health-journeys/chapters';
-import { days, weekdays, mealNames, mealMacros, exercises, emptyHabit, initialPlan, trainingDays, recoveryMove } from '@/lib/health-journeys/week';
-import type { Day, FoodEntry, HabitEntry, Meal, Plan, SessionEntry, Setting } from '@/lib/health-journeys/week';
+import { days, weekdays, mealNames, mealMacros, exercises, muscleExercises, emptyHabit, initialPlan, trainingDays, recoveryMove } from '@/lib/health-journeys/week';
+import type { Day, ExerciseEntry, FoodEntry, HabitEntry, Meal, Plan, SessionEntry, Setting } from '@/lib/health-journeys/week';
 
 const weightSteps = [
   { id: 'starting-point', label: 'Starting point', title: 'Tell us where you’re starting.', body: 'Start with your activity, preferred training location and time. If you track your weight, you can add that as a separate baseline.', tools: ['start'] },
@@ -28,7 +28,18 @@ const liverSteps = [
   { id: 'progress', label: 'Goal progress', title: 'See your milestones and prepare for what’s next.', body: 'Review which habit or activity goals you’ve met. Take the dated record and any questions about your liver health to your doctor.', tools: ['review'] },
 ] as const;
 
-type Section = (typeof weightSteps | typeof liverSteps)[number];
+const muscleSteps = [
+  { id: 'starting-point', label: 'Starting point', title: 'Start with the time and equipment you have.', body: 'Build a free plan around your experience and schedule. Try moves you can do at home with bodyweight or bands, or use weights and machines at the gym.', tools: ['start'] },
+  { id: 'goal', label: 'Your goal', title: 'Build a baseline you can beat.', body: 'Choose a weekly workout or set milestone. Record what you can do with good form so you have a starting point for adding reps or load over time.', tools: ['goal'] },
+  { id: 'plan', label: 'Your plan', title: 'Balance your lifts and recovery days.', body: 'Choose two or three training days and try a sample workout. Over the week, mix lower-body exercises with pushes and pulls, and leave time to recover between sessions.', tools: ['plan', 'ask'] },
+  { id: 'follow', label: 'Train and log', title: 'Give your training something to build on.', body: 'Log sets, reps and load for the next workout. Record meals with protein you enjoy and keep an eye on sleep so you can see how recovery fits your training week.', tools: ['strength', 'meal', 'habits'] },
+  { id: 'rewards', label: 'Rewards', title: 'Get credit for putting in the work.', body: 'Log an action to unlock the sample reward. In the app, eligible activities can earn Gobhi Coins.', tools: ['rewards'] },
+  { id: 'recover', label: 'Get back on track', title: 'Move a missed session to a day that fits.', body: 'Reschedule a workout or pick a smaller action to get back into your routine. Your logged sets stay in your record.', tools: ['recover'] },
+  { id: 'progress', label: 'Progress', title: 'Find the next step for the same lift.', body: 'Compare the same exercise across sessions. When your sets feel controlled, try an extra rep or a small increase in load. If the last session was already challenging, repeat it.', tools: ['review'] },
+] as const;
+
+const journeySteps = { weight: weightSteps, 'fatty-liver': liverSteps, 'build-muscle': muscleSteps };
+type Section = (typeof journeySteps)[JourneyName][number];
 type Step = Section['tools'][number];
 const toolLabels: Partial<Record<Step, string>> = {
   support: 'Support', start: 'Intake', goal: 'Goal', plan: 'Plan', ask: 'Ask Gobhi',
@@ -36,6 +47,7 @@ const toolLabels: Partial<Record<Step, string>> = {
 };
 const trainingGoals = {
   strength: { label: 'Train more consistently', target: 'Log 2 strength sessions', count: 2 },
+  sets: { label: 'Track my working sets', target: 'Log 6 working sets', count: 6 },
   meals: { label: 'Build consistent meals', target: 'Log meals on 2 days', count: 2 },
   weight: { label: 'Work toward a weight goal', target: 'Log 2 days of habits', count: 2 },
   habits: { label: 'Build a daily routine', target: 'Log habits on 2 days', count: 2 },
@@ -47,13 +59,20 @@ const symptomSource = 'https://medlineplus.gov/steatoticliverdisease.html';
 
 type HabitToggle = 'steps' | 'sleep';
 const reviewChoices = ['Repeat a meal', 'Keep a training day', 'Keep a habit'] as const;
+const muscleReviewChoices = ['Repeat the workout', 'Add a rep', 'Try more load'] as const;
+type ReviewChoice = (typeof reviewChoices | typeof muscleReviewChoices)[number];
 const visitQuestions = ['What should I focus on between visits?', 'When should we follow up?'] as const;
 const foodDays: Day[] = ['Mon', 'Thu'];
 const habitDays: Day[] = ['Mon', 'Wed', 'Fri'];
 
 export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
   const liver = journey === 'fatty-liver';
-  const steps: readonly Section[] = liver ? liverSteps : weightSteps;
+  const weight = journey === 'weight';
+  const muscle = journey === 'build-muscle';
+  const steps: readonly Section[] = journeySteps[journey];
+  const movements = muscle ? muscleExercises : exercises;
+  const goalOptions: readonly Goal[] = muscle ? ['strength', 'sets', 'meals']
+    : liver ? ['strength', 'meals', 'habits'] : ['strength', 'meals', 'weight'];
   const [tools, setTools] = useState<Partial<Record<Section['id'], Step>>>({});
   const [activity, setActivity] = useState<'starting' | 'active'>('starting');
   const [minutes, setMinutes] = useState<15 | 25 | 40>(25);
@@ -77,7 +96,7 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
   const [sessionLog, setSessionLog] = useState<Partial<Record<Day, SessionEntry>>>({});
   const [habitDay, setHabitDay] = useState<Day>('Mon');
   const [habitLog, setHabitLog] = useState<Partial<Record<Day, HabitEntry>>>({});
-  const [nextWeek, setNextWeek] = useState<(typeof reviewChoices)[number] | null>(null);
+  const [nextWeek, setNextWeek] = useState<ReviewChoice | null>(null);
   const [addon, setAddon] = useState(false);
   const [weightReport, setWeightReport] = useState(false);
   const [visitQuestion, setVisitQuestion] = useState<(typeof visitQuestions)[number] | null>(null);
@@ -96,27 +115,32 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
   const savedDays = trainingDays(savedPlan ?? plan);
   const plannedTraining = [...new Set([...savedDays.map(day => day === moved?.from ? moved.to : day), trainingDay])]
     .sort((a, b) => days.indexOf(a) - days.indexOf(b));
-  const suggestedMove = recoveryMove(savedDays, sessionLog, moved);
+  const suggestedMove = recoveryMove(savedDays, sessionLog, moved, muscle && savedDays.includes('Sat') ? 'Thu' : 'Fri');
   const recoveryMessage = slip === 'workout'
     ? suggestedMove
-      ? 'Move ' + weekdays[days.indexOf(suggestedMove.from)] + '’s session to Friday.'
-      : moved && !sessionLog[moved.to] ? 'Your session is already scheduled for Friday.' : 'Keep the rest of your schedule as it is.'
+      ? `Move ${weekdays[days.indexOf(suggestedMove.from)]}’s session to ${weekdays[days.indexOf(suggestedMove.to)]}.`
+      : moved && !sessionLog[moved.to] ? `Your session is already scheduled for ${weekdays[days.indexOf(moved.to)]}.` : 'Keep the rest of your schedule as it is.'
     : slip === 'meal' ? 'Start with the next meal. Save one entry on the Meals tab.' : 'Pick one habit to record today. A glass of water is a simple place to start.';
   const draftSets = training.sets[0] + training.sets[1];
-  const alreadySaved = session?.setting === training.setting && session.sets.every((count, index) => count === training.sets[index]);
+  const alreadySaved = session?.setting === training.setting && session.details === training.details
+    && session.sets.every((count, index) => count === training.sets[index]);
   const mealsCount = Object.keys(foodLog).length;
   const habitDayCount = days.filter(day => {
     const entry = habitLog[day];
     return entry && (entry.water > 0 || entry.steps || entry.sleep);
   }).length;
   const rewardReady = loggedSessions.length + mealsCount + habitDayCount > 0;
-  const goalProgress = goal === 'strength' ? loggedSessions.length : goal === 'meals' ? mealsCount : habitDayCount;
+  const goalProgress = goal === 'sets' ? sessionSets
+    : goal === 'strength' ? loggedSessions.length : goal === 'meals' ? mealsCount : habitDayCount;
   const goalInfo = trainingGoals[goal];
   const firstMeal = foodLog.Mon ?? foodLog.Thu;
   const nextWeekDetail = {
     'Repeat a meal': firstMeal ? 'Start with ' + mealNames[firstMeal.meal] + ' again.' : 'Pick a lunch you’d like to log again.',
     'Keep a training day': 'Keep Monday for your first strength session.',
     'Keep a habit': habitDayCount ? 'Keep a habit you logged on ' + habitDayCount + (habitDayCount === 1 ? ' day.' : ' days.') : 'Pick water, steps or sleep to start.',
+    'Repeat the workout': 'Keep the same reps and load while you practise the movement and get comfortable with the workout.',
+    'Add a rep': 'If the last set felt controlled, try one extra rep at the same load in your next workout.',
+    'Try more load': 'If you can repeat your target reps with good form, try the smallest available increase in load and see how the same reps feel.',
   };
 
   useEffect(() => {
@@ -145,7 +169,7 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
   }
 
   function recommendedSessions(level: typeof activity, available: typeof minutes, target: Goal) {
-    return level === 'active' && available >= 25 && target === 'strength' ? 3 : 2;
+    return level === 'active' && available >= 25 && (target === 'strength' || target === 'sets') ? 3 : 2;
   }
 
   function updatePlan(update: Partial<Plan>) {
@@ -175,6 +199,18 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
       const sets: SessionEntry['sets'] = [...entry.sets];
       sets[index] = Math.min(3, sets[index] + 1);
       return { ...previous, [trainingDay]: { ...entry, sets } };
+    });
+  }
+
+  function workoutDetail(entry: SessionEntry, index: number) {
+    return entry.details?.[index] ?? { reps: movements[entry.setting][index].reps, loadKg: null };
+  }
+
+  function setWorkoutDetail(index: number, change: Partial<ExerciseEntry>) {
+    setTrainingDrafts(previous => {
+      const entry = previous[trainingDay] ?? training;
+      const details = { ...entry.details, [index]: { ...workoutDetail(entry, index), ...change } };
+      return { ...previous, [trainingDay]: { ...entry, details } };
     });
   }
 
@@ -274,7 +310,7 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
             {([15, 25, 40] as const).map(time => <button key={time} aria-pressed={minutes === time} onClick={() => setStartingPoint(activity, time)}>{time} min</button>)}
           </div>
           <p className="hj-phone-note">You have {minutes} minutes per session. Gobhi will use that in the sample plan.</p>
-          {!liver && <button className="hj-text-button" aria-pressed={addon} onClick={() => {
+          {weight && <button className="hj-text-button" aria-pressed={addon} onClick={() => {
             setAddon(!addon);
             setFeedback(addon ? 'Sample baseline removed.' : 'Sample baseline added: 82.4 kg and 94 cm waist.');
           }}>{addon ? 'Sample baseline added · 82.4 kg' : 'Add an optional sample baseline'}</button>}
@@ -283,11 +319,11 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
         return <>
           <h3>What’s your goal?</h3>
           <div className="hj-options" role="group" aria-label="Goal">
-            {(['strength', 'meals', liver ? 'habits' : 'weight'] as const).map(option => (
+            {goalOptions.map(option => (
               <button key={option} aria-pressed={goal === option} onClick={() => {
                 setGoal(option);
                 updatePlan({ sessions: recommendedSessions(activity, minutes, option) });
-              }}>{trainingGoals[option].label}</button>
+              }}>{muscle && option === 'strength' ? 'Complete two workouts' : trainingGoals[option].label}</button>
             ))}
           </div>
           {goal === 'weight' && <>
@@ -360,7 +396,7 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
             {suggestion ? (
               <>
                 <p className="hj-phone-note">Sample suggestion · 2 exercises</p>
-                {exercises[plan.setting].map(({ name, reps }) => <div className="hj-screen-item" key={name}><strong>{name}</strong><span>3 × {reps}</span></div>)}
+                {movements[plan.setting].map(({ name, reps }) => <div className="hj-screen-item" key={name}><strong>{name}</strong><span>3 × {reps}</span></div>)}
                 <button className="hj-button" disabled={routine === plan.setting} onClick={saveRoutine}>{routine === plan.setting ? 'Routine saved' : 'Save sample routine'}</button>
               </>
             ) : <button className="hj-button" onClick={() => showSuggestion(true)}>Show sample suggestion</button>}
@@ -392,12 +428,31 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
             <h3>Log a session</h3>
             {dayButtons(plannedTraining, trainingDay, setTrainingDay)}
             <p className="hj-phone-note">{training.setting === 'home' ? 'At home' : 'At the gym'}{routine === training.setting ? ' · Saved routine' : ' · Sample routine'}</p>
-            {exercises[training.setting].map(({ name, reps }, index) => (
-              <div key={name} className="hj-screen-item hj-set">
-                <div><strong>{name}</strong><span>{training.sets[index]} of 3 sets · {reps} reps</span></div>
-                <button type="button" disabled={training.sets[index] === 3} onClick={() => logSet(index)} aria-label={`Log a set of ${name}`}>+ Set</button>
-              </div>
-            ))}
+            {movements[training.setting].map(({ name, reps }, index) => {
+              const detail = workoutDetail(training, index);
+              return (
+                <div key={name} className="hj-screen-item hj-training-entry">
+                  <div className="hj-set">
+                    <div><strong>{name}</strong><span>{training.sets[index]} of 3 sets{!muscle && ` · ${reps} reps`}</span></div>
+                    <button type="button" disabled={training.sets[index] === 3} onClick={() => logSet(index)} aria-label={`Log a set of ${name}`}>+ Set</button>
+                  </div>
+                  {muscle && <div className="hj-strength-inputs">
+                    <label>Reps per set
+                      <select aria-label={`Reps per set for ${name}`} value={detail.reps} onChange={event => setWorkoutDetail(index, { reps: Number(event.target.value) })}>
+                        {[6, 8, 10, 12, 15].map(value => <option key={value} value={value}>{value}</option>)}
+                      </select>
+                    </label>
+                    <label>Load (kg)
+                      <input aria-label={`Load in kg for ${name}`} type="number" inputMode="decimal" min={0} max={500} step="any"
+                        value={detail.loadKg ?? ''} placeholder="Optional" onChange={event => {
+                          const value = event.target.valueAsNumber;
+                          setWorkoutDetail(index, { loadKg: Number.isFinite(value) ? Math.min(500, Math.max(0, value)) : null });
+                        }} />
+                    </label>
+                  </div>}
+                </div>
+              );
+            })}
             <button className="hj-button" disabled={draftSets === 0 || alreadySaved} onClick={() => {
               setSessionLog(previous => ({ ...previous, [trainingDay]: training }));
               setFeedback(`Session saved with ${draftSets} ${draftSets === 1 ? 'set' : 'sets'}.`);
@@ -435,6 +490,18 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
               {addon && <div><dt>Optional entry</dt><dd>{liver ? 'Ultrasound note · 4 September' : 'Sample · 82.4 kg and 94 cm waist'}</dd></div>}
               {weightReport && <div><dt>Optional report</dt><dd>Lab report note · 4 September</dd></div>}
             </dl>
+            {muscle && loggedSessions.length > 0 && <dl className="hj-record" aria-label="Training details">
+              {days.flatMap(day => {
+                const entry = sessionLog[day];
+                if (!entry) return [];
+                return movements[entry.setting].flatMap(({ name }, index) => {
+                  const count = entry.sets[index];
+                  if (!count) return [];
+                  const { reps, loadKg } = workoutDetail(entry, index);
+                  return <div key={day + name}><dt>{day} · {name}</dt><dd>{count} × {reps}{loadKg !== null && ` · ${loadKg} kg`}</dd></div>;
+                });
+              })}
+            </dl>}
             {savedPlan && loggedSessions.length < savedPlan.sessions && <a href="#recover" className="hj-text-button">Get back on track <span aria-hidden="true">↑</span></a>}
             {liver
               ? <>
@@ -453,9 +520,9 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
                   </div>}
                 </>
               : <>
-                  <p className="hj-phone-note">What would you repeat next week?</p>
+                  <p className="hj-phone-note">{muscle ? 'How will you progress your next workout?' : 'What would you repeat next week?'}</p>
                   <div className="hj-options" role="group" aria-label="Next week’s focus">
-                    {reviewChoices.map(choice => <button key={choice} aria-pressed={nextWeek === choice} onClick={() => {
+                    {(muscle ? muscleReviewChoices : reviewChoices).map(choice => <button key={choice} aria-pressed={nextWeek === choice} onClick={() => {
                       setNextWeek(choice);
                       setFeedback(nextWeekDetail[choice]);
                     }}>{choice}</button>)}
@@ -474,7 +541,7 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
     return (
       <div className="hj-phone">
         <div className="hj-phone-top">
-          <span>{liver ? 'Plan preview' : 'Free plan preview'}</span>
+          <span>{weight || muscle ? 'Free plan preview' : 'Plan preview'}</span>
           <Image src="/gobhi/gobhi.png" alt="" width={28} height={28} />
         </div>
         {options.length > 1 && <div className="hj-options hj-phone-tools" role="group" aria-label={section.label + ' screens'}>
@@ -514,10 +581,10 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
         </aside>
       </div>
       <div className="hj-shell hj-ending">
-        <h2>{liver ? 'Explore your fatty-liver plan.' : 'Start your weight journey for free.'}</h2>
+        <h2>{muscle ? 'Start your free muscle-building plan.' : liver ? 'Explore your fatty-liver plan.' : 'Start your weight journey for free.'}</h2>
         {liver && <Link href="/contact" className="hj-button">Ask about the plan <span aria-hidden="true">↗</span></Link>}
         <JourneyDownloads />
-        <details className="hj-addon" id={liver ? 'follow-up' : 'check-in'}>
+        {!muscle && <details className="hj-addon" id={liver ? 'follow-up' : 'check-in'}>
           <summary>{liver ? 'Optional · Keep a report with your record' : 'Optional · Add a weight or waist check-in'}{addon && <span>Added</span>}</summary>
           {liver
             ? <>
@@ -533,8 +600,8 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
             setAddon(!addon);
             setFeedback(addon ? 'Optional entry removed.' : 'Optional entry added to the sample record.');
           }}>{addon ? 'Remove sample entry' : 'Add to sample record'}</button>
-        </details>
-        {!liver && <details className="hj-addon" id="weight-report">
+        </details>}
+        {weight && <details className="hj-addon" id="weight-report">
           <summary>Optional · Keep a dated lab report{weightReport && <span>Added</span>}</summary>
           <p>If you already have a report, keep it with your record so you can find it when you want to discuss it.</p>
           <div className="hj-screen-item"><strong>Sample lab report note</strong><span>4 September</span></div>
