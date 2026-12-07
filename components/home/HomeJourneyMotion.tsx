@@ -27,7 +27,11 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
     // Touch scrolling already has native momentum; adding our own easing on top feels like a second, disproportionate inertia.
     const touch = matchMedia('(pointer: coarse)');
+    const narrow = matchMedia('(max-width: 690px)');
+    const viewport = window.visualViewport;
     let frame = 0;
+    let layoutFrame = 0;
+    let viewportResizeTimer = 0;
     let enhanced = false;
     let atPicker = false;
     let focusQuestion = false;
@@ -132,19 +136,32 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
       atPicker = false;
       delete flow!.dataset.motion;
       delete flow!.dataset.reduced;
+      delete flow!.dataset.compact;
+      flow!.style.removeProperty('--hj-viewport-gap');
       intro!.inert = false;
       picker!.inert = false;
     }
 
     function layout() {
       headerHeight = header?.offsetHeight ?? 0;
-      const availableHeight = document.documentElement.clientHeight - headerHeight - 14;
+      const screenHeight = document.documentElement.clientHeight;
+      const mobileViewport = narrow.matches || touch.matches;
+      const visibleHeight = mobileViewport && viewport && Math.abs(viewport.scale - 1) < .01
+        ? Math.min(screenHeight, Math.floor(viewport.height))
+        : screenHeight;
+      const availableHeight = visibleHeight - headerHeight - (mobileViewport ? 24 : 14);
       const wasEnhanced = enhanced;
+      flow!.style.setProperty('--hj-viewport-gap', screenHeight - visibleHeight + 'px');
       flow!.style.setProperty('--hj-home-top', headerHeight + 'px');
       flow!.style.setProperty('--hj-home-height', Math.max(360, availableHeight) + 'px');
       flow!.dataset.motion = 'on';
       flow!.dataset.reduced = String(preference.matches);
-      const pickerHeight = picker!.offsetHeight;
+      flow!.dataset.compact = String(visibleHeight <= 580);
+      let pickerHeight = picker!.offsetHeight;
+      if (narrow.matches && visibleHeight > 580 && pickerHeight > availableHeight) {
+        flow!.dataset.compact = 'true';
+        pickerHeight = picker!.offsetHeight;
+      }
       const contentHeight = Math.max(pickerHeight, intro!.offsetHeight) + 18;
       flow!.style.setProperty('--hj-picker-height', pickerHeight + 'px');
       flow!.style.setProperty('--hj-home-height', Math.max(360, availableHeight, contentHeight) + 'px');
@@ -156,6 +173,14 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
         progress = scrollProgress();
         render();
       } else queueDraw();
+    }
+
+    function queueLayout() {
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => {
+        layoutFrame = 0;
+        layout();
+      });
     }
 
     function followCta(event: MouseEvent) {
@@ -182,7 +207,11 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
     window.addEventListener('keydown', event => {
       if (scrollKeys.has(event.key)) interruptGuidedScroll();
     }, { signal });
-    window.addEventListener('resize', layout, { signal });
+    window.addEventListener('resize', queueLayout, { signal });
+    viewport?.addEventListener('resize', () => {
+      window.clearTimeout(viewportResizeTimer);
+      viewportResizeTimer = window.setTimeout(queueLayout, 100);
+    }, { signal });
     window.addEventListener('hashchange', followHash, { signal });
     preference.addEventListener('change', layout, { signal });
     cta.addEventListener('click', followCta, { signal });
@@ -190,6 +219,8 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
       active = false;
       events.abort();
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(layoutFrame);
+      window.clearTimeout(viewportResizeTimer);
       resetLayout();
     };
   }, []);
