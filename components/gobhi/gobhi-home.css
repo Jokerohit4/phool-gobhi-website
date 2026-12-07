@@ -43,12 +43,6 @@
 .gobhi-home .interaction-choices [aria-pressed="true"]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .gobhi-home .interaction-main{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .gobhi-home .interaction-main strong{font-size:16px;font-weight:600;letter-spacing:-.04em;line-height:1.3;display:block}
-.gobhi-home[data-scene="water"] .interaction-main strong{font-variant-numeric:tabular-nums}
-.gobhi-home[data-scene="water"][data-water-phase="pouring"] .interaction-action{animation:water-breathe 4.5s ease-in-out infinite}
-@keyframes water-breathe{0%,100%{box-shadow:0 0 0 0 #88cfe000}50%{box-shadow:0 0 0 5px #88cfe024}}
-.gobhi-home[data-scene="coins"][data-reward-phase="spinning"] .interaction-action{animation:reward-glow 1.8s ease-in-out infinite}
-.gobhi-home[data-scene="coins"][data-reward-phase="won"] .app-interaction{box-shadow:0 10px 40px #d9ac3c21;border-color:#e5c56d}
-@keyframes reward-glow{0%,100%{box-shadow:0 0 0 0 #e5b83d00}50%{box-shadow:0 0 0 7px #e5b83d22}}
 .gobhi-home .interaction-main p{font-size:9px;color:#7c8973;margin-top:4px;line-height:1.5}
 .gobhi-home .interaction-action{padding:12px 17px;border-radius:28px;background:var(--accent);color:#fffdf4;font-size:11px;font-weight:600;white-space:nowrap;min-height:44px;flex-shrink:0;transition:transform .2s,box-shadow .2s}
 .gobhi-home .interaction-action:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 18px #203b2b15}
@@ -57,6 +51,7 @@
 .gobhi-home #interaction-feedback{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .gobhi-home #journey-follow{padding:0;background:none;flex-shrink:0;font-size:9px;color:var(--accent);border-bottom:1px solid var(--accent-soft)}
 .gobhi-home #journey-follow span{margin-left:6px}
+.gobhi-home #plan-call-link{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
 .gobhi-home .demo-action:disabled{cursor:default;opacity:1}
 .gobhi-home .demo-action:disabled:hover{box-shadow:none}
 .gobhi-home .phone-hotspot,.gobhi-home .phone-nav-targets button{
@@ -121,15 +116,6 @@
 .gobhi-home .phone-nav-targets button{position:fixed;z-index:7;padding:0;background:transparent;border-radius:8px;pointer-events:auto}
 .gobhi-home .phone-nav-targets button:focus-visible{outline:2px solid #23643c;outline-offset:1px}
 .gobhi-home .story-menu nav>button{background:none;text-align:left;font:inherit;width:100%;padding:10px 0}
-.gobhi-home .training-choices{margin-top:8px}
-@media(max-width:1023px){.gobhi-home #context-choices button,.gobhi-home #training-choices button{padding:6px 10px;font-size:10px}.gobhi-home #context-choices{gap:6px}.gobhi-home .training-choices{margin-top:4px}}
-
-@media(max-width:1023px){
- .gobhi-home .plan-choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
- .gobhi-home .plan-choices .interaction-choices{margin:0;gap:4px}
- .gobhi-home #context-choices button,.gobhi-home #training-choices button{font-size:9px;padding:4px 6px;min-height:28px}
- .gobhi-home[data-scene="plan"] .interaction-caption,.gobhi-home[data-scene="plan"] .interaction-footer,.gobhi-home[data-scene="assistant"] .interaction-caption{display:none}
-}
 
 @media(max-width:639px) and (max-height:700px){.gobhi-home .scene-copy>p:last-child{margin-top:12px}}
 
@@ -206,12 +192,12 @@
 html:has(.gobhi-home),body:has(.gobhi-home){background:#fbf8f1;scrollbar-color:#a7b397 #fbf8f1}
 html.dark:has(.gobhi-home),html.dark body:has(.gobhi-home){background:#131e18;scrollbar-color:#677e6c #131e18}
 .gobhi-home{--accent:#416225;--accent-soft:#d7e7bf;--muted:#4b5e4d}
-.gobhi-home[data-scene="water"]{--accent:#086184;--accent-soft:#c7e8f3}
-.gobhi-home[data-scene="food"]{--accent:#9c3c26;--accent-soft:#f8d4bf}
-.gobhi-home[data-scene="workout"],.gobhi-home[data-scene="assistant"]{--accent:#553b86;--accent-soft:#e7d8fa}
-.gobhi-home[data-scene="history"],.gobhi-home[data-scene="map"]{--accent:#286036;--accent-soft:#d5edcd}
-.gobhi-home[data-scene="coins"]{--accent:#82510e;--accent-soft:#f5e2ab}
-.gobhi-home[data-scene="buddies"]{--accent:#813b62;--accent-soft:#f0d4e4}
+.gobhi-home[data-scene="report"]{--accent:#a63f12;--accent-soft:#ffd9c6}
+.gobhi-home[data-scene="eat"]{--accent:#286036;--accent-soft:#d5edcd}
+.gobhi-home[data-scene="move"]{--accent:#5a3a8a;--accent-soft:#e6dcf5}
+.gobhi-home[data-scene="habit"]{--accent:#8a5f10;--accent-soft:#f7e6b0}
+.gobhi-home[data-scene="consult"]{--accent:#1f6b62;--accent-soft:#cdebe6}
+.gobhi-home[data-scene="compare"]{--accent:#2f5f8f;--accent-soft:#d6e4f6}
 .gobhi-home[data-phase="app"] .scene-copy>p:last-child,
 .gobhi-home :is(.interaction-main p,.interaction-footer,.utilities button,.intro-caption>span,.scroll-hint span){color:var(--muted)}
 .gobhi-home :is(.interaction-main p,.interaction-footer){font-size:11px}
@@ -229,12 +215,12 @@ html.dark:has(.gobhi-home),html.dark body:has(.gobhi-home){background:#131e18;sc
  --surface:#202d25;--on-accent:#142017;
  --accent:#bfdf9b;--accent-soft:#2d4027
 }
-.dark .gobhi-home[data-scene="water"]{--accent:#9adcf5;--accent-soft:#234050}
-.dark .gobhi-home[data-scene="food"]{--accent:#ffc0a0;--accent-soft:#482d26}
-.dark .gobhi-home[data-scene="workout"],.dark .gobhi-home[data-scene="assistant"]{--accent:#d8c2ff;--accent-soft:#3b2d51}
-.dark .gobhi-home[data-scene="history"],.dark .gobhi-home[data-scene="map"]{--accent:#abe1ad;--accent-soft:#294532}
-.dark .gobhi-home[data-scene="coins"]{--accent:#f6d180;--accent-soft:#48391f}
-.dark .gobhi-home[data-scene="buddies"]{--accent:#f6bfdc;--accent-soft:#482b3c}
+.dark .gobhi-home[data-scene="report"]{--accent:#ffb08c;--accent-soft:#482d26}
+.dark .gobhi-home[data-scene="eat"]{--accent:#abe1ad;--accent-soft:#294532}
+.dark .gobhi-home[data-scene="move"]{--accent:#cdb4f0;--accent-soft:#38294f}
+.dark .gobhi-home[data-scene="habit"]{--accent:#f0cf7a;--accent-soft:#493a16}
+.dark .gobhi-home[data-scene="consult"]{--accent:#8fd9cf;--accent-soft:#1f4440}
+.dark .gobhi-home[data-scene="compare"]{--accent:#a9cdf2;--accent-soft:#273b52}
 .dark .gobhi-home ::selection{background:#3a6143;color:var(--ink)}
 .dark .gobhi-home :is(.eyebrow,.edition,.intro-caption>span,.scroll-hint span,.utilities button,.story-site-links,.loading small,.dialog-close,.interaction-main p,.interaction-footer),
 .dark .gobhi-home[data-phase="app"] .scene-copy>p:last-child{color:var(--muted)}
@@ -283,7 +269,7 @@ html.dark:has(.gobhi-home),html.dark body:has(.gobhi-home){background:#131e18;sc
 .gobhi-home .app-interaction .interaction-caption{font-size:12px;letter-spacing:.08em}
 .gobhi-home .app-interaction .interaction-main p,.gobhi-home .app-interaction .interaction-footer{font-size:12px}
 .gobhi-home #journey-follow{font-size:12px}
-.gobhi-home .interaction-choices button,.gobhi-home #context-choices button,.gobhi-home #training-choices button{font-size:12px}
+.gobhi-home .interaction-choices button{font-size:12px}
 .gobhi-home .toast,.gobhi-home[data-phase="app"] .toast{font-size:13px}
 .gobhi-home .fine-print{font-size:12px!important}
 .gobhi-home dialog>p:not(.eyebrow){font-size:14px}
@@ -316,3 +302,38 @@ html.dark:has(.gobhi-home),html.dark body:has(.gobhi-home){background:#131e18;sc
    that sits under the masthead on phones. */
 .gobhi-home .replay{font-size:13px}
 @media(max-width:639px) and (min-height:641px){.gobhi-home .join-panel{top:max(13%,136px)}}
+
+
+/* The report and the app preview share one masthead and one native scroll. */
+.gobhi-home[data-embedded] .masthead,
+.gobhi-home[data-embedded] .story-progress{display:none}
+.gobhi-home[data-embedded][data-tour-active="false"]{background:transparent}
+.gobhi-home[data-embedded][data-tour-active="false"] .story-content,
+.gobhi-home[data-embedded][data-tour-active="false"] .loading{visibility:hidden}
+.gobhi-home[data-embedded] .loading{z-index:10}
+.gobhi-home[data-embedded] .no-webgl-message{
+ position:relative;
+ min-height:100svh;
+ padding-top:calc(var(--rs-nav-height) + 32px);
+ background:var(--paper);
+ z-index:1
+}
+.gobhi-home[data-embedded] .intro-caption{max-width:340px}
+.gobhi-home[data-embedded] .scroll-hint{display:none}
+.gobhi-home[data-embedded] .intro-caption>span{white-space:normal;text-wrap:balance}
+.gobhi-home[data-embedded] .utilities{z-index:15}
+.gobhi-home[data-embedded] #story-track>#join{height:auto;min-height:100svh}
+.gobhi-home[data-embedded] .join-panel{
+ position:relative;inset:auto;margin-left:clamp(22px,7vw,110px);
+ padding:clamp(110px,21svh,210px) 0 36px
+}
+.gobhi-home[data-embedded] .join-panel .store-links>a{min-height:68px}
+.gobhi-home[data-embedded] .join-panel .story-site-links{position:static;justify-content:flex-start;margin-top:12px}
+@media(max-width:1023px){
+ .gobhi-home[data-embedded] .intro-caption{left:16px;right:16px;bottom:max(25px,env(safe-area-inset-bottom));max-width:none;transform:none;text-align:center}
+ .gobhi-home[data-embedded] .utilities{top:calc(var(--rs-nav-height) + 10px)}
+}
+@media(max-width:639px){
+ .gobhi-home[data-embedded] .join-panel{margin:0;padding:105px 6% 28px}
+ .gobhi-home[data-embedded] .join-panel h2{font-size:clamp(36px,10vw,62px)}
+}

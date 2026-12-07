@@ -10,8 +10,9 @@ import MaintenanceBanner from './MaintenanceBanner';
 
 /** The homepage owns its immersive navigation; account and booking pages keep theirs. */
 export default function SiteChrome({ children }: { children: React.ReactNode }) {
-  const homepage = usePathname() === '/';
-  if (homepage) return <main className="flex-grow">{children}</main>;
+  const pathname = usePathname();
+  const immersive = pathname === '/' || pathname === '/story' || pathname === '/journeys' || pathname.startsWith('/journeys/');
+  if (immersive) return <main className="flex-grow">{children}</main>;
   return <div className="site-experience">
     <a className="skip-to-main" href="#main-content">Skip to main content</a>
     <LocationBootstrap/><ScrollProgress/><NamePromptModal/><Header/><MaintenanceBanner/>

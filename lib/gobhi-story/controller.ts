@@ -1,56 +1,40 @@
 import { createStoryRenderer, type StoryFrame } from './renderer';
-import { journeyChapters, journeyStops as stops, littleWins, meals, contexts, mapPlaces, routineSteps } from './journey';
+import { journeyChapters, journeyStops as stops, meals, workouts } from './journey';
 import { phoneHandoff, storyStaging } from './staging';
 
 const scenes = [
- {name:'hello',label:'A LITTLE COMPANY FOR YOUR EVERYDAY.'},
- {name:'phone',kicker:'A LITTLE LOOK INSIDE',title:'Your day.<br> In my hands.',description:'Come along. Let’s make a little room<br> for the everyday that feels good.',label:'YOUR EVERYDAY, IN GOOD HANDS.'},
- {name:'perspective',kicker:'COME OVER HERE',title:'See it from<br> my side.',description:'A little closer.<br> There’s a whole everyday in here.',label:'INTO GOBHI’S EVERYDAY.'},
- {name:'plan',kicker:'START WITH YOUR GOAL',title:'YOUR GOAL.<br> YOUR PLAN.',description:'Home, your gym, or a little wellbeing.<br> Build a week that gets you there.',label:'ONE GOAL / A WEEK THAT FITS.'},
- {name:'assistant',kicker:'A LITTLE HELP FROM GOBHI',title:'ASK A LITTLE.<br> DO A LITTLE.',description:'Your context. A useful suggestion.<br> You choose what to save and start.',label:'ASK GOBHI / A LITTLE HELP, YOUR CHOICE.'},
- {name:'today',kicker:'ONE CONNECTED DAY',title:'YOUR PLAN.<br> YOUR TODAY.',description:'Water, food and a little movement.<br> Every little log belongs to the same day.',label:'TODAY / YOUR LITTLE WINS, TOGETHER.'},
- {name:'water',kicker:'FIRST, A LITTLE HYDRATION',title:'SIP. LOG.<br> LET’S GO.',description:'Choose a glass, then log it.<br> Your total updates in Today.',label:'WATER / EVERY LITTLE SIP COUNTS.'},
- {name:'food',kicker:'THEN, A LITTLE FUEL',title:'GOOD FOOD.<br> GOOD MOOD.',description:'Pick something familiar for lunch.<br> Keep scrolling. We’ll save you a little effort.',label:'FOOD / FAMILIAR MEALS, LESS EFFORT.'},
- {name:'workout',kicker:'TIME FOR YOUR OWN STRONG',title:'YOUR SETS.<br> YOUR STRONG.',description:'A little scroll. One set stronger.<br> Your effort, remembered in Today.',label:'MOVEMENT / YOUR EFFORT, RECORDED.'},
- {name:'history',kicker:'LOOK AT THAT LITTLE DAY',title:'SMALL STEPS.<br> LOOK AT YOU.',description:'Watch your little efforts add up<br> toward your goal. Your day, your week, and room for rest.',label:'PROGRESS / SMALL THINGS, REAL MOMENTUM.'},
- {name:'buddies',kicker:'YOUR PEOPLE, YOUR KIND OF GOOD',title:'YOUR PEOPLE.<br> YOUR PACE.',description:'Find a buddy. Chat. Share your wins.<br> A little stronger, together.',label:'BUDDIES / YOUR PEOPLE ARE PART OF THE PROGRESS.'},
- {name:'map',kicker:'YOUR WORLD, A LITTLE BIGGER',title:'MORE PLACES.<br> MORE YOU.',description:'Explore gyms and places to move.<br> Find your own kind of spot.',label:'MAP / FIND YOUR KIND OF FITNESS.'},
- {name:'coins',kicker:'A LITTLE CELEBRATION',title:'SHOW UP.<br> GLOW UP.',description:'That little day? Worth celebrating.<br> Every win gets you closer to your goal.',label:'GOBHI COINS / MAKE THE EVERYDAY FEEL GOOD.'},
- {name:'join',label:'A LITTLE BETTER, TOGETHER.'},
+ {name:'hello',label:'90 DAYS. NO SUGAR-COATING.'},
+ {name:'phone',kicker:'TYPE 2 DIABETES AND PREDIABETES',title:'Your report.<br> Your next move.',description:'See how Gobhi helps you build a routine<br> you can follow between doctor visits.',label:'A PLAN FOR THE WEEKS BETWEEN TESTS.'},
+ {name:'perspective',kicker:'A WEEK WITH GOBHI',title:'What can you<br> do this week?',description:'Pick a meal, make time to move<br> and try a reset for a busy day.',label:'TRY THE PLAN.'},
+ {name:'report',kicker:'DAY 0',title:'START WITH<br> YOUR REPORT.',description:'Use your starting results for follow-up.<br> Here’s what you can do this week.',label:'DAY 0 / PICK YOUR FIRST STEP.'},
+ {name:'eat',kicker:'MEALS',title:'PLAN YOUR<br> NEXT PLATE.',description:'Choose a familiar Indian meal<br> and get a practical prep idea.',label:'BETWEEN TESTS / MAKE MEALS FIT.'},
+ {name:'move',kicker:'MOVEMENT',title:'MAKE TIME<br> TO MOVE.',description:'Try a short home routine or plan<br> a session at the gym.',label:'BETWEEN TESTS / CHOOSE A ROUTINE.'},
+ {name:'habit',kicker:'WHEN LIFE INTERRUPTS',title:'MISSED A DAY?<br> PICK ONE STEP.',description:'Start small when the week gets busy.<br> Try a reset you can do tomorrow.',label:'BETWEEN TESTS / GET BACK ON TRACK.'},
+ {name:'consult',kicker:'TALK IT THROUGH',title:'FIND THE<br> RIGHT PLAN.',description:'Request a call with Phool Gobhi<br> to ask what fits your week.',label:'BETWEEN TESTS / TALK TO THE TEAM.'},
+ {name:'compare',kicker:'FOLLOW-UP',title:'SEE WHAT<br> CHANGED.',description:'Put your follow-up beside your first report.<br> Talk through the next step with your doctor.',label:'FOLLOW-UP / REVIEW AND ADJUST.'},
+ {name:'join',label:'DON’T LEAVE YOUR HBA1C ON READ.'},
 ];
 const smooth = (a: number, b: number, v: number) => { const t = Math.max(0, Math.min(1, (v-a)/(b-a))); return t*t*(3-2*t); };
-const tabChapters: Record<string, string> = { Home: 'today', Train: 'workout', Map: 'map', Buddies: 'buddies', You: 'history' };
+const tabChapters: Record<string, string> = { 'Day 0': 'report', Eat: 'eat', Move: 'move', Habits: 'habit', Talk: 'consult', 'Day 90': 'compare' };
+/** The last chapter is the join panel; the app chapters sit between the intro and it. */
+const JOIN = stops.length - 1;
 
-function phoneSummary({ scene, demo: day, rewardPhase }: StoryFrame) {
-  const hydration = `${day.water} ml of water logged towards 2.5 litres.`;
-  const meal = day.loggedMeal ? `${meals[day.loggedMeal].name} logged.` : 'No meal logged yet.';
-  const movement = day.context === 'wellbeing'
-    ? (day.wellbeingDone ? 'Wellbeing intentions saved.' : 'Wellbeing intentions are open.')
-    : `${day.workoutSets} of 3 workout sets logged.`;
+function phoneSummary({ scene, demo: day }: StoryFrame) {
   switch (journeyChapters[scene]) {
-    case 'plan':
-      return `${day.planSaved ? 'Saved week' : 'Sample week'} for ${contexts[day.context]}. ${day.context === 'wellbeing' ? 'Wellbeing intentions' : `${day.trainingDays} training days`}. Daily targets are 2.5 litres of water, 8,000 steps and 8 hours of sleep.`;
-    case 'assistant':
-      return `Sample 20-minute routine. ${routineSteps[day.context].join('. ')}. ${day.routineStarted ? 'Ready to start.' : day.routineSaved ? 'Saved to your sample routines.' : 'Ready to review.'}`;
-    case 'today':
-      return `Today. ${littleWins(day)} of 3 little wins. ${hydration} ${meal} ${movement}`;
-    case 'water':
-      return `Hydration. ${hydration} Selected glass is ${day.waterAmount} ml.`;
-    case 'food': {
-      const selected = meals[day.meal];
-      return `Lunch preview. ${selected.name}, with ${selected.protein} protein, ${selected.carbs} carbs and ${selected.fat} fat. ${meal}`;
-    }
-    case 'workout':
-      if (day.context === 'wellbeing') return `Wellbeing. A gentle walk, 8 hours of sleep and a mood check-in. ${movement}`;
-      return `${(day.loggedWorkoutContext || day.context) === 'home' ? 'Bodyweight squat' : 'Goblet squat with 24 kg'}. Three sets of 10 reps. ${movement}`;
-    case 'history':
-      return `${day.historyWeek ? 'Illustrative week chart' : 'Today’s progress'}. ${littleWins(day)} little wins today. ${hydration} ${meal} ${movement}`;
-    case 'buddies':
-      return `Sample buddy Asha. ${day.buddyShared ? 'You shared a sample win.' : day.buddyFollowing ? 'You follow Asha.' : 'You can follow Asha and then share a sample win.'}`;
-    case 'map':
-      return `Sample map. Selected place is ${mapPlaces[day.mapPlace]}. Use Explore another place to cycle through the sample locations.`;
-    case 'coins':
-      return rewardPhase === 'won' ? `${day.coins} sample Gobhi coins collected.` : rewardPhase === 'spinning' ? 'The sample reward wheel is spinning.' : 'Spin the wheel to collect a sample reward.';
+    case 'report':
+      return `Sample HbA1c report, 6.1 percent. ${day.reportSaved ? 'Starting point set. Next, plan a meal.' : 'Use it as your starting point.'}`;
+    case 'eat':
+      return `Meal option: ${meals[day.meal].name}. ${meals[day.meal].next}`;
+    case 'move':
+      return `${workouts[day.workout].title}. ${workouts[day.workout].next}`;
+    case 'habit':
+      return day.habitReset ? 'Reset picked. Plan tomorrow’s lunch.' : 'Try a small reset after a busy day.';
+    case 'consult':
+      return 'Request an introductory call with Phool Gobhi to talk about plan options and support.';
+    case 'compare':
+      return day.compared
+        ? 'The example leaves the follow-up result blank. Discuss what changed and what to do next with your doctor.'
+        : 'Compare your starting point and follow-up once you have both results.';
     default:
       return '';
   }
@@ -71,17 +55,26 @@ export function mountGobhiStory(root: HTMLElement) {
   if (!instance) return () => lifecycle.abort();
   const renderer = instance;
   const flowingEnding = matchMedia('(max-width: 639px) and (max-height: 640px)');
-  let active = 0, reduced = false, queued = 0, renderedScene = '';
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0, reduced = motion.matches, queued = 0, renderedScene = -1;
   let focusDestination: number | undefined;
   let lastFrame: StoryFrame | undefined, feedbackScene = '', feedbackMessage = '';
   let interactionKey = '';
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
-  const totalScroll = () => Math.max(1, flowingEnding.matches
+  const embedded = root.closest<HTMLElement>('#app-preview');
+  const origin = () => embedded ? embedded.getBoundingClientRect().top + scrollY : 0;
+  const totalScroll = () => Math.max(1, (embedded || flowingEnding.matches
     ? $('#join').getBoundingClientRect().top + scrollY
-    : document.documentElement.scrollHeight - innerHeight);
+    : document.documentElement.scrollHeight - innerHeight) - origin());
+  const syncLive = () => {
+    const live = !embedded || scrollY >= origin() - 1;
+    $('.story-content').inert = !live;
+    if (embedded && root.dataset.tourActive !== String(live)) root.dataset.tourActive = String(live);
+  };
   const scrollTarget = () => {
     queued = 0;
-    renderer.setProgress(Math.max(0, Math.min(1, scrollY / totalScroll())), reduced);
+    syncLive();
+    renderer.setProgress(Math.max(0, Math.min(1, (scrollY - origin()) / totalScroll())), reduced);
   };
   function focusChapter(index: number) {
     $(index === 0 ? '#story-heading' : index === stops.length - 1 ? '#join-heading' : '#scene-heading').focus({ preventScroll: true });
@@ -91,7 +84,7 @@ export function mountGobhiStory(root: HTMLElement) {
     if (index === -1) return;
     focusDestination = focus ? index : undefined;
     if (phone) renderer.navigate(stops[index]);
-    scrollTo({ top: totalScroll() * stops[index], behavior: reduced || instant || phone ? 'instant' : 'smooth' });
+    scrollTo({ top: origin() + totalScroll() * stops[index], behavior: reduced || instant || phone ? 'instant' : 'smooth' });
     if (focus && active === index && Math.abs((lastFrame?.progress ?? 0) - stops[index]) < .002) {
       focusChapter(index);
       focusDestination = undefined;
@@ -114,84 +107,98 @@ export function mountGobhiStory(root: HTMLElement) {
     scrollTarget();
   }
   function renderInteraction(state: StoryFrame) {
-    const waterPhase=state.waterEntry==='saved'?'saved':state.waterPreview>1?'pouring':'ready';
-    const key = state.scene + JSON.stringify(state.demo) + feedbackScene + feedbackMessage + state.rewardPhase + (state.scene===6?waterPhase:'');
+    const key = state.scene + JSON.stringify(state.demo) + feedbackScene + feedbackMessage;
     if (key === interactionKey) return;
     interactionKey = key;
     const day = state.demo, index = state.scene, action = $<HTMLButtonElement>('#interaction-action');
-    $('#water-choices').hidden = index !== 6 || waterPhase==='saved'; $('#meal-choices').hidden = index !== 7;
-    root.querySelectorAll<HTMLElement>('[data-water-amount],[data-phone-water-amount]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.waterAmount ?? button.dataset.phoneWaterAmount) === day.waterAmount)));
+    $('#meal-choices').hidden = index !== 4;
+    $('#workout-choices').hidden = index !== 5;
+    $('#plan-call-link').hidden = index !== 7;
     root.querySelectorAll<HTMLElement>('[data-meal]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.meal === day.meal)));
-    $('#plan-choices').hidden=index!==3;
-    $('#context-choices').hidden=index!==3;
-    $('#training-choices').hidden=index!==3||day.context==='wellbeing';
-    root.querySelectorAll<HTMLElement>('[data-context]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.context===day.context)));
-    root.querySelectorAll<HTMLElement>('[data-training-days]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.trainingDays)===day.trainingDays)));
+    root.querySelectorAll<HTMLElement>('[data-workout]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workout === day.workout)));
     let stat = '', detail = '', label = '', done = false, follow = '';
-    if(index===3){stat=contexts[day.context];detail=day.context==='wellbeing'?'Water, steps, sleep and mood.':`${day.trainingDays} training days. Rest has a place, too.`;label=day.planSaved?'Ask Gobhi next':'Save this plan';done=day.planSaved;follow='A little help from Gobhi';}
-    if(index===4){stat=day.routineStarted?'Ready for your day':day.routineSaved?'Saved to your routines':'20 minutes. Your kind of good.';detail='Illustrative AI suggestion. You choose what to keep.';label=day.routineStarted?'See your Today':day.routineSaved?'Start this routine':'Save this routine';done=day.routineStarted;follow='Your connected Today';}
-    if(index===5){stat=`${littleWins(day)} of 3 little wins`;detail=`${day.water} ml of water logged in Today.`;label='Open water log';}
-    if(index===10){stat=day.buddyShared?'A little win, shared':day.buddyFollowing?'Your people, found':'Meet Asha, your sample buddy';detail=day.buddyShared?'Your effort belongs in the story, too.':'Discover people. Chat with matches. Share your records.';label=day.buddyShared?'Win shared':day.buddyFollowing?'Share your sample win':'Follow Asha';done=day.buddyShared;follow='Explore your world';}
-    if(index===11){stat=mapPlaces[day.mapPlace];detail='Illustrative places. Your location stays private.';label='Explore another place';done=true;follow='A little celebration';}
-
-    if (index === 6) {
-      stat = `${day.water} ml logged`;
-      detail = waterPhase==='saved'?'+ '+day.waterAmount+' ml saved to Today.':waterPhase==='pouring'?'Preview pour. Pick a glass to log it.':'Choose how much water to log.';
-      label = waterPhase==='saved'?'Back to Today':`Log ${day.waterAmount} ml`;
-      done = waterPhase==='saved'; follow = 'Then, a little fuel';
-      root.dataset.waterPhase=waterPhase;
+    if (index === 3) {
+      stat = day.reportSaved ? 'Your starting point is set' : 'Day 0 · sample HbA1c 6.1%';
+      detail = day.reportSaved ? 'Pick a meal you can plan this week.' : 'Use the sample report to try your first week.';
+      label = day.reportSaved ? 'Starting point set ✓' : 'Start from this report';
+      done = day.reportSaved; follow = 'Then, meals';
     }
-    if (index === 7) { stat = meals[day.meal].short; detail = day.foodSaved && day.loggedMeal === day.meal ? 'Saved to your sample journal.' : 'Scroll to save. Or log your own.'; done = day.foodSaved && day.loggedMeal === day.meal; label = done ? 'Meal logged ✓' : 'Log this meal'; follow = 'Make a little move'; }
-    if (index === 8) { stat = `${day.workoutSets} of 3 sets logged`; detail = day.workoutSaved?'Three little efforts. All remembered.':'Scroll to log. Or tap for your next set.'; done = day.workoutSaved; label = done ? 'Workout saved ✓' : `Log set ${day.workoutSets+1}`; follow = 'See it adding up'; }
-    if(index===8&&day.context==='wellbeing'){stat=day.wellbeingDone?'A little reset, saved':'A little room for you';detail='A walk, sleep intention and check-in. No workout needed.';label=day.wellbeingDone?'Intentions saved':'Save sample intentions';done=day.wellbeingDone;follow='See it adding up';}
-    if (index === 9) { stat = `${littleWins(day)} little wins`; detail = 'Your sample day, remembered.'; label = day.historyWeek ? 'Back to today' : 'See your week'; done = true; follow = 'Meet your people'; }
-    if (index === 12) { stat = state.rewardPhase==='spinning'?'A little suspense...':state.rewardPhase==='won'?'+20 Gobhi coins':littleWins(day)?`${littleWins(day)} little wins`:'Showing up counts.'; detail = 'Sample reward · no cash value'; done = state.rewardPhase==='won'; label = done?'Reward collected ✓':state.rewardPhase==='spinning'?'Spinning…':'Spin the wheel'; follow = 'Get the app'; if(root.dataset.rewardPhase!==state.rewardPhase)root.dataset.rewardPhase=state.rewardPhase; }
+    if (index === 4) {
+      done = day.loggedMeal === day.meal;
+      stat = meals[day.meal].short;
+      detail = meals[day.meal].next;
+      label = done ? 'Meal picked ✓' : 'Plan this meal';
+      follow = 'Then, movement';
+    }
+    if (index === 5) {
+      stat = workouts[day.workout].title;
+      detail = workouts[day.workout].next;
+      label = day.strengthSaved ? 'Routine picked ✓' : 'Choose this routine';
+      done = day.strengthSaved; follow = 'Then, habits';
+    }
+    if (index === 6) {
+      stat = 'Had a busy day?';
+      detail = 'Pick one thing for tomorrow: decide what’s for lunch.';
+      label = day.habitReset ? 'Reset picked ✓' : 'Pick this reset';
+      done = day.habitReset; follow = 'Then, talk it through';
+    }
+    if (index === 7) {
+      stat = 'Talk with Phool Gobhi';
+      detail = 'Ask about the plans and what support is available.';
+      label = 'Next: follow-up';
+    }
+    if (index === 8) {
+      stat = day.compared ? 'Day 0 and Day 90, lined up' : 'Day 90 is waiting for its test';
+      detail = day.compared ? 'Talk through the next step with your doctor.' : 'See what a follow-up comparison looks like.';
+      label = day.compared ? 'Back to your two reports' : 'Compare Day 0 and Day 90';
+      done = true; follow = 'See the plans';
+    }
     $('#interaction-stat').textContent = stat; $('#interaction-detail').textContent = detail;
     const summary = $('#phone-screen-summary');
     const description = phoneSummary(state);
     if (summary.textContent !== description) summary.textContent = description;
     action.textContent = label;
-    action.disabled = ((index === 7 || index === 8) && done) || (index === 12 && state.rewardPhase !== 'idle') || (index===10&&day.buddyShared);
+    action.disabled = index >= 3 && index <= 6 && done;
     const phoneAction = $<HTMLButtonElement>('#demo-action');
     phoneAction.disabled = action.disabled;
     phoneAction.setAttribute('aria-label', label);
     const feedback = $('#interaction-feedback');
-    const message = index===12&&state.rewardPhase==='spinning'?'Here comes your little win.':index===12&&state.rewardPhase==='won'?'+20 sample Gobhi coins. Nice one!':index===8&&day.workoutScrollSets>=day.workoutSets&&day.workoutScrollSets>0?day.workoutSaved?'Your workout, saved along the way.':`Set ${day.workoutSets}, logged with your scroll.`:index===6&&waterPhase!=='saved'?'Sample day · yours to try':feedbackScene === state.screen ? feedbackMessage : index===7&&day.foodScrollLogged?'Lunch, saved with your scroll.':'Sample day · yours to try';
+    const message = feedbackScene === state.screen && feedbackMessage ? feedbackMessage : 'Try a step in the sample plan';
     if (feedback.textContent !== message) feedback.textContent = message;
     const next = $('#journey-follow'); next.hidden = !done; next.innerHTML = follow + ' <span aria-hidden="true">→</span>';
   }
   function renderFrame(state: StoryFrame) {
     lastFrame = state; active = state.scene;
-    const scene = active===8&&state.demo.context==='wellbeing'?{...scenes[active],title:'A LITTLE SPACE.<br> A BETTER DAY.',description:'Steps, sleep and a check-in.<br> Your wellbeing belongs here, too.'}:scenes[active], p = state.progress;
-    if (renderedScene !== active+state.demo.context) {
-      renderedScene = active+state.demo.context;
-      root.dataset.phase = active === 0 ? 'hello' : active === 13 ? 'join' : active >= 3 ? 'app' : 'setup';
+    const scene = scenes[active], p = state.progress;
+    if (renderedScene !== active) {
+      renderedScene = active;
+      root.dataset.phase = active === 0 ? 'hello' : active === JOIN ? 'join' : active >= 3 ? 'app' : 'setup';
       root.dataset.scene = scene.name;
-      $('#scene-copy').hidden = active === 0 || active === 13;
-      $('#intro-caption').hidden = active !== 0; $('#join-panel').hidden = active !== 13;
-      $('#app-interaction').hidden = active < 3 || active > 12;
+      $('#scene-copy').hidden = active === 0 || active === JOIN;
+      $('#intro-caption').hidden = active !== 0; $('#join-panel').hidden = !embedded && active !== JOIN;
+      $('#app-interaction').hidden = active < 3 || active >= JOIN;
       $('#scroll-hint').hidden = active >= 3;
       $('#scene-kicker').textContent = scene.kicker || '';
       $('#scene-heading').innerHTML = scene.title || '';
-      if (active >= 3 && active <= 12) $('#scene-heading').setAttribute('aria-describedby', 'phone-screen-summary');
+      if (active >= 3 && active < JOIN) $('#scene-heading').setAttribute('aria-describedby', 'phone-screen-summary');
       else $('#scene-heading').removeAttribute('aria-describedby');
       $('#scene-description').innerHTML = scene.description || '';
       $('.edition').textContent = scene.label || '';
     }
     root.style.setProperty('--story-p', p.toFixed(4));
     const left = active ? (stops[active-1]+stops[active])/2 : 0;
-    const right = active < 13 ? (stops[active]+stops[active+1])/2 : 1;
+    const right = active < JOIN ? (stops[active]+stops[active+1])/2 : 1;
     const fade = reduced ? 1 : smooth(left,left+(right-left)*.25,p)*(1-smooth(right-(right-left)*.25,right,p))
       * (active === 3 ? smooth(phoneHandoff.settled, stops[3] - .0005, p) : 1);
     $('#scene-copy').style.opacity = String(active === 2 ? 1-smooth(.18,.21,p) : fade);
-    const joinReveal = reduced ? 1 : storyStaging(p, innerWidth < 1024).joinReveal;
+    const joinReveal = embedded || reduced ? 1 : storyStaging(p, innerWidth < 1024).joinReveal;
     $('#join-panel').style.opacity = String(joinReveal);
     $('#join-panel').style.pointerEvents = joinReveal < .5 ? 'none' : 'auto';
     $('#join-panel').inert = joinReveal < .5;
     const blocked = fade < .5 || state.phoneTransitioning;
     const panel = $('#app-interaction'); panel.style.opacity = String(fade); panel.style.pointerEvents = blocked ? 'none' : 'auto';
     panel.inert = blocked;
-    if (active >= 3 && active <= 12) renderInteraction(state);
+    if (active >= 3 && active < JOIN) renderInteraction(state);
     const compactNav = state.navRects.some(rect => rect.width < 24);
     $('.story-controls').classList.toggle('compact-phone-nav', compactNav);
     root.querySelectorAll<HTMLButtonElement>('[data-phone-tab]').forEach(button => {
@@ -204,21 +211,14 @@ export function mountGobhiStory(root: HTMLElement) {
       else Object.assign(button.style, { left: rect.x + 'px', top: rect.y + 'px', width: rect.width + 'px', height: Math.max(28, rect.height) + 'px' });
     });
     const button = $('#demo-action'), rect = state.actionRect;
-    button.hidden = !rect || active < 3 || active > 12;
+    button.hidden = !rect || active < 3 || active >= JOIN;
     button.inert = blocked;
-    const optionsBottom = Math.max(0, ...state.waterAmountRects.map(option => option.y + option.height));
     if(rect){
       const navTop=Math.min(Infinity,...state.navRects.map(r=>r.y));
-      const hitHeight=Math.max(rect.height,Math.min(40,navTop-optionsBottom-4));
-      const hitY=Math.max(optionsBottom+1,Math.min(rect.y,navTop-hitHeight-3));
+      const hitHeight=Math.max(rect.height,Math.min(40,navTop-rect.y-4));
+      const hitY=Math.min(rect.y,navTop-hitHeight-3);
       placeHotspot(button,{...rect,y:hitY,height:hitHeight},blocked);
     }
-    placeHotspot($('#phone-water-row'),state.waterRowRect,blocked,32);
-    root.querySelectorAll<HTMLButtonElement>('[data-phone-water-amount]').forEach(choice => {
-      const option=state.waterAmountRects.find(rect=>rect.amount===Number(choice.dataset.phoneWaterAmount));
-      const hitHeight=option?Math.max(28,option.height):0;
-      placeHotspot(choice,option?{...option,y:option.y+option.height-hitHeight,height:hitHeight}:null,blocked);
-    });
     if (!state.phoneTransitioning && focusDestination === active && Math.abs(p - stops[active]) < .002) {
       focusChapter(active);
       focusDestination = undefined;
@@ -232,19 +232,21 @@ export function mountGobhiStory(root: HTMLElement) {
     const y = rect.y-(height-rect.height)/2;
     Object.assign(button.style,{left:'0',top:'0',transform:`translate3d(${rect.x}px,${y}px,0)`,width:rect.width+'px',height:height+'px'});
   }
-  const openWater = () => go('water', { focus: true, phone: true });
   function act() {
     if (!lastFrame || lastFrame.phoneTransitioning) return;
-    if(lastFrame.screen==='home'){openWater();return;}
-    if(lastFrame.screen==='water' && lastFrame.waterEntry==='saved'){go('today', { focus: true, phone: true });return;}
-    if(lastFrame.screen==='plan'&&lastFrame.demo.planSaved){go('assistant', { focus: true });return;}
-    if(lastFrame.screen==='assistant'&&lastFrame.demo.routineStarted){go('today', { focus: true });return;}
-    feedbackScene = lastFrame.screen;
-    const message = renderer.act(lastFrame.screen==='workout'&&lastFrame.demo.context==='wellbeing'?'wellbeing':lastFrame.screen);
+    const { screen, demo: day } = lastFrame;
+    if (screen === 'report' && day.reportSaved) { go('eat', { focus: true }); return; }
+    if (screen === 'eat' && day.loggedMeal === day.meal) { go('move', { focus: true }); return; }
+    if (screen === 'move' && day.strengthSaved) { go('habit', { focus: true }); return; }
+    if (screen === 'habit' && day.habitReset) { go('consult', { focus: true }); return; }
+    if (screen === 'consult') { go('compare', { focus: true }); return; }
+    const name = screen === 'report' ? 'report' : screen === 'compare' ? 'compare' : screen === 'eat' ? 'food' : screen === 'move' ? 'strength' : screen === 'habit' ? 'habit-reset' : '';
+    if (!name) return;
+    feedbackScene = screen;
+    const message = renderer.act(name);
     feedbackMessage = message;
-    if (lastFrame) renderInteraction(lastFrame);
-    if(['water','coins','plan','assistant','map','buddies'].includes(lastFrame.screen)){clearTimeout(toastTimer);$('.toast').classList.remove('visible');}
-    if (message && !['water','coins','plan','assistant','map','buddies'].includes(lastFrame.screen)) {
+    renderInteraction(lastFrame);
+    if (message && (screen === 'eat' || screen === 'move')) {
       clearTimeout(toastTimer); $('.toast').textContent = message; $('.toast').classList.add('visible');
       toastTimer = setTimeout(() => $('.toast').classList.remove('visible'), 2400);
     }
@@ -253,6 +255,10 @@ export function mountGobhiStory(root: HTMLElement) {
   window.addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(scrollTarget); }, { passive: true, signal });
   window.addEventListener('resize', scrollTarget, { signal });
   window.addEventListener('hashchange', goToHash, { signal });
+  motion.addEventListener('change', () => { reduced = motion.matches; setMotion(); }, { signal });
+  const host = embedded?.closest('.report-story');
+  const layout = new ResizeObserver(scrollTarget);
+  if (host) layout.observe(host);
   $('#start-story').addEventListener('click', () => go('phone', { focus: true }), { signal });
   $('#get-app').addEventListener('click', () => go('join', { focus: true }), { signal });
   $('#replay').addEventListener('click', () => {
@@ -264,16 +270,18 @@ export function mountGobhiStory(root: HTMLElement) {
   $('.skip').addEventListener('click', followAnchor, { signal });
   $('#motion').addEventListener('click', () => { reduced = !reduced; setMotion(); }, { signal });
   $('#demo-action').addEventListener('click', act, { signal });
-  $('#phone-water-row').addEventListener('click', openWater, { signal });
   $('#interaction-action').addEventListener('click', act, { signal });
   $('#journey-follow').addEventListener('click', () => go(journeyChapters[active+1], { focus: true }), { signal });
-  root.querySelectorAll<HTMLElement>('[data-water-amount],[data-phone-water-amount]').forEach(button => button.addEventListener('click', () => renderer.act('water-amount',Number(button.dataset.waterAmount ?? button.dataset.phoneWaterAmount)), { signal }));
-  root.querySelectorAll<HTMLElement>('[data-meal]').forEach(button => button.addEventListener('click', () => renderer.act('meal',button.dataset.meal), { signal }));
-  root.querySelectorAll<HTMLElement>('[data-context]').forEach(b=>b.addEventListener('click',()=>renderer.act('context',b.dataset.context),{signal}));
-  root.querySelectorAll<HTMLElement>('[data-training-days]').forEach(b=>b.addEventListener('click',()=>renderer.act('training-days',Number(b.dataset.trainingDays)),{signal}));
+  function previewChoice(kind: 'meal' | 'workout', value?: string) {
+    feedbackMessage = '';
+    renderer.act(kind, value);
+  }
+  root.querySelectorAll<HTMLElement>('[data-meal]').forEach(button => button.addEventListener('click', () => previewChoice('meal', button.dataset.meal), { signal }));
+  root.querySelectorAll<HTMLElement>('[data-workout]').forEach(button => button.addEventListener('click', () => previewChoice('workout', button.dataset.workout), { signal }));
   root.querySelectorAll<HTMLElement>('[data-phone-tab]').forEach(b => b.addEventListener('click', () => go(tabChapters[b.dataset.phoneTab!], { focus: true, phone: true }), { signal }));
-  $('#explore-buddies').addEventListener('click',()=>{go('buddies', { focus: true });$<HTMLDetailsElement>('.story-menu').open=false;},{signal});
-  $('#explore-map').addEventListener('click',()=>{go('map', { focus: true });$<HTMLDetailsElement>('.story-menu').open=false;},{signal});
+  for (const id of ['eat', 'move', 'habit', 'consult'])
+    $('#explore-' + id).addEventListener('click',()=>{go(id, { focus: true });$<HTMLDetailsElement>('.story-menu').open=false;},{signal});
+  $('#explore-compare').addEventListener('click',()=>{go('compare', { focus: true });$<HTMLDetailsElement>('.story-menu').open=false;},{signal});
   const dialog = $<HTMLDialogElement>('#about-dialog'), menu = $<HTMLDetailsElement>('.story-menu');
   menu.open = false;
   document.addEventListener('pointerdown', event => { if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false; }, { signal });
@@ -283,10 +291,10 @@ export function mountGobhiStory(root: HTMLElement) {
   $('.dialog-button').addEventListener('click', () => dialog.close(), { signal });
   dialog.addEventListener('click', event => { const r = dialog.getBoundingClientRect(); if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dialog.close(); }, { signal });
   root.addEventListener('gobhi:ready', () => {
-    $('.story-content').inert = false;
+    syncLive();
     $('.loading').classList.add('done');
     goToHash();
   }, { signal });
   setMotion();
-  return () => { lifecycle.abort(); cancelAnimationFrame(queued); clearTimeout(toastTimer); if (dialog.open) dialog.close(); renderer.dispose(); };
+  return () => { lifecycle.abort(); layout.disconnect(); cancelAnimationFrame(queued); clearTimeout(toastTimer); if (dialog.open) dialog.close(); renderer.dispose(); };
 }
