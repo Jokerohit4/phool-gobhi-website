@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { APP_STORE_URL } from '@/lib/appDeepLink';
+import { brandTagline } from '@/lib/brand';
 
 const BUILDING = [
   {
@@ -31,8 +33,7 @@ const SAFETY_NOTES = [
 
 export default function AboutPage() {
   const androidUrl = '/download/android';
-  const iosUrl = process.env.NEXT_PUBLIC_APP_STORE_URL ||
-    'https://apps.apple.com/app/id6804278072';
+  const iosUrl = APP_STORE_URL;
 
   return (
     <div className="bg-cream-50 dark:bg-gray-950">
@@ -42,7 +43,7 @@ export default function AboutPage() {
             A health companion for everyday life
           </p>
           <h1 className="mb-6 max-w-3xl text-4xl font-semibold leading-tight text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
-            Know how healthy you really are.
+            {brandTagline}
           </h1>
           <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
             <p>
@@ -141,7 +142,7 @@ export default function AboutPage() {
             <h2 className="mb-4 text-3xl font-semibold text-gray-900 dark:text-white">For adults who want the full picture</h2>
             <p className="leading-relaxed text-gray-700 dark:text-gray-300">
               Adults who train, want to know whether it&apos;s working, and want a clearer view of their health.
-              We&apos;re starting in Bengaluru and Delhi NCR.
+              We&apos;re starting in Gurugram.
             </p>
           </div>
         </div>

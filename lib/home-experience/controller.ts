@@ -37,17 +37,18 @@ export function mountGobhiStory(root: HTMLElement) {
   let lastFrame: StoryFrame | undefined, feedbackScene = '', feedbackMessage = '';
   let interactionKey = '';
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
-  let totalScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const measureScroll = () => Math.max(1, root.getBoundingClientRect().bottom + scrollY - innerHeight);
+  let totalScroll = measureScroll();
   const scrollTarget = () => {
     queued = 0;
     renderer.setProgress(Math.max(0, Math.min(1, scrollY / totalScroll)), reduced);
   };
   const resize = () => {
-    totalScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    totalScroll = measureScroll();
     scrollTarget();
   };
   const layout = new ResizeObserver(resize);
-  layout.observe(document.body);
+  layout.observe(root);
   function go(index: number) {
     scrollTo({ top: totalScroll * stops[Math.max(0, Math.min(stops.length-1, index))], behavior: reduced ? 'instant' : 'smooth' });
   }

@@ -1,6 +1,7 @@
 'use client';
 
 import { WHATSAPP_URL, WHATSAPP_DISPLAY } from '@/lib/contact';
+import { brandInstagram, brandLinkedIn, brandTagline } from '@/lib/brand';
 import Link from 'next/link';
 import PhoolGobhiLogo from './PhoolGobhiLogo';
 import { motion } from 'framer-motion';
@@ -54,7 +55,7 @@ export default function Footer() {
               </span>
             </motion.div>
             <p className="text-sm leading-relaxed font-medium text-gray-600 dark:text-gray-500">
-              Track Indian meals, strength workouts and dated HbA1c results in one place.
+              {brandTagline}
             </p>
           </motion.div>
 
@@ -65,7 +66,7 @@ export default function Footer() {
               {[
                 { href: '/gyms', label: 'Find Gyms' },
                 { href: '/how-it-works', label: 'How It Works' },
-                { href: '/team', label: 'About Us' },
+                { href: '/about', label: 'About Phool Gobhi' },
                 { href: '/policies/cancellation', label: 'Cancellation Policy' },
                 { href: '/policies/terms', label: 'Terms of Service' },
                 { href: '/policies/privacy', label: 'Privacy Policy' },
@@ -93,6 +94,8 @@ export default function Footer() {
             <ul className="space-y-3 text-sm">
               {[
                 { href: '/blog', label: 'Blog' },
+                { href: '/team', label: 'Team' },
+                { href: '/testimonials', label: 'Reviews' },
                 { href: '/careers', label: 'Careers' },
                 { href: '/partnerships', label: 'Partnerships' },
                 { href: '/contact', label: 'Contact' },
@@ -117,6 +120,8 @@ export default function Footer() {
           <motion.div variants={itemVariants}>
             <h4 className="font-bold text-gray-900 dark:text-gray-100 mb-4 text-lg">Connect</h4>
             <ul className="space-y-3 text-sm">
+              <li><a href={brandLinkedIn} className="hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors font-medium">LinkedIn</a></li>
+              <li><a href={brandInstagram} className="hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors font-medium">Instagram</a></li>
               <motion.li whileHover={{ x: 4 }} transition={{ type: 'spring', stiffness: 300 }}>
                 <a
                   href={WHATSAPP_URL}

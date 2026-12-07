@@ -150,7 +150,7 @@ export default function Header() {
             </div>
 
             <Link
-              href="/#join"
+              href="/app"
               onClick={() => trackCta('get_app_header_desktop')}
               className="site-header-cta hidden md:inline-flex items-center gap-2 px-6 py-2.5 rounded-lg bg-emerald-700 text-white font-semibold text-sm transition-all"
             >
@@ -219,7 +219,7 @@ export default function Header() {
               <ThemeSwitch />
             </div>
             <Link
-              href="/#join"
+              href="/app"
               onClick={() => {
                 trackCta('get_app_header_mobile');
                 setIsOpen(false);

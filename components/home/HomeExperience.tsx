@@ -45,7 +45,7 @@ export default function HomeExperience({ androidUrl, iosUrl }: { androidUrl: str
         <button className="header-cta" id="get-app">Join the ecosystem <span>↗</span></button>
       </div>
     </header>
-    <h1 className="sr-only">Hi, I am Gobhi. Your health and fitness expert.</h1>
+    <h1 className="sr-only">Build a free fitness routine with Phool Gobhi</h1>
     <div className="sr-only"><p>Your training, daily habits and little wins, together with Phool Gobhi.</p><ul><li>Build a weekly plan that fits home, your gym, or wellbeing.</li><li>Ask Gobhi for a sample routine, review it and choose what to save.</li><li>See the same plan and completed habits in Today.</li><li>Find fitness buddies, chat with matches and share your personal records.</li><li>Explore the Map.</li><li>Log your water and food.</li><li>Record workout sets, reps and weights.</li><li>Look back at your history.</li><li>Celebrate your progress with Gobhi coins.</li></ul></div>
     <div className="world"><canvas id="story-canvas" role="img" aria-label="Follow Gobhi from a wave hello into an interactive day with the Phool Gobhi app. Scroll to explore, or use the app controls to try logging."/><div className="vignette"/><div className="app-atmosphere" aria-hidden="true"/></div>
     <div className="loading" role="status">
@@ -59,7 +59,7 @@ export default function HomeExperience({ androidUrl, iosUrl }: { androidUrl: str
     </div>
     <div className="no-webgl-message">
       <Image src="/gobhi/gobhi.png" width={100} height={100} alt="Gobhi, your fitness buddy"/>
-      <h2>A little better,<br/>together.</h2><p>Your water, food, workouts and little wins. Bring your everyday together with Phool Gobhi.</p>
+      <h2>Build your fitness<br/>routine for free.</h2><p>Plan your workouts, log meals and water, and see your progress with Gobhi.</p>
       <AppStoreLinks androidUrl={androidUrl} iosUrl={iosUrl}/>
       <button className="text-button" onClick={() => location.reload()}>Meet Gobhi in 3D <span>↻</span></button>
       <Link href="/" className="text-button">All journeys</Link>
@@ -68,7 +68,7 @@ export default function HomeExperience({ androidUrl, iosUrl }: { androidUrl: str
     <noscript><style>{'.public-home .loading,.public-home .world,.public-home .scroll-story{display:none!important}.public-home .no-webgl-message{display:flex!important}'}</style></noscript>
     <section className="scene-copy" id="scene-copy" aria-live="polite" hidden><p className="eyebrow" id="scene-kicker"/><h2 id="scene-heading"/><p id="scene-description"/></section>
     <div className="intro-caption" id="intro-caption">
-      <span>GOOD HABITS. A LITTLE COMPANY.</span>
+      <span className="fitness-offer">Free fitness &amp; habits</span>
       <button className="text-button" id="start-story">Come, take a look <span>↓</span></button>
     </div>
     <nav className="phone-nav-targets" aria-label="App preview navigation">{['Home','Train','Map','Buddies','You'].map(tab=><button key={tab} data-phone-tab={tab} aria-label={`App preview: ${tab}`} hidden/>)}</nav>
@@ -83,7 +83,7 @@ export default function HomeExperience({ androidUrl, iosUrl }: { androidUrl: str
       <div className="interaction-main"><div><strong id="interaction-stat"/><p id="interaction-detail"/></div><button id="interaction-action" className="interaction-action">Log a glass <span aria-hidden="true">+</span></button></div>
       <div className="interaction-footer"><span id="interaction-feedback" role="status" aria-live="polite">Sample day · yours to try</span><button id="journey-follow" hidden>Then, a little fuel <span aria-hidden="true">→</span></button></div>
     </aside>
-    <div className="join-panel" id="join-panel" hidden><p className="eyebrow">YOUR GYM. YOUR PEOPLE. YOUR EVERYDAY.</p><h2>Join our<br/><span>ecosystem.</span></h2><p>Your training, habits and fitness buddies.<br/>A little better, together with Phool Gobhi.</p>
+    <div className="join-panel" id="join-panel" hidden><p className="eyebrow">YOUR GYM. YOUR PEOPLE. YOUR EVERYDAY.</p><h2>Start for <span>free.</span></h2><p>Plan your workouts, build daily habits and find your fitness people.</p>
       <AppStoreLinks androidUrl={androidUrl} iosUrl={iosUrl} primary/>
       <button className="replay text-button" id="replay">Say hi again <span>↺</span></button><SiteLinks/>
     </div>

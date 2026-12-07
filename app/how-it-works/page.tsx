@@ -1,6 +1,7 @@
 'use client';
 
 import { WHATSAPP_URL } from '@/lib/contact';
+import { brandDescription, brandHeadline } from '@/lib/brand';
 import { motion } from 'framer-motion';
 import { PosterFill, PosterOutline, StickerBadge } from '@/components/Poster';
 
@@ -88,17 +89,16 @@ export default function HowItWorksPage() {
         <div className="container-custom max-w-3xl relative z-10">
           <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-              Blood sugar habits for people with prediabetes or diabetes
+              How Phool Gobhi works
             </p>
             <h1 className="font-display text-6xl md:text-7xl mb-4">
-              <PosterOutline>Day 0 to Day 90.</PosterOutline> <PosterFill color="terracotta">Gobhi keeps the receipts.</PosterFill>
+              <PosterOutline>{brandHeadline.first}</PosterOutline> <PosterFill color="terracotta">{brandHeadline.second}</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-              Log Indian meals and strength workouts, and compare dated HbA1c results over 90 days.
-              Add 90-day Metabolic Guidance in the app: launch price ₹13,000 (list price ₹20,000), with your Day-90 HbA1c test included.
+              {brandDescription}
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/#join" className="btn-primary inline-block">
+              <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/app" className="btn-primary inline-block">
                 Get the app
               </motion.a>
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/about" className="btn-secondary inline-block">
@@ -113,8 +113,8 @@ export default function HowItWorksPage() {
       <section className="section-padding">
         <div className="container-custom max-w-4xl">
           <motion.div {...fadeUp} className="text-center mb-14">
-            <Eyebrow>How It Works</Eyebrow>
-            <h2 className="text-3xl sm:text-4xl font-display">Open the app. Log a little. See the picture.</h2>
+            <Eyebrow>Type 2 diabetes and prediabetes</Eyebrow>
+            <h2 className="text-3xl sm:text-4xl font-display">From your first report to your next check-in.</h2>
           </motion.div>
           <div className="relative">
             <div className="hidden sm:block absolute left-[27px] top-4 bottom-4 w-px bg-emerald-200 dark:bg-emerald-900" />
@@ -215,7 +215,7 @@ export default function HowItWorksPage() {
               Add your baseline report and log your first meal. Then check back at Day 90.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
-              <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/#join" className="btn-primary inline-block">
+              <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/app" className="btn-primary inline-block">
                 Get the app
               </motion.a>
               <motion.a

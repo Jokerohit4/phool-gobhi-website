@@ -1,84 +1,30 @@
-'use client';
-
-import { motion } from 'framer-motion';
-import { PosterFill, PosterOutline, StickerBadge } from '@/components/Poster';
-
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, margin: '-60px' },
-  transition: { duration: 0.6 },
-};
+import Link from 'next/link';
+import { brandTagline, founderLinkedIn } from '@/lib/brand';
+import { WHATSAPP_URL } from '@/lib/contact';
 
 export default function TeamPage() {
   return (
     <div className="bg-cream-50 dark:bg-gray-950">
-      {/* Hero */}
-      <section className="relative min-h-[70vh] flex items-center section-padding dot-grid bg-cream-50 dark:bg-gray-950 overflow-hidden">
-        <StickerBadge color="terracotta" size={54} rotate={10} delay={0} motion="wiggle" className="absolute top-24 right-[7%] hidden md:flex">🥦</StickerBadge>
-        <StickerBadge color="emerald" size={46} rotate={-12} delay={0.5} motion="pulse" className="absolute bottom-20 left-[6%] hidden lg:flex">💪</StickerBadge>
-
-        <div className="container-custom max-w-3xl relative z-10">
-          <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="text-center">
-            <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-              A Small, Scrappy Team
-            </p>
-            <h1 className="font-display text-6xl md:text-7xl mb-4">
-              <PosterOutline>Meet</PosterOutline> <PosterFill color="terracotta">The Founder</PosterFill>
-            </h1>
-            <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-              Phool Gobhi started with one belief — a calendar year of commitment should not be the price of a workout —
-              and one person stubborn enough to build it.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Founder */}
       <section className="section-padding">
         <div className="container-custom max-w-3xl">
-          <motion.div {...fadeUp} className="sticker !rounded-3xl bg-cream-100 dark:bg-gray-900 p-10">
-            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <div className="shrink-0 w-24 h-24 rounded-full bg-gradient-to-br from-emerald-400 to-green-600 flex items-center justify-center text-4xl">
-                👨‍💼
-              </div>
-              <div className="text-center sm:text-left">
-                <h2 className="font-display text-2xl text-gray-900 dark:text-white mb-1">Rohitashwa Singh</h2>
-                <p className="text-emerald-600 dark:text-emerald-400 font-semibold mb-4">Founder</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
-                  A mobile developer turned fitness entrepreneur. Phool Gobhi is his answer to watching talented
-                  coaches sit idle and everyday people priced out of gyms by annual memberships — building the
-                  marketplace on one side and the partner tools on the other.
-                </p>
-                <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
-                  He&apos;s also the platform&apos;s Grievance Officer — reach him at{' '}
-                  <a href="mailto:hello@phoolgobhi.com" className="font-medium text-emerald-600 dark:text-emerald-400 underline">
-                    hello@phoolgobhi.com
-                  </a>{' '}
-                  or on WhatsApp at +91 93548 59197.
-                </p>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Hiring */}
-      <section className="section-padding bg-cream-100 dark:bg-gray-900">
-        <div className="container-custom max-w-3xl">
-          <motion.div {...fadeUp} className="text-center">
-            <div className="flex justify-center mb-6">
-              <StickerBadge color="mustard" size={56} rotate={6} motion="wiggle">📣</StickerBadge>
-            </div>
-            <h2 className="font-display text-3xl md:text-4xl mb-3">The team is still growing</h2>
-            <p className="text-gray-600 dark:text-gray-400 mb-8 max-w-xl mx-auto">
-              We&apos;re pre-launch with a lean crew, and we hire for attitude before credentials. If you want to help
-              make fitness access a right instead of a contract, we want to hear from you.
+          <p className="mb-4 text-sm font-bold text-emerald-700 dark:text-emerald-300">{brandTagline}</p>
+          <h1 className="mb-5 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-6xl">Meet the founder</h1>
+          <p className="max-w-2xl text-lg text-gray-700 dark:text-gray-300">
+            We’re building Phool Gobhi in Gurugram for people who want a practical next step for their workouts, meals, and daily habits.
+          </p>
+          <article className="card-premium mt-9 space-y-4 p-7 sm:p-10">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Rohitashwa Singh</h2>
+            <p className="font-semibold text-emerald-700 dark:text-emerald-300">Founder and app developer</p>
+            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
+              Rohitashwa started Phool Gobhi to bring everyday wellness decisions into one place. He builds the app around questions people can act on. What should I do this week? What have I actually done? What can I take into my next conversation with my doctor?
             </p>
-            <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/careers" className="btn-primary inline-block">
-              See Open Roles
-            </motion.a>
-          </motion.div>
+            <p className="leading-relaxed text-gray-700 dark:text-gray-300">
+              As the platform’s Grievance Officer, he can be reached at <a className="underline" href="mailto:hello@phoolgobhi.com">hello@phoolgobhi.com</a> or on <a className="underline" href={WHATSAPP_URL}>WhatsApp</a>.
+            </p>
+            <a className="font-semibold text-emerald-700 underline dark:text-emerald-300" href={founderLinkedIn}>Rohitashwa on LinkedIn</a>
+          </article>
+          <p className="mt-8 text-gray-700 dark:text-gray-300">Want to help people build routines they can stick with?</p>
+          <Link href="/careers" className="btn-primary mt-4 inline-block">Explore open roles</Link>
         </div>
       </section>
     </div>

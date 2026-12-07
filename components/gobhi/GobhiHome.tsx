@@ -108,7 +108,7 @@ export default function GobhiHome({ androidUrl, iosUrl, embedded = false }: { an
         audience="customer"
         minVisibleMs={0}
         mascotSize={88}
-        message="Gobhi’s prepping your first 90 days. No sugar-coating."
+        message="Gobhi’s getting your sample week ready…"
         className="gobhi-loading-content"
       />
     </div>

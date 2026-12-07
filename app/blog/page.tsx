@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PosterFill, PosterOutline, StickerBadge } from '@/components/Poster';
-import { blogPosts } from '@/lib/blogPosts';
+import { blogAuthor, blogDisplayDate, blogPosts } from '@/lib/blogPosts';
 
 export const metadata: Metadata = {
   title: 'Blog | Phool Gobhi',
@@ -21,7 +21,7 @@ export default function BlogPage() {
             <PosterOutline>Phool Gobhi</PosterOutline> <PosterFill color="emerald">Blog</PosterFill>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Fitness tips, gym guides, and lifestyle insights for Gurugram.
+            Practical guides to strength training, Indian meals, daily habits, and preparing for health check-ins.
           </p>
         </div>
 
@@ -35,14 +35,10 @@ export default function BlogPage() {
               <span className="inline-block w-fit px-3 py-1 rounded-full text-sm font-semibold bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 mb-4">
                 {post.category}
               </span>
-              <h3 className="text-lg font-bold mb-3 text-gray-900 dark:text-white">{post.title}</h3>
+              <h2 className="text-lg font-bold mb-3 text-gray-900 dark:text-white">{post.title}</h2>
               <p className="text-gray-600 dark:text-gray-400 mb-6 flex-grow">{post.excerpt}</p>
               <div className="border-t border-cream-200 dark:border-gray-800 pt-4">
-                <div className="flex justify-between items-center text-sm text-gray-500 dark:text-gray-500">
-                  <span>{post.date}</span>
-                  <span>{post.readTime}</span>
-                </div>
-                <p className="text-sm font-semibold text-gray-700 dark:text-gray-300 mt-2">By {post.author}</p>
+                <p className="text-sm text-gray-600 dark:text-gray-400">{blogDisplayDate} · {blogAuthor}</p>
               </div>
             </Link>
           ))}

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { brandDescription } from '@/lib/brand';
 
 export const metadata: Metadata = {
-  title: 'How Phool Gobhi Works — Track Meals, Strength & HbA1c',
-  description: 'Add your Day-0 HbA1c baseline, log Indian meals and strength workouts, then compare your Day-90 result. Built for people with prediabetes or diabetes.',
+  title: 'How Phool Gobhi Works | Workout Plans, Meals & Habits',
+  description: brandDescription,
   alternates: { canonical: '/how-it-works' },
 };
 

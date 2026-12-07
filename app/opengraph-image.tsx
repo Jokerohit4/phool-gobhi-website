@@ -1,14 +1,15 @@
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { brandLogo, brandTagline } from '@/lib/brand';
 
 export const runtime = 'nodejs';
-export const alt = 'Phool Gobhi — Your health and fitness expert';
+export const alt = `Phool Gobhi. ${brandTagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
 export default async function OpengraphImage() {
-  const mascot = await readFile(join(process.cwd(), 'public/gobhi/gobhi.png'));
+  const mascot = await readFile(join(process.cwd(), 'public', brandLogo));
   const mascotSrc = `data:image/png;base64,${mascot.toString('base64')}`;
 
   return new ImageResponse(
@@ -46,10 +47,10 @@ export default async function OpengraphImage() {
             display: 'flex',
           }}
         >
-          Your health and fitness expert.
+          {brandTagline}
         </div>
         <div style={{ marginTop: 22, fontSize: 23, color: '#738566', display: 'flex' }}>
-          Your workouts. Your habits. Your little wins.
+          Workout plans, Indian meals and daily habits.
         </div>
       </div>
     ),
