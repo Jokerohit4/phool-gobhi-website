@@ -31,6 +31,7 @@ export function mountScrollStory(
   const lifecycle = new AbortController();
   const { signal } = lifecycle;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const touch = matchMedia('(pointer: coarse)');
   const articles = Array.from(root.querySelectorAll<HTMLElement>('.rs-copy article'));
   const markers = Array.from(root.querySelectorAll<HTMLAnchorElement>('.rs-chapters a'));
   const bar = root.querySelector<HTMLElement>('.rs-progress i');
@@ -77,9 +78,10 @@ export function mountScrollStory(
 
   function step(now: number) {
     frame = 0;
-    const elapsed = Math.min(48, now - (lastTime || now - 16));
+    const elapsed = Math.min(100, now - (lastTime || now - 16));
     lastTime = now;
-    current = motion.matches ? target : current + (target - current) * (1 - Math.exp(-elapsed / 95));
+    // Touch scrolling already has native momentum, so follow it directly there; desktop keeps a short ease.
+    current = motion.matches || touch.matches ? target : current + (target - current) * (1 - Math.exp(-elapsed / 70));
     const moving = Math.abs(current - target) > 0.0005;
     if (!moving) current = target;
     const time = current * count;

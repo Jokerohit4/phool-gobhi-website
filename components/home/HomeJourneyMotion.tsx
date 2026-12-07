@@ -4,8 +4,8 @@ import { useEffect, useRef, type ReactNode } from 'react';
 
 const pickerHash = '#choose-your-journey';
 const pickerTravelMs = 2600;
-const scrollResponseMs = 285;
-const maxScrollAdvancePerMs = .00058;
+const scrollResponseMs = 140;
+const maxScrollAdvancePerMs = .0012;
 const propLastFrame = 23;
 const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
@@ -25,6 +25,8 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
     if (!flow || !stage || !intro || !picker || !question || !cta) return;
 
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    // Touch scrolling already has native momentum; adding our own easing on top feels like a second, disproportionate inertia.
+    const touch = matchMedia('(pointer: coarse)');
     let frame = 0;
     let enhanced = false;
     let atPicker = false;
@@ -73,7 +75,7 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
     function draw(now: number) {
       frame = 0;
       if (!enhanced) return;
-      const elapsed = lastFrameTime ? Math.min(now - lastFrameTime, 42) : 16.7;
+      const elapsed = lastFrameTime ? Math.min(now - lastFrameTime, 100) : 16.7;
       const guided = guidedScroll;
       if (guided) {
         guided.elapsed += elapsed;
@@ -83,7 +85,7 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
         if (amount === 1) guidedScroll = null;
       }
       const target = scrollProgress();
-      if (guided || preference.matches) progress = target;
+      if (guided || preference.matches || touch.matches) progress = target;
       else {
         const movement = (target - progress) * (1 - Math.exp(-elapsed / scrollResponseMs));
         const limit = elapsed * maxScrollAdvancePerMs;
