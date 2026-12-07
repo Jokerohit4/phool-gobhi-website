@@ -22,15 +22,28 @@ export default function GobhiHome({ androidUrl, iosUrl, embedded = false }: { an
   useEffect(() => {
     const element = root.current;
     if (!element) return;
-    let cancelled = false, dispose: (() => void) | undefined;
-    import('@/lib/gobhi-story/controller').then(({ mountGobhiStory }) => {
-      if (!cancelled) dispose = mountGobhiStory(element);
-    }).catch((error) => {
-      console.error('[gobhi] story failed to mount', error);
-      if (!cancelled) { element.classList.add('no-webgl'); element.querySelector('.loading')?.classList.add('done'); }
-    });
-    return () => { cancelled = true; dispose?.(); };
-  }, []);
+    let cancelled = false, dispose: (() => void) | undefined, watcher: IntersectionObserver | undefined;
+    const start = () => {
+      import('@/lib/gobhi-story/controller').then(({ mountGobhiStory }) => {
+        if (!cancelled) dispose = mountGobhiStory(element);
+      }).catch((error) => {
+        console.error('[gobhi] story failed to mount', error);
+        if (!cancelled) { element.classList.add('no-webgl'); element.querySelector('.loading')?.classList.add('done'); }
+      });
+    };
+    const host = embedded ? element.closest<HTMLElement>('#app-preview') : null;
+    if (host && 'IntersectionObserver' in window) {
+      // Embedded below the story: wait until the visitor is a few screens away before creating a second
+      // WebGL context and fetching the large Gobhi model, so the story scene gets the whole device first.
+      watcher = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        watcher?.disconnect();
+        start();
+      }, { rootMargin: '300% 0px' });
+      watcher.observe(host);
+    } else start();
+    return () => { cancelled = true; watcher?.disconnect(); dispose?.(); };
+  }, [embedded]);
 
   return <div ref={root} className="gobhi-home" data-phase="hello" data-scene="hello" data-embedded={embedded || undefined} data-tour-active={embedded ? "false" : undefined}>
     <div className="story-content" inert>

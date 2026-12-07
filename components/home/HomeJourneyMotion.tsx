@@ -7,6 +7,14 @@ const pickerTravelMs = 2600;
 const scrollResponseMs = 140;
 const maxScrollAdvancePerMs = .0012;
 const propLastFrame = 23;
+const noScriptStyles = '.hj-home-flow[data-motion="on"]{height:auto}'
+  + '.hj-home-flow[data-motion="on"] .hj-home-stage{position:static;display:grid;height:auto;overflow:visible}'
+  + '.hj-home-flow[data-motion="on"] .hj-home-rail{position:static;display:contents;transform:none}'
+  + '.hj-home-flow[data-motion="on"] .hj-welcome{position:static;pointer-events:auto}'
+  + '.hj-home-flow[data-motion="on"] .hj-welcome-panel{position:static;min-height:240px}'
+  + '.hj-home-flow[data-motion="on"] .hj-welcome-copy{width:100%}'
+  + '.hj-home-flow[data-motion="on"] .hj-welcome-art{display:none}'
+  + '.hj-home-flow[data-motion="on"] .hj-picker{position:static;translate:none;width:100%;padding:18px 0}';
 const scrollKeys = new Set(['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' ']);
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const ease = (amount: number) => amount * amount * (3 - 2 * amount);
@@ -188,8 +196,13 @@ export default function HomeJourneyMotion({ children, artwork }: { children: Rea
     };
   }, []);
 
+  // The full-height stage is the server-rendered default (data-motion="on" plus CSS fallbacks for its
+  // size), so the hero never paints as a small card and then grows once the script runs.
   return (
-    <div className="hj-home-flow" ref={ref}>
+    <div className="hj-home-flow" data-motion="on" ref={ref}>
+      <noscript>
+        <style>{noScriptStyles}</style>
+      </noscript>
       <div className="hj-home-stage">
         <div className="hj-home-rail">{children}</div>
         {artwork}
