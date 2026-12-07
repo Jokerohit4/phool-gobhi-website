@@ -176,6 +176,12 @@
 }
 .hj-hub:has(.hj-home-flow[data-motion="on"]){padding-bottom:14px}
 .hj-home-flow[data-motion="on"][data-reduced="true"]{--hj-home-run:var(--hj-home-height)}
+@media(max-width:690px), (pointer:coarse){
+ /* Outside the sticky stage so the list can scroll past browser and system controls. */
+ .hj-home-flow[data-motion="on"]{
+   margin-bottom:calc(10px + var(--hj-viewport-gap,0px) + env(safe-area-inset-bottom,0px))
+ }
+}
 .hj-home-flow[data-motion="on"] .hj-home-stage{
   --hj-home-slide:0;
   --hj-slide-distance:calc(var(--hj-home-height) + 12px);
@@ -216,7 +222,8 @@
  .hj-home-flow:not([data-motion="on"]) .hj-welcome{display:flex;align-items:flex-end}
  .hj-home-flow:not([data-motion="on"]) .hj-welcome-copy{padding:0 20px clamp(24px,5vh,52px)}
  .hj-home-flow:not([data-motion="on"]) .hj-welcome-art{align-self:start;margin-top:19%}
- .hj-home-flow[data-motion="on"]{--hj-home-run:clamp(560px,105vh,935px)}
+ .hj-home-flow[data-motion="on"]{--hj-home-run:clamp(560px,105svh,935px)}
+ .hj-home-flow[data-motion="on"][data-reduced="true"]{--hj-home-run:max(360px,calc(100svh - var(--hj-home-top)))}
  .hj-home-flow[data-motion="on"] .hj-welcome-panel{align-items:flex-end;inset:6% 0;border-radius:22px}
  .hj-home-flow[data-motion="on"] .hj-welcome-copy{width:100%;padding:0 20px clamp(24px,5vh,52px)}
  .hj-home-flow[data-motion="on"] .hj-welcome-copy h1{font-size:clamp(38px,11vw,59px)}
@@ -240,13 +247,14 @@
  .hj-home-flow[data-motion="on"] .hj-welcome-art{width:clamp(88px,32%,126px)}
  .hj-home-flow[data-motion="on"] .hj-picker>h2{min-height:clamp(83px,14vh,103px)}
 }
-@media(max-width:690px) and (max-height:580px){
- .hj-home-flow[data-motion="on"] .hj-welcome-art{width:clamp(68px,25%,91px)}
- .hj-home-flow[data-motion="on"] .hj-picker>h2{min-height:62px}
- .hj-home-flow[data-motion="on"] .hj-card-grid{gap:6px}
- .hj-home-flow[data-motion="on"] .hj-card{min-height:60px}
- .hj-home-flow[data-motion="on"] .hj-card-copy{padding-block:4px}
- .hj-home-flow[data-motion="on"] .hj-card-copy h3{font-size:17px}
+@media(max-width:690px){
+ .hj-home-flow[data-compact="true"] .hj-welcome-art{width:clamp(68px,25%,91px)}
+ .hj-home-flow[data-compact="true"] .hj-picker>h2{min-height:62px}
+ .hj-home-flow[data-compact="true"] .hj-card-grid{gap:6px}
+ .hj-home-flow[data-compact="true"] .hj-card{min-height:60px}
+ .hj-home-flow[data-compact="true"] .hj-card-copy{padding-block:4px}
+ .hj-home-flow[data-compact="true"] .hj-card-copy h3{font-size:17px}
+ .hj-home-flow[data-compact="true"] .hj-card-summary{display:none}
 }
 @media(min-width:691px) and (max-height:620px){
  .hj-home-flow[data-motion="on"] .hj-welcome-copy{padding-block:14px}
