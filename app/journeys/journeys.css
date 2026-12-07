@@ -161,6 +161,10 @@
  .hj-card,.hj-card-arrow{transition:none}
 }
 
+/* Defaults for the script-measured values, so the stage is full height from the first paint. The script
+   overrides them inline once it has measured the real header and picker. */
+.hj-home-flow{--hj-home-top:61px;--hj-home-height:max(360px,calc(100svh - 75px));--hj-picker-height:600px}
+@media(min-width:691px){.hj-home-flow{--hj-home-top:69px;--hj-home-height:max(360px,calc(100svh - 83px))}}
 .hj-home-flow[data-motion="on"]{
   --hj-home-run:clamp(760px,125vh,1300px);
   height:calc(var(--hj-home-height) + var(--hj-home-run))
