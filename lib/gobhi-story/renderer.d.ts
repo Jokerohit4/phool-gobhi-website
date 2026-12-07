@@ -48,6 +48,7 @@ export interface StoryScene {
 }
 export interface StoryRenderer {
   invalidate(ms?: number): void;
+  renderSceneFrame(time: number): void;
   readonly state: { ready: boolean };
   setProgress(progress: number, still?: boolean): void;
   navigate(progress: number): void;

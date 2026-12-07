@@ -161,10 +161,11 @@
  .hj-card,.hj-card-arrow{transition:none}
 }
 
-/* Defaults for the script-measured values, so the stage is full height from the first paint. The script
-   overrides them inline once it has measured the real header and picker. */
+/* The server-rendered hero fills the viewport while the chooser stays in normal document flow. */
 .hj-home-flow{--hj-home-top:61px;--hj-home-height:max(360px,calc(100svh - 75px));--hj-picker-height:600px}
 @media(min-width:691px){.hj-home-flow{--hj-home-top:69px;--hj-home-height:max(360px,calc(100svh - 83px))}}
+.hj-home-flow:not([data-motion="on"]) .hj-welcome{min-height:var(--hj-home-height)}
+.hj-home-flow:not([data-motion="on"]) .hj-welcome-art{align-self:center;aspect-ratio:1}
 .hj-home-flow[data-motion="on"]{
   --hj-home-run:clamp(760px,125vh,1300px);
   height:calc(var(--hj-home-height) + var(--hj-home-run))
@@ -177,7 +178,8 @@
   display:block;position:sticky;top:var(--hj-home-top);height:var(--hj-home-height);isolation:isolate;overflow:clip
 }
 .hj-home-flow[data-motion="on"] .hj-home-rail{
-  display:block;position:absolute;inset:0;transform:translate3d(0,calc(-1 * var(--hj-slide-distance) * var(--hj-home-slide)),0)
+  display:block;position:absolute;inset:0;will-change:transform;
+  transform:translate3d(0,calc(-1 * var(--hj-slide-distance) * var(--hj-home-slide)),0)
 }
 .hj-home-flow[data-motion="on"] .hj-welcome{
   position:absolute;inset:0;display:block;overflow:visible;isolation:auto;
@@ -198,7 +200,7 @@
 }
 .hj-home-flow[data-motion="on"] .hj-home-props{
   display:block;position:absolute;z-index:1;top:50%;left:50%;width:120%;height:auto;aspect-ratio:1;
-  translate:-50% -50%;filter:drop-shadow(0 8px 10px #10261960)
+  translate:-50% -50%
 }
 .hj-home-flow[data-motion="on"] .hj-picker{
   position:absolute;top:calc(50% + var(--hj-slide-distance));left:0;width:63%;margin:0;padding:18px 0 18px clamp(5px,2.3vw,34px);
@@ -208,6 +210,10 @@
 .hj-home-flow[data-motion="on"] .hj-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .hj-home-flow[data-motion="on"] .hj-card-art{height:clamp(72px,10vh,113px)}
 @media(max-width:690px){
+ .hj-header{background:var(--hj-paper);backdrop-filter:none}
+ .hj-home-flow:not([data-motion="on"]) .hj-welcome{display:flex;align-items:flex-end}
+ .hj-home-flow:not([data-motion="on"]) .hj-welcome-copy{padding:0 20px clamp(24px,5vh,52px)}
+ .hj-home-flow:not([data-motion="on"]) .hj-welcome-art{align-self:start;margin-top:19%}
  .hj-home-flow[data-motion="on"]{--hj-home-run:clamp(560px,105vh,935px)}
  .hj-home-flow[data-motion="on"] .hj-welcome-panel{align-items:flex-end;inset:6% 0;border-radius:22px}
  .hj-home-flow[data-motion="on"] .hj-welcome-copy{width:100%;padding:0 20px clamp(24px,5vh,52px)}

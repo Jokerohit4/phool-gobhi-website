@@ -62,20 +62,32 @@ export function mountGobhiStory(root: HTMLElement) {
   let interactionKey = '';
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   const embedded = root.closest<HTMLElement>('#app-preview');
-  const origin = () => embedded ? embedded.getBoundingClientRect().top + scrollY : 0;
-  const totalScroll = () => Math.max(1, (embedded || flowingEnding.matches
-    ? $('#join').getBoundingClientRect().top + scrollY
-    : document.documentElement.scrollHeight - innerHeight) - origin());
+  const content = $('.story-content');
+  const join = $('#join');
+  let origin = 0;
+  let totalScroll = 1;
   const syncLive = () => {
-    const live = !embedded || scrollY >= origin() - 1;
-    $('.story-content').inert = !live;
+    const live = !embedded || scrollY >= origin - 1;
+    if (content.inert === live) content.inert = !live;
     if (embedded && root.dataset.tourActive !== String(live)) root.dataset.tourActive = String(live);
   };
   const scrollTarget = () => {
     queued = 0;
     syncLive();
-    renderer.setProgress(Math.max(0, Math.min(1, (scrollY - origin()) / totalScroll())), reduced);
+    renderer.setProgress(Math.max(0, Math.min(1, (scrollY - origin) / totalScroll)), reduced);
   };
+  function measure() {
+    origin = embedded ? embedded.getBoundingClientRect().top + scrollY : 0;
+    const end = embedded || flowingEnding.matches
+      ? join.getBoundingClientRect().top + scrollY
+      : document.documentElement.scrollHeight - innerHeight;
+    totalScroll = Math.max(1, end - origin);
+  }
+  function resize() {
+    measure();
+    scrollTarget();
+  }
+  measure();
   function focusChapter(index: number) {
     $(index === 0 ? '#story-heading' : index === stops.length - 1 ? '#join-heading' : '#scene-heading').focus({ preventScroll: true });
   }
@@ -84,7 +96,7 @@ export function mountGobhiStory(root: HTMLElement) {
     if (index === -1) return;
     focusDestination = focus ? index : undefined;
     if (phone) renderer.navigate(stops[index]);
-    scrollTo({ top: origin() + totalScroll() * stops[index], behavior: reduced || instant || phone ? 'instant' : 'smooth' });
+    scrollTo({ top: origin + totalScroll * stops[index], behavior: reduced || instant || phone ? 'instant' : 'smooth' });
     if (focus && active === index && Math.abs((lastFrame?.progress ?? 0) - stops[index]) < .002) {
       focusChapter(index);
       focusDestination = undefined;
@@ -253,12 +265,12 @@ export function mountGobhiStory(root: HTMLElement) {
   }
   root.addEventListener('gobhi:frame', event => renderFrame((event as CustomEvent<StoryFrame>).detail), { signal });
   window.addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(scrollTarget); }, { passive: true, signal });
-  window.addEventListener('resize', scrollTarget, { signal });
+  window.addEventListener('resize', resize, { signal });
   window.addEventListener('hashchange', goToHash, { signal });
   motion.addEventListener('change', () => { reduced = motion.matches; setMotion(); }, { signal });
   const host = embedded?.closest('.report-story');
-  const layout = new ResizeObserver(scrollTarget);
-  if (host) layout.observe(host);
+  const layout = new ResizeObserver(resize);
+  layout.observe(host ?? document.body);
   $('#start-story').addEventListener('click', () => go('phone', { focus: true }), { signal });
   $('#get-app').addEventListener('click', () => go('join', { focus: true }), { signal });
   $('#replay').addEventListener('click', () => {
