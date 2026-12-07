@@ -115,7 +115,7 @@ export default function ReportStory({ androidUrl, iosUrl }: { androidUrl: string
                   <div className="rs-story-links">
                     {index < BEATS.length - 1
                       ? <a className="rs-button rs-primary" href={`#report-beat-${index + 2}`} data-report-next={index + 1}>
-                          {index === 0 ? 'Start the story' : 'Next scene'} <span aria-hidden="true">↓</span>
+                          {index === 0 ? 'Start the story' : 'Next'} <span aria-hidden="true">↓</span>
                         </a>
                       : <a className="rs-button rs-primary" href="#app-preview">See how the plan works <span aria-hidden="true">↓</span></a>}
                     {(index === 0 || index === BEATS.length - 1) && <a className="rs-text-link" href="#diabetes-plans">Compare plans</a>}
