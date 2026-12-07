@@ -48,6 +48,14 @@ export function mountScrollStory(
   let focusBeat: number | undefined;
   let assetsReady = false;
   let fontsReady = false;
+  let trackTop = 0;
+  let trackSpan = 0;
+  let scrollRange = 1;
+  let introOpacity = -1;
+  let reportFocused: boolean | undefined;
+  let reportOpacity = -1;
+  let barProgress = -1;
+  let renderedBeatTime = -1;
 
   function showCanvas() {
     if (assetsReady && fontsReady) root.classList.add('rs-ready');
@@ -67,17 +75,41 @@ export function mountScrollStory(
   function syncIntro(time: number) {
     const intro = clamp((time - .17) / .39);
     const fade = focusOpening ? intro * intro * (3 - 2 * intro) : 1;
-    root.style.setProperty('--story-enter', String(fade));
     const focused = fade < .5;
-    root.dataset.reportFocus = String(focused);
-    if (masthead) masthead.inert = focused;
-    if (copy) copy.inert = focused;
-    if (chapterNav) chapterNav.inert = focused;
+    if (fade !== introOpacity) {
+      introOpacity = fade;
+      root.style.setProperty('--story-enter', String(fade));
+    }
+    if (reportFocused !== focused) {
+      reportFocused = focused;
+      root.dataset.reportFocus = String(focused);
+      if (masthead) masthead.inert = focused;
+      if (copy) copy.inert = focused;
+      if (chapterNav) chapterNav.inert = focused;
+    }
     return focused;
   }
 
   function step(now: number) {
     frame = 0;
+    if (bar) {
+      const next = clamp(scrollY / scrollRange);
+      if (next !== barProgress) {
+        barProgress = next;
+        bar.style.transform = `scaleX(${next})`;
+      }
+    }
+    if (!trackSpan) return;
+    if (fadeAtExit) {
+      const exit = clamp((target - handoffStart) / (1 - handoffStart));
+      const opacity = motion.matches ? Number(exit < 1) : 1 - exit * exit * (3 - 2 * exit);
+      if (opacity !== reportOpacity) {
+        reportOpacity = opacity;
+        showcase!.style.setProperty('--report-opacity', String(opacity));
+        showcase!.inert = exit >= 1;
+      }
+    }
+    if (!visible) return;
     const elapsed = Math.min(100, now - (lastTime || now - 16));
     lastTime = now;
     // Touch scrolling already has native momentum, so follow it directly there; desktop keeps a short ease.
@@ -85,10 +117,13 @@ export function mountScrollStory(
     const moving = Math.abs(current - target) > 0.0005;
     if (!moving) current = target;
     const time = current * count;
-    scene.setBeatTime(time);
     const focused = syncIntro(time);
     showBeat(Math.min(count - 1, Math.floor(time)));
-    renderer?.invalidate(motion.matches ? 0 : moving ? 120 : 350);
+    if (time !== renderedBeatTime) {
+      renderedBeatTime = time;
+      scene.setBeatTime(time);
+      renderer!.renderSceneFrame(now);
+    }
     if (!focused && focusBeat === activeBeat && !moving) {
       articles[activeBeat].querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
       focusBeat = undefined;
@@ -97,42 +132,30 @@ export function mountScrollStory(
     else lastTime = 0;
   }
 
-  function trackMetrics() {
-    return { top: track!.getBoundingClientRect().top + scrollY, span: Math.max(1, track!.offsetHeight - stage!.offsetHeight) };
+  function measure() {
+    trackTop = track!.getBoundingClientRect().top + scrollY;
+    const height = track!.offsetHeight;
+    trackSpan = height ? Math.max(1, height - stage!.offsetHeight) : 0;
+    scrollRange = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   }
 
   function syncScroll(immediate = false) {
-    if (bar) {
-      const range = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-      bar.style.transform = `scaleX(${clamp(scrollY / range)})`;
-    }
-    if (!track!.offsetHeight) {
+    if (!trackSpan) {
       if (masthead) masthead.inert = false;
-      return;
+    } else {
+      target = clamp((scrollY - trackTop) / trackSpan);
+      if (immediate || !visible) current = target;
     }
-    const { top, span } = trackMetrics();
-    target = clamp((scrollY - top) / span);
-    if (fadeAtExit) {
-      const exit = clamp((target - handoffStart) / (1 - handoffStart));
-      const opacity = motion.matches ? Number(exit < 1) : 1 - exit * exit * (3 - 2 * exit);
-      showcase!.style.setProperty('--report-opacity', String(opacity));
-      showcase!.inert = exit >= 1;
-    }
-    if (immediate || !visible) {
-      current = target;
-      syncIntro(current * count);
-    }
-    if (visible && !frame) frame = requestAnimationFrame(step);
+    if (!frame) frame = requestAnimationFrame(step);
   }
 
   function scrollToScene(index: number, instant = false) {
-    const { top, span } = trackMetrics();
-    scrollTo({ top: top + span * stops[index] / count, behavior: instant || motion.matches ? 'instant' : 'smooth' });
+    scrollTo({ top: trackTop + trackSpan * stops[index] / count, behavior: instant || motion.matches ? 'instant' : 'smooth' });
   }
 
   root.querySelectorAll<HTMLAnchorElement>('[data-report-next]').forEach(anchor => {
     anchor.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !track.offsetHeight) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !trackSpan) return;
       event.preventDefault();
       const index = Number(anchor.dataset.reportNext);
       history.replaceState(history.state, '', anchor.hash);
@@ -144,7 +167,7 @@ export function mountScrollStory(
   const followStoryHash = () => {
     const match = /^#report-beat-(\d+)$/.exec(location.hash);
     const index = match ? Number(match[1]) - 1 : -1;
-    if (index >= 0 && index < count && track.offsetHeight) scrollToScene(index, true);
+    if (index >= 0 && index < count && trackSpan) scrollToScene(index, true);
   };
 
   document.addEventListener('pointerdown', event => {
@@ -158,7 +181,8 @@ export function mountScrollStory(
   }, { signal });
 
   addEventListener('scroll', () => syncScroll(), { passive: true, signal });
-  addEventListener('resize', () => syncScroll(true), { signal });
+  const layout = () => { measure(); syncScroll(true); };
+  addEventListener('resize', layout, { signal });
   addEventListener('hashchange', followStoryHash, { signal });
   motion.addEventListener('change', () => {
     renderer.setProgress(0, motion.matches);
@@ -166,9 +190,13 @@ export function mountScrollStory(
   }, { signal });
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (!visible) lastTime = 0;
     syncScroll(true);
   });
   observer.observe(track);
+  const layoutObserver = new ResizeObserver(layout);
+  layoutObserver.observe(track);
+  layoutObserver.observe(document.body);
   renderer.setProgress(0, motion.matches);
   root.addEventListener('gobhi:ready', event => {
     if (event.target !== root) return;
@@ -183,11 +211,13 @@ export function mountScrollStory(
     showCanvas();
   });
 
+  measure();
   followStoryHash();
   syncScroll(true);
   return () => {
     lifecycle.abort();
     observer.disconnect();
+    layoutObserver.disconnect();
     cancelAnimationFrame(frame);
     renderer.dispose();
   };

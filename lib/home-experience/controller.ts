@@ -37,13 +37,19 @@ export function mountGobhiStory(root: HTMLElement) {
   let lastFrame: StoryFrame | undefined, feedbackScene = '', feedbackMessage = '';
   let interactionKey = '';
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
-  const totalScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  let totalScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
   const scrollTarget = () => {
     queued = 0;
-    renderer.setProgress(Math.max(0, Math.min(1, scrollY / totalScroll())), reduced);
+    renderer.setProgress(Math.max(0, Math.min(1, scrollY / totalScroll)), reduced);
   };
+  const resize = () => {
+    totalScroll = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    scrollTarget();
+  };
+  const layout = new ResizeObserver(resize);
+  layout.observe(document.body);
   function go(index: number) {
-    scrollTo({ top: totalScroll() * stops[Math.max(0, Math.min(stops.length-1, index))], behavior: reduced ? 'instant' : 'smooth' });
+    scrollTo({ top: totalScroll * stops[Math.max(0, Math.min(stops.length-1, index))], behavior: reduced ? 'instant' : 'smooth' });
   }
   function setMotion() {
     root.classList.toggle('reduced-motion', reduced);
@@ -138,7 +144,7 @@ export function mountGobhiStory(root: HTMLElement) {
   }
   root.addEventListener('gobhi:frame', event => renderFrame((event as CustomEvent<StoryFrame>).detail), { signal });
   window.addEventListener('scroll', () => { if (!queued) queued = requestAnimationFrame(scrollTarget); }, { passive: true, signal });
-  window.addEventListener('resize', scrollTarget, { signal });
+  window.addEventListener('resize', resize, { signal });
   $('#start-story').addEventListener('click', () => go(1), { signal });
   $('#get-app').addEventListener('click', () => go(13), { signal });
   $('#replay').addEventListener('click', () => { feedbackMessage = ''; feedbackScene = ''; renderer.resetDemo(); go(0); }, { signal });
@@ -164,5 +170,5 @@ export function mountGobhiStory(root: HTMLElement) {
   dialog.addEventListener('click', event => { const r = dialog.getBoundingClientRect(); if (event.target === dialog && (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom)) dialog.close(); }, { signal });
   root.addEventListener('gobhi:ready', () => { setMotion(); $('.loading').classList.add('done'); }, { signal });
   setMotion();
-  return () => { lifecycle.abort(); cancelAnimationFrame(queued); clearTimeout(toastTimer); if (dialog.open) dialog.close(); renderer.dispose(); };
+  return () => { lifecycle.abort(); layout.disconnect(); cancelAnimationFrame(queued); clearTimeout(toastTimer); if (dialog.open) dialog.close(); renderer.dispose(); };
 }
