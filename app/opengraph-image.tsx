@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 export const runtime = 'nodejs';
-export const alt = 'Phool Gobhi — Track Indian meals, strength workouts and 90-day HbA1c trends';
+export const alt = 'Phool Gobhi — Your health and fitness expert';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -46,10 +46,10 @@ export default async function OpengraphImage() {
             display: 'flex',
           }}
         >
-          Track your HbA1c over 90 days
+          Your health and fitness expert.
         </div>
         <div style={{ marginTop: 22, fontSize: 23, color: '#738566', display: 'flex' }}>
-          Indian meals, strength workouts and dated blood reports.
+          Your workouts. Your habits. Your little wins.
         </div>
       </div>
     ),
