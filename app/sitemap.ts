@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { gatewayFetch } from '@/lib/gateway-client';
 import type { Gym } from '@/lib/types';
-import { blogPosts } from '@/lib/blogPosts';
+import { blogPosts, blogPublishedDate } from '@/lib/blogPosts';
 
 const BASE_URL = 'https://www.phoolgobhi.com';
 
@@ -14,14 +14,12 @@ const STATIC_ROUTES = ['', '/about', '/story', '/journeys/general', '/journeys/w
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((path) => ({
     url: `${BASE_URL}${path}`,
-    lastModified: new Date(),
-    changeFrequency: path === '' ? 'daily' : 'weekly',
     priority: path === '' ? 1 : 0.7,
   }));
 
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${BASE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: blogPublishedDate,
     changeFrequency: 'monthly',
     priority: 0.5,
   }));
@@ -31,7 +29,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { data } = await gatewayFetch<{ data: Gym[] }>('/api/gyms');
     gymEntries = data.map((gym) => ({
       url: `${BASE_URL}/gyms/${gym.id}`,
-      lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.6,
     }));

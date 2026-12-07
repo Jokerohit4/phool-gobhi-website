@@ -7,13 +7,15 @@ import MotionProvider from '@/components/MotionProvider';
 import { SessionProvider } from '@/components/auth/SessionProvider';
 import AnalyticsBootstrap from '@/components/AnalyticsBootstrap';
 import JsonLd from '@/components/JsonLd';
+import { brandDescription, brandInstagram, brandLinkedIn, brandLogo } from '@/lib/brand';
 
 const ORGANIZATION_JSON_LD = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: 'Phool Gobhi',
   url: 'https://www.phoolgobhi.com',
-  logo: 'https://www.phoolgobhi.com/broc-logo.png',
+  logo: `https://www.phoolgobhi.com${brandLogo}`,
+  sameAs: [brandInstagram, brandLinkedIn],
   email: 'hello@phoolgobhi.com',
   contactPoint: {
     '@type': 'ContactPoint',
@@ -46,14 +48,13 @@ const bebasNeue = Bebas_Neue({
   subsets: ['latin'],
 });
 
-const brandTitle = 'Phool Gobhi — Track Indian Meals, Strength Workouts & 90-Day HbA1c Trends';
-const brandDescription = 'Understand your metabolic health with Phool Gobhi. Log Indian meals and strength workouts, then compare dated HbA1c results over 90 days.';
+const brandTitle = 'Phool Gobhi | Workout Plans, Indian Meals & Daily Habits';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.phoolgobhi.com'),
   title: brandTitle,
   description: brandDescription,
-  keywords: 'Phool Gobhi, prediabetes, diabetes lifestyle tracking India, HbA1c tracker, Indian meal tracking for diabetes, strength workout logging, 90-day HbA1c trends, Gurugram gym membership',
+  keywords: 'Phool Gobhi, workout plans, strength training, Indian meal tracking, daily habits, health progress, weight management, HbA1c tracker, Gurugram',
   alternates: {
     canonical: '/',
   },

@@ -40,6 +40,8 @@ html:has(.public-home)::-webkit-scrollbar-thumb{background:#a7b397;border:2px so
 .public-home .story-site-links{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:9px;line-height:1.8;color:#68765f;margin-top:18px}
 .public-home .story-site-links a:hover{text-decoration:underline;text-underline-offset:3px}
 .public-home .no-webgl-message{overflow-y:auto;padding-block:50px;min-height:100svh}
+.public-home.no-webgl .no-webgl-message{position:relative;inset:auto}
+.public-home.no-webgl .scroll-story{display:none}
 .public-home .no-webgl-message .text-button{margin-top:12px}
 .public-home .no-webgl-message .store-links{margin-top:0}
 .public-home .no-webgl-message .story-site-links{justify-content:center}
@@ -164,3 +166,9 @@ html:has(.public-home)::-webkit-scrollbar-thumb{background:#a7b397;border:2px so
 .public-home .loading .gobhi-loading-content>p:last-child{color:var(--muted);font:400 9px/1.5 GobhiWork,Arial,sans-serif}
 
 .public-home .loading.done{pointer-events:none}
+
+.public-home .intro-caption .fitness-offer{
+  align-self:flex-start;padding:5px 12px;border-radius:999px;
+  background:var(--green);color:var(--paper);font-size:12px;font-weight:800;letter-spacing:0
+}
+@media(max-width:1023px){.public-home .intro-caption .fitness-offer{align-self:center}}

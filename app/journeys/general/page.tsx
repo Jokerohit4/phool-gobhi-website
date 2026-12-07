@@ -1,21 +1,23 @@
 import type { Metadata } from 'next';
 import HomeExperience from '@/components/home/HomeExperience';
+import { APP_STORE_URL } from '@/lib/appDeepLink';
+import { shareMetadata } from '@/lib/share-metadata';
 
 const title = 'General health and fitness · Phool Gobhi';
-const description = 'Meet Gobhi and explore everyday habits, workout plans, fitness buddies and gym access.';
+const description = 'Build a free workout routine with Gobhi, track everyday habits and find fitness buddies.';
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/journeys/general' },
-  openGraph: { title, description, url: '/journeys/general' },
+  ...shareMetadata(title, description, '/journeys/general'),
 };
 
 export default function GeneralJourneyPage() {
   return (
     <HomeExperience
       androidUrl="/download/android"
-      iosUrl={process.env.NEXT_PUBLIC_APP_STORE_URL || 'https://apps.apple.com/app/id6804278072'}
+      iosUrl={APP_STORE_URL}
     />
   );
 }

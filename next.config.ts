@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { blogPosts } from './lib/blogPosts';
 
 const nextConfig: NextConfig = {
   async rewrites() {
@@ -25,6 +26,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      ...blogPosts.flatMap(({ legacySlug, slug }) => legacySlug
+        ? [{ source: `/blog/${legacySlug}`, destination: `/blog/${slug}`, permanent: true }]
+        : []),
       // The pricing page described the retired pay-per-session model and was
       // removed. Temporary (307) rather than permanent, so browsers and search
       // engines do not cache it if a real pricing page returns later.

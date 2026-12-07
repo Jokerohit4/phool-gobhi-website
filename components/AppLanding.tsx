@@ -1,38 +1,18 @@
 'use client';
 
 import { WHATSAPP_URL } from '@/lib/contact';
+import { APP_STORE_URL, detectPlatform, subscribeNoop, type Platform } from '@/lib/appDeepLink';
+import { brandDescription, brandLogo, brandTagline } from '@/lib/brand';
 import { useEffect, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-
-const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL ?? '';
-
-type Platform = 'android' | 'ios' | 'other';
-
-function detectPlatform(): Platform {
-  if (typeof navigator === 'undefined') return 'other';
-  const ua = navigator.userAgent;
-  if (/android/i.test(ua)) return 'android';
-  if (/iPad|iPhone|iPod/i.test(ua)) return 'ios';
-  return 'other';
-}
-
-// Platform never changes after mount; getSnapshot returns a string so there is
-// no reference-instability churn. Server snapshot is always 'other'.
-function subscribePlatform(): () => void {
-  return () => {};
-}
-
-function getPlatformSnapshot(): Platform {
-  return detectPlatform();
-}
 
 function getPlatformServerSnapshot(): Platform {
   return 'other';
 }
 
 export default function AppLanding() {
-  const platform = useSyncExternalStore(subscribePlatform, getPlatformSnapshot, getPlatformServerSnapshot);
+  const platform = useSyncExternalStore(subscribeNoop, detectPlatform, getPlatformServerSnapshot);
 
   // Route phone visitors to the appropriate install option; desktop users can
   // choose from both links below.
@@ -43,16 +23,14 @@ export default function AppLanding() {
     window.location.replace(storeUrl);
   }, [storeUrl]);
 
-  const appLive = APP_STORE_URL.length > 0;
-
   return (
     <section className="relative min-h-[80vh] flex items-center section-padding dot-grid bg-cream-50 dark:bg-gray-950 overflow-hidden">
       <div className="container-custom max-w-3xl relative z-10 text-center">
         <div className="flex justify-center mb-6">
           <div className="relative w-24 h-24 sm:w-28 sm:h-28">
             <Image
-              src="/broc-mascot.png"
-              alt="Phool Gobhi mascot, mid-flex"
+              src={brandLogo}
+              alt="Gobhi, the Phool Gobhi mascot"
               width={112}
               height={112}
               priority
@@ -62,26 +40,20 @@ export default function AppLanding() {
         </div>
 
         <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-          For people living with prediabetes or diabetes
+          {brandTagline}
         </p>
         <h1 className="font-display text-5xl sm:text-6xl mb-4">Get the Phool Gobhi app</h1>
         <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto mb-8">
-          The veg that lifts. Log Indian meals and strength workouts, then compare your baseline and follow-up HbA1c results over 90 days.
+          {brandDescription}
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">
           <Link href="/download/android" className="btn-secondary inline-block text-center">
             Download Android APK
           </Link>
-          {appLive ? (
-            <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-block text-center">
-              Download on the App Store
-            </a>
-          ) : (
-            <span className="btn-secondary opacity-60 cursor-not-allowed text-center" title="Coming soon">
-              Download on the App Store
-            </span>
-          )}
+          <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer" className="btn-secondary inline-block text-center">
+            Download on the App Store
+          </a>
         </div>
 
         <div className="flex flex-wrap items-center justify-center gap-4">

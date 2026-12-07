@@ -91,7 +91,7 @@ const FAQS = [
   },
   {
     q: 'Where is Phool Gobhi live right now?',
-    a: "We're onboarding gyms in Gurugram first, with Delhi NCR and Bengaluru next. If you're outside those cities, apply anyway — supply is exactly what determines where we expand next.",
+    a: "We're onboarding gyms in Gurugram. If you're outside Gurugram, apply anyway and tell us where you are — supply is what decides where we expand next.",
   },
   {
     q: 'Can I run more than one gym on the account?',

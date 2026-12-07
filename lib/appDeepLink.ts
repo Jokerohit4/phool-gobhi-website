@@ -28,9 +28,8 @@
  *     canary), so we link the bare scheme from a tap and always leave a
  *     visible "continue in the browser" path.
  *
- * The web flow is the primary path, not a degraded fallback: the app has
- * never been published to a store, so for now a scanned poster is a *web*
- * page. The app link is progressive enhancement for whoever does have it.
+ * An ordinary web flow is always available from a scanned poster. App
+ * launches and store downloads are offered alongside it.
  */
 
 export const APP_SCHEME = 'phoolgobhi';
@@ -83,12 +82,9 @@ export function isEmbeddedWebView(userAgent: string): boolean {
 }
 
 export const PLAY_STORE_URL = process.env.NEXT_PUBLIC_PLAY_STORE_URL ?? '';
-export const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL ?? '';
+export const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL?.trim()
+  || 'https://apps.apple.com/in/app/phool-gobhi/id6804278072';
 
-/** True once the app is actually installable from a store. */
-export function isAppPublished(): boolean {
-  return PLAY_STORE_URL.length > 0 || APP_STORE_URL.length > 0;
-}
 
 /**
  * Href for a user-initiated hand-off into the app, or null when there is

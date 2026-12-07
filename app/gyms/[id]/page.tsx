@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     // Gateway unreachable / gym not found — fall back to generic metadata.
     return {
       title: 'Gym Details | Phool Gobhi',
-      description: 'Explore gym facilities and learn about Metabolic Strength Access across participating Gurugram gyms.',
+      description: 'Explore training facilities at participating Gurugram gyms and find a place that fits your strength routine.',
     };
   }
   const title = `${gym.name} in ${gym.city} | Phool Gobhi`;

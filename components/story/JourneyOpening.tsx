@@ -74,8 +74,8 @@ export default function JourneyOpening({ journey }: { journey: JourneyName }) {
                           <JourneyDownloadButtons buttonClass="rs-button rs-primary" />
                           <a className="rs-text-link" href={chapter.next}>{chapter.nextLabel} <span aria-hidden="true">↓</span></a>
                         </>
-                      : <a className={visual === 'report' ? 'rs-text-link' : 'rs-button rs-primary'} href={`#report-beat-${index + 2}`} data-report-next={index + 1}>{index === 0 ? 'Follow the journey' : 'Next scene'} <span aria-hidden="true">↓</span></a>}
-                    {index === 0 && <a className="rs-text-link" href={chapter.next}>{journey === 'build-muscle' ? chapter.nextLabel : 'Try the plan'}</a>}
+                      : <a className={visual === 'report' ? 'rs-text-link' : 'rs-button rs-primary'} href={`#report-beat-${index + 2}`} data-report-next={index + 1}>{index === 0 ? 'Follow the journey' : 'Next'} <span aria-hidden="true">↓</span></a>}
+                    {index === 0 && <a className="rs-text-link" href={chapter.next}>{chapter.nextLabel}</a>}
                   </div>
                 </article>
               ))}
@@ -100,7 +100,7 @@ export default function JourneyOpening({ journey }: { journey: JourneyName }) {
         </div>
         {chapter.scenes.map(({ label, title, body, visual }, index) => (
           <section key={label} id={`report-beat-${index + 1}`} className="rs-static-beat rs-static-narration">
-            <p className="rs-kicker">{label}</p>
+            <p className="rs-kicker">{index === 0 ? chapter.label : label}</p>
             <h2>{title}</h2>
             <p className="rs-body">{body}</p>
             {visual === 'report' && <div className="rs-story-links">

@@ -6,16 +6,12 @@ import { APP_STORE_URL } from '@/lib/appDeepLink';
  * Store/install buttons for the printed-QR pages (`/join/[gymId]`,
  * `/checkin/[gymId]`).
  *
- * Three states, in priority order, so a scanned poster is never a dead end:
+ * Offer the installed app first, followed by Android and iOS downloads:
  *
  *  1. `launchHref` — a user-initiated hand-off to an *already installed* app.
  *     Rendered first because it's the shortest path for the people most likely
  *     to already have the app.
- *  2. A real store link, for whoever doesn't have it yet. Which store is shown
- *     depends on `platform`: showing a dead "Coming soon" for the Play listing
- *     on an iPhone (and vice versa) wastes the one chance to convert.
- *  3. A disabled placeholder for the store that hasn't shipped yet, so the UI
- *     doesn't imply a listing that doesn't exist.
+ *  2. The direct Android download and the App Store link.
  *
  * `attributionUri` is the gym-scoped deep link whose whole point is to survive
  * an app install (iOS has no free deferred-deep-link equivalent, so the URI is
@@ -57,15 +53,9 @@ export default function AppStoreButtons({
         Download Android APK
       </a>
 
-      {APP_STORE_URL ? (
-        <button type="button" onClick={openAppStore} className="btn-secondary inline-block text-center">
-          Download on the App Store
-        </button>
-      ) : (
-        <span className="btn-secondary opacity-60 cursor-not-allowed text-center" title="Coming soon">
-          Download on the App Store
-        </span>
-      )}
+      <button type="button" onClick={openAppStore} className="btn-secondary inline-block text-center">
+        Download on the App Store
+      </button>
     </div>
   );
 }
