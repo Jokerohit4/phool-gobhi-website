@@ -30,7 +30,7 @@ const STEPS = [
   {
     n: '02',
     title: 'Thali in, data out',
-    body: 'Snap a photo of your thali or pick a saved meal. Dal-chawal, roti-sabzi, whatever you actually ate. Connect Apple Health or Google Fit so activity and sleep come in without typing.',
+    body: 'Snap a photo of your thali or pick a saved meal. Dal-chawal, roti-sabzi, whatever you actually ate. Connect Apple Health, or Health Connect on Android, so activity and sleep come in without typing.',
   },
   {
     n: '03',

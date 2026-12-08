@@ -36,7 +36,7 @@ const concerns = [
   },
   {
     worry: 'I always fall off after a few days.',
-    answer: 'Missed Wednesday? Try Friday. Move the session, or log just one meal, then carry on. A missed day isn’t a failed plan.',
+    answer: 'Missed a session? Do it today instead, or log just one meal, then carry on. A missed day isn’t a failed plan.',
   },
   {
     worry: 'Is this a doctor?',
@@ -80,7 +80,7 @@ export default function Home() {
                     <AppStoreLinks className="hj-store-links hj-welcome-stores" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
                     <div className="hj-welcome-links">
                       <TrackedLink cta="home_walkthrough" className="hj-welcome-app" href="/story">See the walkthrough <span aria-hidden="true">→</span></TrackedLink>
-                      <TrackedLink cta="home_start_report" className="hj-welcome-app" href="/story/upload-report">Have a report? Start with it <span aria-hidden="true">→</span></TrackedLink>
+                      <TrackedLink cta="home_start_report" className="hj-welcome-app" href="/story/upload-report">Have a report? Bring it <span aria-hidden="true">→</span></TrackedLink>
                     </div>
                   </div>
                 </div>
@@ -133,7 +133,7 @@ export default function Home() {
             <p>{brandDescription}</p>
             <AppStoreLinks className="hj-store-links" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
             <div className="hj-app-preview-links">
-              <TrackedLink cta="home_start_report_bottom" href="/story/upload-report">Start with your report</TrackedLink>
+              <TrackedLink cta="home_start_report_bottom" href="/story/upload-report">Bring your report</TrackedLink>
               <TrackedLink cta="home_pricing" href="/pricing">See plans and prices</TrackedLink>
             </div>
           </div>
