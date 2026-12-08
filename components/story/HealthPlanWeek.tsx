@@ -34,7 +34,7 @@ const muscleSteps = [
   { id: 'plan', label: 'Your plan', title: 'Balance your lifts and recovery days.', body: 'Choose two or three training days and try a sample workout. Over the week, mix lower-body exercises with pushes and pulls, and leave time to recover between sessions.', tools: ['plan', 'ask'] },
   { id: 'follow', label: 'Train and log', title: 'Give your training something to build on.', body: 'Log sets, reps and load for the next workout. Record meals with protein you enjoy and keep an eye on sleep so you can see how recovery fits your training week.', tools: ['strength', 'meal', 'habits'] },
   { id: 'rewards', label: 'Rewards', title: 'Get credit for putting in the work.', body: 'Log an action to unlock the sample reward. In the app, eligible activities can earn Gobhi Coins.', tools: ['rewards'] },
-  { id: 'recover', label: 'Get back on track', title: 'Move a missed session to a day that fits.', body: 'Reschedule a workout or pick a smaller action to get back into your routine. Your logged sets stay in your record.', tools: ['recover'] },
+  { id: 'recover', label: 'Get back on track', title: 'Do a missed session today.', body: 'Do the workout today or pick a smaller action to get back into your routine. Your logged sets stay in your record.', tools: ['recover'] },
   { id: 'progress', label: 'Progress', title: 'Find the next step for the same lift.', body: 'Compare the same exercise across sessions. When your sets feel controlled, try an extra rep or a small increase in load. If the last session was already challenging, repeat it.', tools: ['review'] },
 ] as const;
 

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const steps = [
   { day: 'Day 0', title: 'Save your report', body: 'Add your HbA1c result. It’s saved with its date, and you check every number before it counts.' },
-  { day: 'Every day', title: 'Log real life', body: 'Snap the thali you actually ate and log a little strength. Missed a day? Move it and carry on.' },
+  { day: 'Every day', title: 'Log real life', body: 'Snap the thali you actually ate and log a little strength. Missed a day? Do it today and carry on.' },
   { day: 'Day 90', title: 'See what changed', body: 'Add your follow-up result. Gobhi lines it up against Day 0 and your logs, ready for your doctor.' },
 ] as const;
 
