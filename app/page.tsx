@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import JourneyHeader from './journeys/JourneyHeader';
 import HomeJourneyMotion from '@/components/home/HomeJourneyMotion';
 import { buildMusclePath } from '@/lib/health-journeys/chapters';
@@ -8,6 +7,8 @@ import { shareMetadata } from '@/lib/share-metadata';
 import { brandDescription, brandHeadline } from '@/lib/brand';
 import { APP_STORE_URL } from '@/lib/appDeepLink';
 import AppStoreLinks from '@/components/AppStoreLinks';
+import JsonLd from '@/components/JsonLd';
+import TrackedLink from '@/components/TrackedLink';
 import './journeys/journeys.css';
 
 const title = 'Phool Gobhi | Workout Plans, Indian Meals & Daily Habits';
@@ -74,9 +75,21 @@ const appPreviews = [
   { src: '/app-preview/water.webp', caption: 'Log small wins', alt: 'The app’s water screen with a daily progress indicator' },
 ];
 
+const APP_JSON_LD = {
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Phool Gobhi',
+  applicationCategory: 'HealthApplication',
+  operatingSystem: 'Android, iOS',
+  description: brandDescription,
+  url: 'https://www.phoolgobhi.com',
+  downloadUrl: APP_STORE_URL,
+};
+
 export default function Home() {
   return (
     <div className="health-journeys">
+      <JsonLd data={APP_JSON_LD} />
       <JourneyHeader />
       <div className="hj-shell hj-hub">
         <HomeJourneyMotion artwork={
@@ -95,10 +108,10 @@ export default function Home() {
                 <p className="hj-welcome-greeting">Hi, I’m Gobhi.</p>
                 <h1 id="welcome-title">{brandHeadline.first} <span>{brandHeadline.second}</span></h1>
                 <p className="hj-welcome-description">Make a plan for your workouts, log Indian meals and habits, and see how they add up. Tell me where you’re starting and I’ll show you a first step.</p>
-                <a className="hj-welcome-cta" href="#choose-your-journey">
+                <TrackedLink cta="home_find_journey" className="hj-welcome-cta" href="#choose-your-journey">
                   Find my journey <span aria-hidden="true">↓</span>
-                </a>
-                <a className="hj-welcome-app" href="#app-download">See the app <span aria-hidden="true">↓</span></a>
+                </TrackedLink>
+                <TrackedLink cta="home_see_app" className="hj-welcome-app" href="#app-download">See the app <span aria-hidden="true">↓</span></TrackedLink>
               </div>
             </div>
           </section>
@@ -107,7 +120,7 @@ export default function Home() {
             <ul className="hj-card-grid">
               {journeys.map(({ category, title: label, description: summary, href, image, theme, free }) => (
                 <li key={href}>
-                  <Link href={href} prefetch={false} className={`hj-card hj-card-${theme}`}>
+                  <TrackedLink cta={`journey_card_${theme}`} href={href} prefetch={false} className={`hj-card hj-card-${theme}`}>
                     <div className="hj-card-art" aria-hidden="true">
                       <Image src={image} alt="" fill sizes="(max-width: 690px) 21vw, (max-width: 1340px) 10vw, 134px" />
                     </div>
@@ -117,7 +130,7 @@ export default function Home() {
                       <p className="hj-card-summary">{summary}</p>
                     </div>
                     <span className="hj-card-arrow" aria-hidden="true">→</span>
-                  </Link>
+                  </TrackedLink>
                 </li>
               ))}
             </ul>
@@ -131,8 +144,8 @@ export default function Home() {
             <p>{brandDescription}</p>
             <AppStoreLinks className="hj-store-links" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
             <div className="hj-app-preview-links">
-              <Link href="/journeys/general">Try the interactive tour</Link>
-              <Link href="/testimonials">Read or share a review</Link>
+              <TrackedLink cta="home_interactive_tour" href="/journeys/general">Try the interactive tour</TrackedLink>
+              <TrackedLink cta="home_reviews" href="/testimonials">Read or share a review</TrackedLink>
             </div>
           </div>
           <div className="hj-app-preview-screens">

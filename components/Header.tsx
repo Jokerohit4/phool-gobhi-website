@@ -9,7 +9,10 @@ import { trackCta } from '@/lib/analytics';
 
 // The logo already links home, so there is no separate "Home" item.
 const primaryLinks = [
+  { href: '/', label: 'Journeys' },
+  { href: '/how-it-works', label: 'How it works' },
   { href: '/gyms', label: 'Find a gym' },
+  { href: '/blog', label: 'Blog' },
   { href: '/partnerships', label: 'For gyms' },
   { href: '/about', label: 'About' },
 ];

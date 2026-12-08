@@ -1,7 +1,7 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { diabetesPlans } from '@/lib/health-journeys/diabetes';
 import JourneyDownloads from './JourneyDownloads';
+import TrackedLink from '@/components/TrackedLink';
 
 export default function DiabetesPlans() {
   return (
@@ -13,7 +13,7 @@ export default function DiabetesPlans() {
             <h2 id="diabetes-plans-title">From “What do I do now?” to a plan you can follow.</h2>
             <p>Start with your HbA1c report. Choose a 30- or 90-day plan and see how meals and movement can fit into your week. Talk it through with the Phool Gobhi team and pick a next step you can stick to.</p>
             <div className="hj-diabetes-actions">
-              <Link className="hj-button" href="/story/upload-report">Upload your report</Link>
+              <TrackedLink cta="diabetes_upload_report_top" className="hj-button" href="/story/upload-report">Upload your report</TrackedLink>
               <a className="hj-text-button" href="#compare-plans">Compare the plans ↓</a>
             </div>
           </div>
@@ -31,12 +31,12 @@ export default function DiabetesPlans() {
                   <summary>See what the plan covers</summary>
                   <ul>{plan.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
                 </details>
-                <Link className="hj-button" href={`/story/book-call?plan=${plan.key}`}>Ask about the {plan.title.toLowerCase()}</Link>
+                <TrackedLink cta={`diabetes_plan_${plan.key}_ask`} className="hj-button" href={`/story/book-call?plan=${plan.key}`}>Ask about the {plan.title.toLowerCase()}</TrackedLink>
               </article>
             ))}
           </div>
           <p className="hj-diabetes-help">In Gurugram, ask which plans include partner-gym access or in-person trainer support. Outside Gurugram, ask about remote support.</p>
-          <p className="hj-diabetes-help"><Link href="/story/book-call" className="hj-text-button">Request a plan call</Link>. We’ll follow up by email to confirm what’s available in your city and how to get started.</p>
+          <p className="hj-diabetes-help"><TrackedLink cta="diabetes_request_call" href="/story/book-call" className="hj-text-button">Request a plan call</TrackedLink>. We’ll follow up by email to confirm what’s available in your city and how to get started.</p>
         </section>
         <section className="hj-diabetes-follow" aria-labelledby="follow-plan-title">
           <h3 id="follow-plan-title">Make the plan part of your week.</h3>
@@ -46,7 +46,7 @@ export default function DiabetesPlans() {
             <div><dt>See what changed at your follow-up</dt><dd>Compare your results with your starting report and talk through your targets with your doctor.</dd></div>
           </dl>
           <div className="hj-diabetes-actions">
-            <Link className="hj-button" href="/story/upload-report">Get started with a report</Link>
+            <TrackedLink cta="diabetes_upload_report_bottom" className="hj-button" href="/story/upload-report">Get started with a report</TrackedLink>
             <a className="hj-text-button" href="#app-preview">Try a sample week ↑</a>
           </div>
         </section>
