@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About Phool Gobhi | Your Everyday Health Companion',
-  description: 'Meet Phool Gobhi: a health companion for everyday choices, health trends, and a clearer next step to discuss with your doctor.',
+  title: 'About Phool Gobhi | A Companion for Prediabetes & Diabetes',
+  description: 'Phool Gobhi helps people managing prediabetes or type 2 diabetes log Indian meals and strength sessions, track dated results, and find a clearer next step to discuss with their doctor.',
   alternates: { canonical: '/about' },
 };
 

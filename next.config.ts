@@ -29,14 +29,6 @@ const nextConfig: NextConfig = {
       ...blogPosts.flatMap(({ legacySlug, slug }) => legacySlug
         ? [{ source: `/blog/${legacySlug}`, destination: `/blog/${slug}`, permanent: true }]
         : []),
-      // The pricing page described the retired pay-per-session model and was
-      // removed. Temporary (307) rather than permanent, so browsers and search
-      // engines do not cache it if a real pricing page returns later.
-      {
-        source: '/pricing',
-        destination: '/how-it-works',
-        permanent: false,
-      },
       // Old Vercel-assigned domain -> new custom domain
       {
         source: '/:path*',

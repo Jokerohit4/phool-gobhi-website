@@ -48,13 +48,13 @@ const bebasNeue = Bebas_Neue({
   subsets: ['latin'],
 });
 
-const brandTitle = 'Phool Gobhi | Workout Plans, Indian Meals & Daily Habits';
+const brandTitle = 'Phool Gobhi | Healthier Habits for Prediabetes & Type 2 Diabetes';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.phoolgobhi.com'),
   title: brandTitle,
   description: brandDescription,
-  keywords: 'Phool Gobhi, workout plans, strength training, Indian meal tracking, daily habits, health progress, weight management, HbA1c tracker, Gurugram',
+  keywords: 'Phool Gobhi, prediabetes, type 2 diabetes, HbA1c tracker, Indian meal tracking, strength training for diabetes, 90-day HbA1c comparison, Gurugram',
   alternates: {
     canonical: '/',
   },

@@ -1,8 +1,6 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import JourneyHeader from './journeys/JourneyHeader';
-import HomeJourneyMotion from '@/components/home/HomeJourneyMotion';
-import { buildMusclePath } from '@/lib/health-journeys/chapters';
 import { shareMetadata } from '@/lib/share-metadata';
 import { brandDescription, brandHeadline } from '@/lib/brand';
 import { APP_STORE_URL } from '@/lib/appDeepLink';
@@ -11,7 +9,7 @@ import JsonLd from '@/components/JsonLd';
 import TrackedLink from '@/components/TrackedLink';
 import './journeys/journeys.css';
 
-const title = 'Phool Gobhi | Workout Plans, Indian Meals & Daily Habits';
+const title = 'Phool Gobhi | Healthier Habits for Prediabetes & Type 2 Diabetes';
 const description = brandDescription;
 
 export const metadata: Metadata = {
@@ -21,51 +19,28 @@ export const metadata: Metadata = {
   ...shareMetadata(title, description, '/'),
 };
 
-const journeys = [
+const steps = [
+  { day: 'Day 0', title: 'Save your report', body: 'Add your HbA1c result. It’s saved with its date, and you check every number before it counts.' },
+  { day: 'Every day', title: 'Log real life', body: 'Snap the thali you actually ate and log a little strength. Missed a day? Move it and carry on.' },
+  { day: 'Day 90', title: 'See what changed', body: 'Add your follow-up result. Gobhi lines it up against Day 0 and your logs, ready for your doctor.' },
+] as const;
+
+const concerns = [
   {
-    category: 'General health and fitness',
-    title: 'I want better everyday habits',
-    description: 'Find a workout, build a routine, or meet a fitness buddy.',
-    href: '/journeys/general',
-    image: '/gobhi/gobhi.png',
-    theme: 'general',
-    free: true,
+    worry: 'I don’t understand my report.',
+    answer: 'Upload it. Gobhi reads out the numbers and you check each one before it’s saved. Nothing counts until you say so.',
   },
   {
-    category: 'Type 2 diabetes and prediabetes',
-    title: 'I need a blood sugar plan',
-    description: 'Bring your HbA1c report and explore a plan for meals and movement.',
-    href: '/story',
-    image: '/story/beat-1.webp',
-    theme: 'report',
-    free: false,
+    worry: 'Do I have to give up roti?',
+    answer: 'You log the thali you actually eat: dal-chawal, roti-sabzi, all of it. Gobhi isn’t here to judge your plate. Check with your doctor before you change what you eat.',
   },
   {
-    category: 'Weight management',
-    title: 'I have a weight goal',
-    description: 'Set a goal, get a weekly plan, and track your progress.',
-    href: '/journeys/weight',
-    image: '/journeys/ordinary-week.webp',
-    theme: 'week',
-    free: true,
+    worry: 'I always fall off after a few days.',
+    answer: 'Missed Wednesday? Try Friday. Move the session, or log just one meal, then carry on. A missed day isn’t a failed plan.',
   },
   {
-    category: 'Fatty liver',
-    title: 'I want help with fatty liver',
-    description: 'Upload a report, request a test, or explore a personalised plan.',
-    href: '/journeys/fatty-liver',
-    image: '/journeys/fatty-liver-studio-mobile.webp',
-    theme: 'liver',
-    free: false,
-  },
-  {
-    category: 'Build Muscle',
-    title: 'I want to build muscle',
-    description: 'Get a home or gym plan and see how to progress your lifts.',
-    href: buildMusclePath,
-    image: '/journeys/build-muscle-card.webp',
-    theme: 'muscle',
-    free: true,
+    worry: 'Is this a doctor?',
+    answer: 'No. Phool Gobhi is a companion for everyday choices. It helps you organise your information for a conversation with your doctor. It doesn’t diagnose, and it doesn’t change medication.',
   },
 ] as const;
 
@@ -92,60 +67,74 @@ export default function Home() {
       <JsonLd data={APP_JSON_LD} />
       <JourneyHeader />
       <div className="hj-shell hj-hub">
-        <HomeJourneyMotion artwork={
-          <div className="hj-welcome-art" aria-hidden="true">
-            <div className="hj-home-props">
-              <span className="hj-home-prop hj-home-prop-clipboard" />
-              <span className="hj-home-prop hj-home-prop-target" />
-              <span className="hj-home-prop hj-home-prop-dumbbell" />
+        <div className="hj-home-flow">
+          <div className="hj-home-stage">
+            <div className="hj-home-rail">
+              <section className="hj-welcome" aria-labelledby="welcome-title">
+                <div className="hj-welcome-panel">
+                  <div className="hj-welcome-copy">
+                    <TrackedLink cta="home_other_goals" className="hj-other-chip" href="/journeys">Not diabetes? See other goals <span aria-hidden="true">→</span></TrackedLink>
+                    <p className="hj-welcome-greeting">Hi, I’m Gobhi · for prediabetes and type 2 diabetes</p>
+                    <h1 id="welcome-title">{brandHeadline.first} <span>{brandHeadline.second}</span></h1>
+                    <p className="hj-welcome-description">Log the thali you actually eat and a little strength in the app. At 90 days, compare your HbA1c with Day 0 and see what changed.</p>
+                    <AppStoreLinks className="hj-store-links hj-welcome-stores" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
+                    <div className="hj-welcome-links">
+                      <TrackedLink cta="home_walkthrough" className="hj-welcome-app" href="/story">See the walkthrough <span aria-hidden="true">→</span></TrackedLink>
+                      <TrackedLink cta="home_start_report" className="hj-welcome-app" href="/story/upload-report">Have a report? Start with it <span aria-hidden="true">→</span></TrackedLink>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
-            <Image src="/journeys/gobhi-hero.webp" alt="" fill sizes="(max-width: 690px) 130px, (max-width: 1024px) 42vw, 520px" preload />
-          </div>
-        }>
-          <section className="hj-welcome" aria-labelledby="welcome-title">
-            <div className="hj-welcome-panel">
-              <div className="hj-welcome-copy">
-                <p className="hj-welcome-greeting">Hi, I’m Gobhi.</p>
-                <h1 id="welcome-title">{brandHeadline.first} <span>{brandHeadline.second}</span></h1>
-                <p className="hj-welcome-description">Make a plan for your workouts, log Indian meals and habits, and see how they add up. Tell me where you’re starting and I’ll show you a first step.</p>
-                <TrackedLink cta="home_find_journey" className="hj-welcome-cta" href="#choose-your-journey">
-                  Find my journey <span aria-hidden="true">↓</span>
-                </TrackedLink>
-                <TrackedLink cta="home_see_app" className="hj-welcome-app" href="#app-download">See the app <span aria-hidden="true">↓</span></TrackedLink>
+            <div className="hj-welcome-art" aria-hidden="true">
+              <Image src="/journeys/gobhi-hero.webp" alt="" fill sizes="(max-width: 690px) 130px, (max-width: 1024px) 42vw, 520px" preload />
+              <div className="hj-home-chips">
+                <p className="hj-home-chip hj-home-chip-report"><b>HbA1c</b><span>Day 0 · your report</span></p>
+                <p className="hj-home-chip hj-home-chip-thali"><b>Thali</b><span>What you actually ate</span></p>
+                <p className="hj-home-chip hj-home-chip-compare"><b>Day 90</b><span>See what changed</span></p>
               </div>
             </div>
-          </section>
-          <section className="hj-picker" aria-labelledby="choose-your-journey">
-            <h2 id="choose-your-journey" tabIndex={-1}>What brings you here?</h2>
-            <ul className="hj-card-grid">
-              {journeys.map(({ category, title: label, description: summary, href, image, theme, free }) => (
-                <li key={href}>
-                  <TrackedLink cta={`journey_card_${theme}`} href={href} prefetch={false} className={`hj-card hj-card-${theme}`}>
-                    <div className="hj-card-art" aria-hidden="true">
-                      <Image src={image} alt="" fill sizes="(max-width: 690px) 21vw, (max-width: 1340px) 10vw, 134px" />
-                    </div>
-                    <div className="hj-card-copy">
-                      <p className="hj-card-category">{free && <span className="hj-card-free">Free</span>} {category}</p>
-                      <h3>{label}</h3>
-                      <p className="hj-card-summary">{summary}</p>
-                    </div>
-                    <span className="hj-card-arrow" aria-hidden="true">→</span>
-                  </TrackedLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </HomeJourneyMotion>
+          </div>
+        </div>
       </div>
+      <section className="hj-steps" aria-labelledby="steps-heading">
+        <div className="hj-shell">
+          <p className="hj-kicker">How it works</p>
+          <h2 id="steps-heading">Three steps. Ninety days.</h2>
+          <ol className="hj-step-list">
+            {steps.map(({ day, title: stepTitle, body: stepBody }) => (
+              <li key={day}>
+                <p className="hj-step-day">{day}</p>
+                <h3>{stepTitle}</h3>
+                <p>{stepBody}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section className="hj-concerns" aria-labelledby="concerns-heading">
+        <div className="hj-shell">
+          <p className="hj-kicker">Go on, ask Gobhi</p>
+          <h2 id="concerns-heading">The worries people start with.</h2>
+          <ul className="hj-concern-grid">
+            {concerns.map((item) => (
+              <li key={item.worry}>
+                <h3>“{item.worry}”</h3>
+                <p>{item.answer}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <section id="app-download" tabIndex={-1} className="hj-app-preview" aria-labelledby="app-preview-heading">
         <div className="hj-shell hj-app-preview-layout">
           <div className="hj-app-preview-copy">
-            <h2 id="app-preview-heading">Your week, all in one app.</h2>
+            <h2 id="app-preview-heading">Your 90 days, all in one app.</h2>
             <p>{brandDescription}</p>
             <AppStoreLinks className="hj-store-links" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
             <div className="hj-app-preview-links">
-              <TrackedLink cta="home_interactive_tour" href="/journeys/general">Try the interactive tour</TrackedLink>
-              <TrackedLink cta="home_reviews" href="/testimonials">Read or share a review</TrackedLink>
+              <TrackedLink cta="home_start_report_bottom" href="/story/upload-report">Start with your report</TrackedLink>
+              <TrackedLink cta="home_pricing" href="/pricing">See plans and prices</TrackedLink>
             </div>
           </div>
           <div className="hj-app-preview-screens">

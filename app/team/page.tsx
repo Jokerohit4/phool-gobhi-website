@@ -10,7 +10,7 @@ export default function TeamPage() {
           <p className="mb-4 text-sm font-bold text-emerald-700 dark:text-emerald-300">{brandTagline}</p>
           <h1 className="mb-5 text-4xl font-bold tracking-tight text-gray-900 dark:text-white sm:text-6xl">Meet the founder</h1>
           <p className="max-w-2xl text-lg text-gray-700 dark:text-gray-300">
-            We’re building Phool Gobhi in Gurugram for people who want a practical next step for their workouts, meals, and daily habits.
+            We’re building Phool Gobhi in Gurugram for people managing prediabetes and type 2 diabetes who want a practical next step for their meals and strength sessions.
           </p>
           <article className="card-premium mt-9 space-y-4 p-7 sm:p-10">
             <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Rohitashwa Singh</h2>
