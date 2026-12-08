@@ -36,7 +36,7 @@ const concerns = [
   },
   {
     worry: 'I always fall off after a few days.',
-    answer: 'Missed Wednesday? Try Friday. Move the session, or log just one meal, then carry on. A missed day isn’t a failed plan.',
+    answer: 'Missed a session? Do it today instead, or log just one meal, then carry on. A missed day isn’t a failed plan.',
   },
   {
     worry: 'Is this a doctor?',

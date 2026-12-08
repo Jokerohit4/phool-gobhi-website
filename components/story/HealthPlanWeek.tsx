@@ -14,7 +14,7 @@ const weightSteps = [
   { id: 'plan', label: 'Your plan', title: 'Turn those choices into a week.', body: 'Gobhi suggests a schedule using your starting point and goal. Adjust the training days, or preview a routine that fits the time you have.', tools: ['plan', 'ask'] },
   { id: 'follow', label: 'Follow and log', title: 'Put what you did on record.', body: 'Log meals and portions, record strength sets and put water, steps and sleep next to the rest of the week.', tools: ['meal', 'strength', 'habits'] },
   { id: 'rewards', label: 'Rewards', title: 'Get credit for showing up.', body: 'Try collecting sample coins after you log an action. In the app, eligible activities can earn Gobhi Coins.', tools: ['rewards'] },
-  { id: 'recover', label: 'Get back on track', title: 'Keep going after a missed day.', body: 'Tell Gobhi what slipped. Try moving a session, or pick a smaller food or habit action to get back into the week.', tools: ['recover'] },
+  { id: 'recover', label: 'Get back on track', title: 'Keep going after a missed day.', body: 'Tell Gobhi what slipped. Try doing the session today, or pick a smaller food or habit action to get back into the week.', tools: ['recover'] },
   { id: 'progress', label: 'Goal progress', title: 'See the goals you’ve reached.', body: 'Your review shows which weekly milestones you met and what to carry into next week. The self-guided journey is free.', tools: ['review'] },
 ] as const;
 
@@ -24,7 +24,7 @@ const liverSteps = [
   { id: 'report-options', label: 'Reports and testing', title: 'Start with a report if you have one.', body: 'Upload and review your report here, or request a test and we’ll follow up by email. You can explore the plan while you arrange testing.', tools: ['report'] },
   { id: 'plan', label: 'Your plan', title: 'Build your plan with personal support.', body: 'Your plan includes a personalised workout schedule, trainer support, a nutritionist and personal guidance. Choose what fits your week in the sample below.', tools: ['support', 'start', 'goal', 'plan', 'ask'] },
   { id: 'follow', label: 'Track progress', title: 'See how closely the week followed your plan.', body: 'Keep dated records for meals, sets and daily habits. Compare your scheduled sessions with what you completed.', tools: ['meal', 'strength', 'habits', 'review'] },
-  { id: 'recover', label: 'Get back on track', title: 'Work around what got in the way.', body: 'Tell Gobhi what slipped, choose a smaller next step or move a session, and keep the progress you already made.', tools: ['recover'] },
+  { id: 'recover', label: 'Get back on track', title: 'Work around what got in the way.', body: 'Tell Gobhi what slipped, choose a smaller next step or do the session today, and keep the progress you already made.', tools: ['recover'] },
   { id: 'progress', label: 'Goal progress', title: 'See your milestones and prepare for what’s next.', body: 'Review which habit or activity goals you’ve met. Take the dated record and any questions about your liver health to your doctor.', tools: ['review'] },
 ] as const;
 

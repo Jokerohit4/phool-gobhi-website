@@ -42,7 +42,7 @@ export default function DiabetesPlans() {
           <h3 id="follow-plan-title">Make the plan part of your week.</h3>
           <dl>
             <div><dt>Turn the report into a next step</dt><dd>Upload your report, choose your plan and decide what you want to make time for this week.</dd></div>
-            <div><dt>Get back on track when plans change</dt><dd>Missed a workout or had a busy week? Move the session or start with one meal. Build from there.</dd></div>
+            <div><dt>Get back on track when plans change</dt><dd>Missed a workout or had a busy week? Do the session today or start with one meal. Build from there.</dd></div>
             <div><dt>See what changed at your follow-up</dt><dd>Compare your results with your starting report and talk through your targets with your doctor.</dd></div>
           </dl>
           <div className="hj-diabetes-actions">

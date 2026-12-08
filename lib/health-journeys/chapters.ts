@@ -18,7 +18,7 @@ export const journeyChapters = {
       { label: 'Your plan', title: 'Gobhi builds your week.', body: 'Your starting point, time and goal shape the week. Preview the plan and try a short routine before you save it.', visual: 'plan' },
       { label: 'Follow and log', title: 'Put the work on record.', body: 'Log meals with portions, record strength sets, and track water, steps and sleep. See what you actually did next to what you planned.', visual: 'meal' },
       { label: 'Rewards', title: 'Showing up earns rewards.', body: 'Eligible logs can earn Gobhi Coins. In the sample week, see a reward appear when you follow through on a planned action.', visual: 'coins' },
-      { label: 'Get back on track', title: 'Missed Wednesday? Try Friday.', body: 'Life moves things around. Get a next step you can try, such as moving a session to a day that fits or picking one meal to log today.', visual: 'recover' },
+      { label: 'Get back on track', title: 'Missed a session? Do it today.', body: 'Life moves things around. Get a next step you can try, such as doing the missed session today or picking one meal to log.', visual: 'recover' },
       { label: 'Reach your goal', title: 'See how far you’ve come.', body: 'Check off the milestones you meet and see what still needs work. The self-guided weight-management journey is free.', visual: 'review' },
     ],
   },
