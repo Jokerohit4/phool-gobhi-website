@@ -66,6 +66,7 @@ export default function Footer() {
               {[
                 { href: '/gyms', label: 'Find Gyms' },
                 { href: '/how-it-works', label: 'How It Works' },
+                { href: '/pricing', label: 'Plans & Prices' },
                 { href: '/about', label: 'About Phool Gobhi' },
                 { href: '/policies/cancellation', label: 'Cancellation Policy' },
                 { href: '/policies/terms', label: 'Terms of Service' },

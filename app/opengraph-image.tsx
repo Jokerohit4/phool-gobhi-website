@@ -50,7 +50,7 @@ export default async function OpengraphImage() {
           {brandTagline}
         </div>
         <div style={{ marginTop: 22, fontSize: 23, color: '#738566', display: 'flex' }}>
-          Workout plans, Indian meals and daily habits.
+          Indian meals, strength and dated HbA1c results.
         </div>
       </div>
     ),

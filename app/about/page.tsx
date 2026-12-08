@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { APP_STORE_URL } from '@/lib/appDeepLink';
-import { brandTagline } from '@/lib/brand';
+import { brandAudience, brandTagline } from '@/lib/brand';
 
 const BUILDING = [
   {
@@ -12,8 +12,8 @@ const BUILDING = [
     body: 'A clearer view of how your measurements are changing, with context around the trend rather than one reading on its own.',
   },
   {
-    title: 'Useful early signals',
-    body: 'When something drifts from your usual pattern, a practical next step to consider that week.',
+    title: 'Trends and next steps',
+    body: 'When your numbers or habits shift over time, a practical next step to consider that week. Not a diagnosis.',
   },
   {
     title: 'Regular check-ins',
@@ -40,21 +40,21 @@ export default function AboutPage() {
       <section className="section-padding">
         <div className="container-custom max-w-4xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
-            A health companion for everyday life
+            {brandAudience}
           </p>
           <h1 className="mb-6 max-w-3xl text-4xl font-semibold leading-tight text-gray-900 dark:text-white sm:text-5xl md:text-6xl">
             {brandTagline}
           </h1>
           <div className="max-w-3xl space-y-5 text-lg leading-relaxed text-gray-700 dark:text-gray-300">
             <p>
-              You can work out, eat reasonably well, and still not know whether your health is changing. A lower
-              weight, a bigger lift, or a new diet can feel like progress, but each shows only one part of the
-              picture. Blood pressure, blood sugar, and sleep tell you other things; one reading still needs
-              context. Some health concerns may not be obvious until later.
+              A borderline HbA1c or a diagnosis usually comes with a list of things to do and very little way to
+              tell whether any of it is working. You change your meals, start moving more, and then wait for the
+              next report. A lower weight, a bigger lift or one good week each shows only part of the picture.
             </p>
             <p>
-              We&apos;re Phool Gobhi. We&apos;re building one place to track health over time, see the picture
-              more clearly, and find a useful next step.
+              We&apos;re Phool Gobhi. We help you log the Indian meals you actually eat and the strength sessions you
+              do, keep your lab reports in one place, and compare dated results over 90 days, so you can see what
+              changed and what to try next.
             </p>
           </div>
         </div>
@@ -139,10 +139,10 @@ export default function AboutPage() {
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
               Who we&apos;re for
             </p>
-            <h2 className="mb-4 text-3xl font-semibold text-gray-900 dark:text-white">For adults who want the full picture</h2>
+            <h2 className="mb-4 text-3xl font-semibold text-gray-900 dark:text-white">For people who already know their numbers</h2>
             <p className="leading-relaxed text-gray-700 dark:text-gray-300">
-              Adults who train, want to know whether it&apos;s working, and want a clearer view of their health.
-              We&apos;re starting in Gurugram.
+              People managing prediabetes or type 2 diabetes who want to see whether what they&apos;re doing is
+              working. We&apos;re starting in Gurugram.
             </p>
           </div>
         </div>

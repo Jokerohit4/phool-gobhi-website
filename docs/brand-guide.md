@@ -15,28 +15,36 @@ This records what the website does today, so pages stay consistent. Items marked
 
 - Write "Phool Gobhi". The mascot is **Gobhi**. Never use the retired "jim" name.
 - Tab and share titles use a pipe: `Page title | Phool Gobhi` (not `·` or `—`).
-- Paid offers have their own names (Metabolic Strength Access, Metabolic Guidance).
-  **Open:** where each name appears on the public site, and a single page that
-  shows the ladder of what is free and what costs money.
+- Offer ladder (shown on `/pricing`): free journeys; Metabolic Guidance (30 and 90
+  days, prediabetes and type 2 diabetes); gym network membership (Gurugram); wellness
+  plans and add-ons. Prices come from `Subscription Plans/` in the repos folder. Do
+  not publish a price that is not recorded there. ₹20,000 is the 90-day list price;
+  ₹13,000 is the launch price (decided 5 Dec 2026).
 
-## Positioning
+## Positioning (decided 8 Dec 2026)
 
-- Current line: "Build a routine. See your progress." (`brandTagline`).
-- **Open:** the audience to lead with (general strength and habits, or people
-  managing prediabetes or diabetes) and the one sentence that says why Phool Gobhi
-  differs from other fitness apps. Homepage, About and How it works should say the
-  same thing once this is decided.
+- **Audience:** people managing prediabetes and type 2 diabetes, especially people
+  who already know their numbers (`brandAudience`). Other journeys stay, as
+  secondary entry points.
+- **Line:** "Get healthier. See what changed." (`brandTagline`). The promise is
+  honest: we show the change (dated HbA1c results over 90 days), we do not promise
+  the result.
+- **Claims:** trends and next steps. Never diagnosis, prediction of disease,
+  treatment or cure. Keep "companion, not a doctor".
+- **Clinical partner:** none yet. Copy must not imply Phool Gobhi's own clinicians.
 
 ## Voice (observed in the best existing copy)
 
-- Warm, direct and a little funny, as Gobhi. Examples: "Thali in, data out",
-  "Lift. Log. Repeat.", "argue with Gobhi about broccoli".
+- Warm, direct and a little funny, as Gobhi, and built around real worries rather
+  than features. Pattern: quote the worry, answer it plainly. Examples: "Do I have
+  to give up roti?", "Missed Wednesday? Try Friday.", "Thali in, data out",
+  "argue with Gobhi about broccoli".
+- Never joke about the condition itself. Joke about the situation (the report you
+  do not understand, the third missed day), not the diagnosis.
 - Plain language, short sentences, Indian foods and places by name.
 - Health claims stay careful: we do not diagnose, do not promise outcomes, and
   point people to their doctor. Keep the existing "companion, not a doctor" wording.
-- Be careful with word play on a person's condition (for example sugar puns) on
-  pages for people managing diabetes. **Open:** whether to bring back "No
-  sugar-coating", which was flagged as a tone risk in the brand audit.
+- No sugar puns. "No sugar-coating" stays retired.
 
 ## Visual systems
 

@@ -1,10 +1,11 @@
 export const brandHeadline = {
-  first: 'Build a routine.',
-  second: 'See your progress.',
+  first: 'Get healthier.',
+  second: 'See what changed.',
 };
 
 export const brandTagline = `${brandHeadline.first} ${brandHeadline.second}`;
-export const brandDescription = 'Plan your workouts, log Indian meals and build daily habits. Follow your progress and find a next step that fits your week.';
+export const brandDescription = 'Log the Indian meals you actually eat and the strength sessions you do, then compare dated HbA1c results over 90 days. Built for people managing prediabetes or type 2 diabetes.';
+export const brandAudience = 'For people managing prediabetes and type 2 diabetes';
 export const brandLogo = '/gobhi/gobhi.png';
 
 export const brandLinkedIn = 'https://in.linkedin.com/company/phool-gobhi';

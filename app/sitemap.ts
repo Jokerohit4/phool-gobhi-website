@@ -9,7 +9,7 @@ const BASE_URL = 'https://www.phoolgobhi.com';
 // odd, since those two are the ones every policy footer links to. They're
 // drafts pending legal review (see app/policies), but draft or not they're
 // public pages and should be crawlable like the other policy pages.
-const STATIC_ROUTES = ['', '/about', '/story', '/journeys/general', '/journeys/weight', '/journeys/fatty-liver', '/journeys/build-muscle', '/gyms', '/contact', '/careers', '/partnerships', '/policies/terms', '/policies/privacy', '/policies/cancellation', '/policies/delete-account', '/blog', '/testimonials', '/how-it-works', '/team'];
+const STATIC_ROUTES = ['', '/about', '/story', '/journeys', '/journeys/general', '/journeys/weight', '/journeys/fatty-liver', '/journeys/build-muscle', '/gyms', '/contact', '/careers', '/partnerships', '/policies/terms', '/policies/privacy', '/policies/cancellation', '/policies/delete-account', '/blog', '/testimonials', '/how-it-works', '/pricing', '/team'];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = STATIC_ROUTES.map((path) => ({

@@ -86,6 +86,10 @@ const FAQS = [
     a: 'Basic gym details, a few photos, and a verification document (ownership or authorization proof) under 10MB. Our team reviews every submission before it goes live — we\'d rather move a little slower than let an unverified listing onto the map.',
   },
   {
+    q: 'Who are the members?',
+    a: 'People following a plan in the Phool Gobhi app. Many are managing prediabetes or type 2 diabetes and have regular strength sessions in their plan. They book a slot, check in and train.',
+  },
+  {
     q: 'How does check-in and attendance actually work?',
     a: "Customers check in with a signed QR code at your entrance, or via geofenced self check-in on their phone — no extra hardware or front-desk workflow for your staff. You can also verify attendance manually from your dashboard if needed.",
   },
@@ -154,8 +158,9 @@ export default function PartnershipsPage() {
               <PosterOutline>Partner</PosterOutline> <PosterFill color="terracotta">With Gobhi</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-              Join Metabolic Strength Access and help Gurugram members build a regular strength routine.
-              Members can book at participating gyms through one network membership.
+              People managing prediabetes and type 2 diabetes have strength sessions in their plan, and they need
+              somewhere good to do them. Be that place. Members book at participating Gurugram gyms through one
+              network membership, and you earn for every eligible visit.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/partner/apply" className="btn-primary inline-block">
@@ -200,7 +205,7 @@ export default function PartnershipsPage() {
           <motion.div {...fadeUp} className="text-center mb-12">
             <Eyebrow>Why Gym Owners Partner With Us</Eyebrow>
             <h2 className="text-3xl sm:text-4xl font-display">
-              You already paid for the capacity. <span className="gradient-text">Let&apos;s sell it.</span>
+              Your floor is where the plan <span className="gradient-text">becomes real.</span>
             </h2>
           </motion.div>
           <div className="grid sm:grid-cols-2 gap-6">

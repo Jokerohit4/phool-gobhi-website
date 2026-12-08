@@ -1,7 +1,7 @@
 'use client';
 
 import { WHATSAPP_URL } from '@/lib/contact';
-import { brandDescription, brandHeadline } from '@/lib/brand';
+import { brandAudience, brandDescription, brandHeadline } from '@/lib/brand';
 import { motion } from 'framer-motion';
 import { PosterFill, PosterOutline, StickerBadge } from '@/components/Poster';
 
@@ -89,7 +89,7 @@ export default function HowItWorksPage() {
         <div className="container-custom max-w-3xl relative z-10">
           <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-              How Phool Gobhi works
+              {brandAudience}
             </p>
             <h1 className="font-display text-6xl md:text-7xl mb-4">
               <PosterOutline>{brandHeadline.first}</PosterOutline> <PosterFill color="terracotta">{brandHeadline.second}</PosterFill>
@@ -101,8 +101,8 @@ export default function HowItWorksPage() {
               <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/app" className="btn-primary inline-block">
                 Get the app
               </motion.a>
-              <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/about" className="btn-secondary inline-block">
-                About Phool Gobhi
+              <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/pricing" className="btn-secondary inline-block">
+                See plans and prices
               </motion.a>
             </div>
           </motion.div>
@@ -113,7 +113,7 @@ export default function HowItWorksPage() {
       <section className="section-padding">
         <div className="container-custom max-w-4xl">
           <motion.div {...fadeUp} className="text-center mb-14">
-            <Eyebrow>Type 2 diabetes and prediabetes</Eyebrow>
+            <Eyebrow>How it works</Eyebrow>
             <h2 className="text-3xl sm:text-4xl font-display">From your first report to your next check-in.</h2>
           </motion.div>
           <div className="relative">
