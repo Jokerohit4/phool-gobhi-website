@@ -60,8 +60,8 @@ export default function TermsPage() {
           <div className="card-premium p-6 space-y-3">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">3. Wallet, payments &amp; refunds</h2>
             <p>
-              Sessions are paid for out of your Phool Gobhi wallet balance, which you top up via Razorpay in fixed
-              amounts. Wallet balances do not expire and carry forward, but are not currently redeemable for cash —
+              Sessions are paid for out of your Phool Gobhi wallet balance. Your wallet shows the available Razorpay
+              top-up amounts. Wallet balances do not expire and carry forward, but are not currently redeemable for cash —
               see our{' '}
               <Link href="/policies/cancellation" className="text-emerald-600 dark:text-emerald-400 underline">
                 Cancellation Policy

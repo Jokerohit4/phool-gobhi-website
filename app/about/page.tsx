@@ -15,7 +15,7 @@ const BUILDING = [
   },
   {
     title: 'Regular check-ins',
-    body: 'Planned lab tests and doctor reviews, so you can check in on your health even when you feel well.',
+    body: 'We are developing scheduled lab tests and access to clinical review. Ask the team what is available in your city.',
   },
   {
     title: 'Movement that fits your life',

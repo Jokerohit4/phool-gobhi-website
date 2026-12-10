@@ -68,7 +68,7 @@ export default function AppLanding() {
           Book pay-per-session gym access, check in by QR, and track your streak — all from your phone.
         </p>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-8">
-          ₹20 credited to your wallet on sign-up. No membership. No shame.
+          Complete your profile in the app to see whether a wallet bonus is available.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-8">

@@ -38,24 +38,24 @@ const STEPS = [
   {
     n: '04',
     title: 'Pay only for that visit',
-    body: 'The session is debited from your wallet when it completes — nothing recurring. Change your plans? Cancel with notice for a 30–100% wallet refund.',
+    body: 'A separately priced session is debited from your wallet when the booking is confirmed. If you need to cancel, open your booking to see the applicable wallet refund.',
   },
 ];
 
 const WALLET_CARDS = [
   {
     icon: '👛',
-    title: 'Top up in fixed presets',
-    body: 'Wallet top-ups come in set amounts — ₹200, ₹500, ₹1,000, or ₹2,000. Bookings and subscriptions debit from your wallet; Razorpay is only ever the top-up lane.',
+    title: 'Top up your wallet',
+    body: 'Your wallet shows the amounts available to top up. Separately priced bookings and per-gym subscriptions debit from your wallet.',
   },
   {
     icon: '⏱️',
     title: 'Cancellation refunds to wallet',
-    body: 'Cancel 8+ hours ahead for 100% back, 4–8 hours for 50%, 1–4 hours for 30%. Inside the last hour the session is on you — no fee beyond the session you booked.',
+    body: 'Check your booking for the current cutoff and refund amount before you cancel.',
   },
   {
     icon: '🚫',
-    title: 'No membership. Ever.',
+    title: 'Book individual sessions',
     body: 'No joining fee, no 12-month contract, no auto-renew. Each session is a single purchase — the only thing a subscription changes is per-session pricing, and even those never auto-renew.',
   },
 ];

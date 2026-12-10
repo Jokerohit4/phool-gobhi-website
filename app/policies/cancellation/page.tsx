@@ -26,8 +26,7 @@ export default function CancellationPolicyPage() {
             <PosterOutline>Booking &amp;</PosterOutline> <PosterFill color="terracotta">Cancellation Policy</PosterFill>
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-            Straightforward, in plain language. This is the exact policy our system applies automatically —
-            nothing here is aspirational.
+            Check your booking before cancelling to see the current deadline and any wallet refund.
           </p>
         </div>
 
@@ -44,7 +43,7 @@ export default function CancellationPolicyPage() {
           <div className="space-y-4">
             <h2 className="text-xl font-bold">Cancelling a session</h2>
             <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed mb-2">
-              How much comes back to your wallet depends on how much notice you give before your session starts:
+              The table shows the default tiers. The amount shown before you confirm cancellation reflects the policy that applies to your booking.
             </p>
             <div className="overflow-x-auto rounded-lg border border-cream-200 dark:border-gray-800">
               <table className="w-full text-left text-sm">
@@ -87,16 +86,11 @@ export default function CancellationPolicyPage() {
           <div className="card-premium p-6 space-y-3">
             <h2 className="text-xl font-bold">Wallet top-ups</h2>
             <p className="text-gray-700 dark:text-gray-300 text-sm leading-relaxed">
-              Money can be added to your wallet in fixed amounts of ₹200, ₹500, ₹1,000 or ₹2,000 — there&apos;s no
-              option to enter a custom amount. Wallet balances don&apos;t expire and carry forward to future
-              bookings.
+              Your wallet shows the available top-up amounts and whether custom amounts are accepted.
+              Balances carry forward to future bookings.
             </p>
           </div>
 
-          <p className="text-xs text-gray-400 dark:text-gray-500 text-center">
-            We may update this policy as the product evolves. The version shown here always reflects what the
-            system actually does at the time you view this page.
-          </p>
         </div>
       </div>
     </section>

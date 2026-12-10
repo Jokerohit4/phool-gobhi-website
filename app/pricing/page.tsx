@@ -24,17 +24,17 @@ const PRICE_CARDS = [
   {
     icon: '🏋️',
     title: 'Sessions are priced by the gym',
-    body: 'Every gym sets its own per-session price — today they range from ₹99 to ₹399 across our Gurugram partners. We never mark the price up: the number you see is what you pay.',
+    body: 'Gyms set their own per-session prices. Browse the current Gurugram listings and check the total before confirming a booking.',
   },
   {
     icon: '👛',
-    title: 'Wallet top-ups in fixed presets',
-    body: 'Top up ₹200, ₹500, ₹1,000, or ₹2,000. Bookings and subscriptions debit from your wallet — Razorpay is only ever the lane that fills it.',
+    title: 'Wallet top-ups',
+    body: 'Your wallet shows your available top-up amounts. Separately priced bookings and per-gym subscriptions use wallet balance.',
   },
   {
     icon: '↩️',
     title: 'Cancellation refunds to wallet',
-    body: 'Cancel 8+ hours ahead: 100% back. 4–8 hours: 50%. 1–4 hours: 30%. Inside the last hour the session is booked and paid. Refunds always land back in your wallet.',
+    body: 'The amount depends on the time remaining before your session and the current cancellation policy. Your booking shows the amount before you confirm. Refunds for separately priced sessions go to your wallet.',
   },
   {
     icon: '📆',
@@ -55,14 +55,14 @@ const FAQS = [
   },
   {
     q: 'Why does the price change between gyms?',
-    a: 'Each gym sets its own price per session, the same way two restaurants set their own menu prices. A ₹99 crossfit box and a ₹399 boutique studio charge differently because they run differently — the platform takes the same flat commission from the gym either way.',
+    a: 'Each gym sets its session price based on its facilities and the sessions it offers. The gym listing and booking screen show the current price.',
   },
   {
     q: 'What if I book and cannot make it?',
-    a: 'Cancel at least 8 hours before your session for a full refund to your wallet, 4–8 hours for 50%, and 1–4 hours for 30%. Inside the final hour the slot is yours — it can no longer be resold, so no refund is possible.',
+    a: 'Open the booking to see the current cancellation cutoff and the amount that will return to your wallet before you confirm.',
   },
   {
-    q: 'How do subscriptions work if there are no memberships?',
+    q: 'How do optional per-gym subscriptions work?',
     a: 'Gyms that offer plans sell discounted weekly, monthly, or quarterly passes. They are paid from your wallet in one go, valid for that gym only, and never auto-renew — when the period ends, you decide whether to buy again.',
   },
   {
@@ -126,8 +126,7 @@ export default function PricingPage() {
               <PosterOutline>Pay For</PosterOutline> <PosterFill color="terracotta">The Session</PosterFill>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-8">
-              No membership tiers, no seat counts, no fine-print pricing. Here is exactly how money moves — every number
-              on this page is live on the platform today.
+              See how separately priced gym sessions, optional per-gym plans, and wallet refunds work. Check the amount shown before you book or cancel.
             </p>
             <motion.a whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} href="/gyms" className="btn-primary inline-block">
               See Live Gym Prices
