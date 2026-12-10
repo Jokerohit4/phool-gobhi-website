@@ -26,16 +26,17 @@ export default function DeleteAccountPage() {
 
         <div className="space-y-8 text-sm leading-relaxed text-gray-700 dark:text-gray-300">
           <div className="card-premium p-6 space-y-3">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Option 1: From inside the app (instant)</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Close your account in the app</h2>
             <p>
-              Open the Phool Gobhi app and go to <strong>Profile &rarr; Delete Account</strong>. This permanently
-              deletes your account immediately — no waiting period.
+              In the app, go to <strong>Profile &rarr; Delete Account</strong>. This closes your account, signs you out,
+              and removes your public profile from view. Account closure archives your records, including health
+              records. To request erasure of personal data, contact us using the instructions below.
             </p>
           </div>
 
           <div className="card-premium p-6 space-y-3">
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">
-              Option 2: Without the app, or if you can&apos;t log in
+              Request erasure or get help closing your account
             </h2>
             <p>
               Email{' '}
@@ -46,14 +47,15 @@ export default function DeleteAccountPage() {
               <a href={WHATSAPP_URL} className="text-emerald-600 dark:text-emerald-400 underline">
                 {WHATSAPP_DISPLAY}
               </a>{' '}
-              from the phone number registered on your account, with the subject or message &quot;Delete my
-              account&quot;. We verify the request against that phone number and delete your account within{' '}
-              <strong>7 days</strong>.
+              with the subject or message &quot;Delete my account&quot;. If you use WhatsApp, write from the number
+              registered to your account. Tell us whether you want to close the account, request erasure, or both.
+              We verify account ownership before acting and will explain what can be erased, what must be retained, and
+              the next steps.
             </p>
           </div>
 
           <div className="card-premium p-6 space-y-3">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">What gets deleted</h2>
+            <h2 className="text-xl font-bold text-gray-900 dark:text-white">What an erasure request can cover</h2>
             <ul className="list-disc list-inside space-y-1">
               <li>Your profile — name, phone number, email, gender, date of birth, fitness goals, profile photo</li>
               <li>Your Buddy profile, bio, photos, matches, and chat messages</li>
@@ -65,7 +67,7 @@ export default function DeleteAccountPage() {
               </li>
             </ul>
             <p>
-              Please spend or withdraw any wallet balance before you ask us to delete your account.
+              Contact support about any remaining wallet balance before closing your account.
             </p>
           </div>
 
@@ -73,8 +75,7 @@ export default function DeleteAccountPage() {
             <h2 className="text-xl font-bold text-gray-900 dark:text-white">What we retain, and why</h2>
             <p>
               Booking, payment, wallet and payout records are kept after deletion where required for accounting, tax,
-              or dispute-resolution obligations under Indian law. They no longer carry your name or contact details;
-              they refer only to an anonymous number. We also keep a minimal record that your data was erased. See our{' '}
+              or dispute-resolution obligations. We may keep a record of the request and how it was handled. See our{' '}
               <a href="/policies/privacy" className="text-emerald-600 dark:text-emerald-400 underline">
                 Privacy Policy
               </a>{' '}

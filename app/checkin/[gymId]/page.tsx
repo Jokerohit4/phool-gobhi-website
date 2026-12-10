@@ -546,7 +546,7 @@ export default function CheckinRedirectPage() {
         <div className="card-premium p-6 text-center space-y-3">
           <p className="font-medium">
             📱 Get the app &amp; get{' '}
-            <span className="text-emerald-600 dark:text-emerald-400 font-semibold">₹20</span> credited to your wallet!
+            Check the app for any available profile-completion bonus.
           </p>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             Faster QR check-ins, booking reminders, and more.

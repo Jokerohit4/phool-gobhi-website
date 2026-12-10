@@ -48,8 +48,8 @@ export default function TestBookingForm() {
       <div role="status">
         {status === 'sent' && (
           <>
-            <h2>Test request sent</h2>
-            <p>Look for an email to discuss the test and confirm an appointment.</p>
+            <h2>Test request received</h2>
+            <p>Our team will review your request and contact you by email about the test and available appointments.</p>
           </>
         )}
       </div>

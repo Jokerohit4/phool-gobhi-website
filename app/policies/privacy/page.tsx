@@ -19,7 +19,7 @@ export default function PrivacyPage() {
             <PosterOutline>Privacy</PosterOutline> <PosterFill color="emerald">Policy</PosterFill>
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-xl mx-auto">
-            Last updated 15 November 2026.
+            Last updated 10 December 2026.
           </p>
         </div>
 
@@ -120,7 +120,9 @@ export default function PrivacyPage() {
               provider (Google Cloud Gemini) to read what is on the plate, and a copy is stored on our cloud storage
               (Google Cloud Storage) so we can re-check it. A dish the model cannot match is reported back to you and
               noted for us to add — it is never assigned a made-up nutrition value.</li>
-              <li><strong>Lab reports and medical documents:</strong> when you upload a lab report PDF to your health vault, it is sent to Google Cloud Document AI (processed in the United States) to read the values on it, and the file is stored on our cloud storage (Google Cloud Storage) under your account.</li>
+              <li><strong>Lab reports and medical documents:</strong> when you give permission to read a report, Google Cloud Document AI processes the PDF or image in the United States to propose values. We store the original under your account in Google Cloud Storage. Where the additional extraction step is enabled, selected text from the report is also processed by our configured report-reading AI provider. Check the readings against the original before confirming them.</li>
+              <li><strong>Clinical review:</strong> if you request guidance and the report requires review, authorised care staff and the reviewing clinician may use the report and the readings you confirm to record a review outcome. Saving readings in Health Vault does not request a review.</li>
+              <li><strong>Optional model improvement:</strong> where offered, you can separately opt in to the use of anonymised health data to improve predictions. Your choice does not affect purchases or access, and you can switch it off in the app.</li>
               <li><strong>Food search:</strong> the food names you type when logging a meal may be sent to Google to match them to our food list.</li>
               <li><strong>Maps and walking routes:</strong> map tiles are loaded from OpenFreeMap, and when you ask for walking directions to a place, the start and end coordinates are sent to a community-run OpenStreetMap routing service. These providers also see your IP address.</li>
               <li><strong>Photos and files:</strong> profile and gym photos are stored with Cloudinary.</li>
@@ -139,21 +141,18 @@ export default function PrivacyPage() {
               <Link href="/policies/delete-account" className="text-emerald-600 dark:text-emerald-400 underline">
                 how to delete your account
               </Link>{' '}
-              for the in-app and without-the-app options. Deleting your account removes your profile, buddy profile
-              and chats, referrals, and everything in your health data: Health Connect and Apple Health values we
-              stored, workouts, recorded run routes, food logs and photos, cycle data, medical documents and lab
-              reports (including the stored files), AI coach conversations and your consent records. We keep a
-              minimal record that your data was erased, so the erasure can be evidenced later.
+              for the in-app and support options. Closing your account in the app disables access and archives your
+              records. If you want us to erase personal data, contact us. We will verify account ownership and explain
+              which records we can erase or anonymise and which we need to retain.
             </p>
             <p>
               Booking and wallet transaction records are kept for financial record-keeping and partner settlement, as
-              the law requires. Once your account is deleted they no longer carry your name or contact details; they
-              refer only to an anonymous number.
+              required. We may retain evidence of how we handled your request.
             </p>
             <p>
               Separately from deletion, you can turn off run-route storage or any individual health feature in the app
               at any time, and delete a single run. Withdrawing consent does not delete data you have already
-              recorded; deleting a run or your account does.
+              recorded. You can delete an individual run or contact us to request erasure.
             </p>
           </div>
 

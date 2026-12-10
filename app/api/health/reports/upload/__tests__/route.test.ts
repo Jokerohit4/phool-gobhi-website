@@ -43,7 +43,7 @@ describe('web Health Vault upload', () => {
     expect(authedGatewayFetch).not.toHaveBeenCalled();
   });
 
-  it('forwards the file and date to the authenticated vault and returns only the status', async () => {
+  it('forwards the dated file and versioned consent to the authenticated vault', async () => {
     const response = await POST(reportRequest());
     expect(response.status).toBe(201);
     expect(await response.json()).toEqual({ id: 12, status: 'COMPLETED' });
@@ -53,6 +53,7 @@ describe('web Health Vault upload', () => {
     const body = options?.body as FormData;
     expect(body.get('reportDate')).toBe('2026-01-05');
     expect((body.get('file') as File).name).toBe('report.pdf');
-    expect(body.has('readConsent')).toBe(false);
+    expect(body.get('readConsent')).toBe('true');
+    expect(body.get('readConsentVersion')).toBe('web-health-vault-v1');
   });
 });

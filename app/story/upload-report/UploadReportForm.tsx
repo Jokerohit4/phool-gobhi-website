@@ -81,7 +81,7 @@ export default function UploadReportForm({ journey }: { journey: ReportJourney }
             <label>Date on the report <input name="reportDate" type="date" required /></label>
             <label className="hj-report-consent">
               <input name="readConsent" type="checkbox" value="yes" required />
-              <span>This is my report. I agree to have it stored in Health Vault and processed by Google Document AI to extract the results. <Link className="hj-text-button" href="/policies/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</Link></span>
+              <span>This is my report. I agree to store it in Health Vault and let Google Cloud Document AI and, where enabled, the report-reading AI provider extract proposed values. <Link className="hj-text-button" href="/policies/privacy" target="_blank" rel="noopener noreferrer">Privacy policy</Link></span>
             </label>
             {error && <p role="alert" className="hj-booking-error">{error}</p>}
             <button className="hj-button" type="submit">{uploading ? 'Uploading and reading…' : 'Save to Health Vault'}</button>

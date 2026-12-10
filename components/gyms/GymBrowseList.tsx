@@ -58,7 +58,7 @@ export default function GymBrowseList() {
     <div className="section-padding container-custom">
       <h1 className="text-3xl font-bold mb-2">Find a gym for your strength sessions</h1>
       <p className="mb-6 text-sm text-gray-600 dark:text-gray-400">
-        Strength sessions are a big part of a plan that helps you see what changed. Browse participating gyms in Gurugram, compare equipment and facilities, then check availability for the days you want to train.{' '}
+        Compare facilities and separately priced sessions. If you have Metabolic Strength Access, check your visit’s coverage and slot availability in the app before booking.{' '}
         <a href="/pricing" className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300">See plans and prices</a>.
       </p>
       <input

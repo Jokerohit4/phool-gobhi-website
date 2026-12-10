@@ -4,7 +4,7 @@ export const brandHeadline = {
 };
 
 export const brandTagline = `${brandHeadline.first} ${brandHeadline.second}`;
-export const brandDescription = 'Log the Indian meals you actually eat and the strength sessions you do, then compare dated HbA1c results over 90 days. Built for people managing prediabetes or type 2 diabetes.';
+export const brandDescription = 'Log the Indian meals you actually eat and the strength sessions you do, and keep your dated HbA1c results together. Built for people managing prediabetes or type 2 diabetes.';
 export const brandAudience = 'For people managing prediabetes and type 2 diabetes';
 export const brandLogo = '/gobhi/gobhi.png';
 

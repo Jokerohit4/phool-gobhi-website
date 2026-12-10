@@ -40,7 +40,7 @@ const STEPS = [
   {
     n: '04',
     title: 'Day 90: the follow-up',
-    body: 'Around Day 90, add your follow-up HbA1c report. Gobhi lines it up against your baseline and your logs so you and your clinician can see what changed. The 90-day Metabolic Guidance plan includes your Day-90 HbA1c test. We do not diagnose or promise outcomes.',
+    body: 'When you have a follow-up HbA1c, save the result with its date. The comparison view is rolling out in newer app builds and shows how many days passed and what you logged between results. For the 90-day plan, confirm follow-up testing availability in your city before paying.',
   },
 ];
 
@@ -48,7 +48,7 @@ const CONTROL_CARDS = [
   {
     icon: '🔒',
     title: 'You choose what to share',
-    body: 'Features that use your health information, like the Gobhi assistant, ask for your consent first. Read how your data is handled in our privacy policy, and delete your account whenever you like.',
+    body: 'Features like the Gobhi assistant ask for your consent first. Read the privacy policy to learn how we handle your data and how to close your account or request erasure.',
   },
   {
     icon: '🩺',

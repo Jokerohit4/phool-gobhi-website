@@ -16,4 +16,5 @@ export const diabetesPlans = [
 ] as const;
 
 export const reportFileTypes = ['application/pdf', 'image/jpeg', 'image/png'];
+export const planCallOptions = [...diabetesPlans, { key: 'fatty-liver', title: 'Fatty-liver guidance' }] as const;
 export const reportFileLimit = 4 * 1024 * 1024;

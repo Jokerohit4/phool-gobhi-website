@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { headers } from 'next/headers';
+import { appSchemeForHost } from '@/lib/appDeepLink';
 import { reportJourneys, reportReviewPath } from '@/lib/health-journeys/report-routes';
 import ReportReview from './ReportReview';
 
@@ -11,6 +13,8 @@ export default async function ReviewReportPage({ searchParams }: { searchParams:
   const routes = reportJourneys[journey];
   const id = Number(report);
   const validReport = Number.isSafeInteger(id) && id > 0;
+  const scheme = appSchemeForHost((await headers()).get('host') ?? '');
+  const guidanceLink = `${scheme}://guidance${validReport ? `?report=${id}` : ''}`;
   return (
     <div className="health-journeys">
       <section className="hj-shell hj-booking">
@@ -21,9 +25,12 @@ export default async function ReviewReportPage({ searchParams }: { searchParams:
           ? <ReportReview id={id} signIn={'/login?redirect=' + encodeURIComponent(reportReviewPath(id, journey))} />
           : <p>Open a report after uploading it to Health Vault.</p>}
         <div className="hj-diabetes-actions hj-story-form-link">
-          <Link href={routes.plan} className="hj-button">Continue to the plan</Link>
+          <a href={guidanceLink} className="hj-button">Open in app Guidance</a>
+          <Link href="/story/book-call" className="hj-text-button">Ask about a plan</Link>
           <Link href={routes.upload} className="hj-text-button">Upload a report</Link>
         </div>
+        <p className="hj-phone-note">Confirming a reading saves it to Health Vault. For guided or clinical review, complete the report review in app Guidance or ask the team how to start. If the link does not open, <Link href="/app">get the app</Link> and find your report in Guidance.</p>
+        {journey === 'diabetes' && <p className="hj-phone-note"><a href={`${scheme}://hba1c-comparison`} className="hj-text-button">Open HbA1c comparison</a> when available in your app build.</p>}
       </section>
     </div>
   );

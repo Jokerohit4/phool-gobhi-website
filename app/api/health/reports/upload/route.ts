@@ -36,6 +36,8 @@ export async function POST(request: Request) {
   const body = new FormData();
   body.set('file', file);
   body.set('reportDate', date);
+  body.set('readConsent', 'true');
+  body.set('readConsentVersion', 'web-health-vault-v1');
   try {
     const response = await authedGatewayFetch<{ data?: { id?: number; status?: string } }>('/api/health/reports/upload', { method: 'POST', body });
     if (!response?.data?.id) {

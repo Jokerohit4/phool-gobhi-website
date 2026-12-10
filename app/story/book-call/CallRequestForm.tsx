@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from 'react';
 import { useSession } from '@/components/auth/SessionProvider';
-import { diabetesPlans } from '@/lib/health-journeys/diabetes';
+import { planCallOptions } from '@/lib/health-journeys/diabetes';
 
 export default function CallRequestForm({ initialPlan }: { initialPlan?: string }) {
   const { user, loading } = useSession();
@@ -21,7 +21,7 @@ export default function CallRequestForm({ initialPlan }: { initialPlan?: string 
       setStatus('error');
       return;
     }
-    const plan = diabetesPlans.find(option => option.key === fields.get('plan'));
+    const plan = planCallOptions.find(option => option.key === fields.get('plan'));
     busy.current = true;
     setStatus('sending');
     try {
@@ -46,8 +46,8 @@ export default function CallRequestForm({ initialPlan }: { initialPlan?: string 
     <div className="hj-booking-card">
       <div role="status">
         {status === 'sent' && <>
-          <h2>Call request sent</h2>
-          <p>Look for an email from Phool Gobhi to arrange a time and discuss what’s available in your city.</p>
+          <h2>Call request received</h2>
+          <p>Our team will review your request and use the email you provided to discuss availability and arrange a time.</p>
         </>}
       </div>
       {status !== 'sent' && (
@@ -60,7 +60,7 @@ export default function CallRequestForm({ initialPlan }: { initialPlan?: string 
             <label>Plan
               <select name="plan" defaultValue={initialPlan ?? ''}>
                 <option value="">Help me choose</option>
-                {diabetesPlans.map(plan => <option value={plan.key} key={plan.key}>{plan.title}</option>)}
+                {planCallOptions.map(plan => <option value={plan.key} key={plan.key}>{plan.title}</option>)}
               </select>
             </label>
             <label>Preferred time in IST (optional)

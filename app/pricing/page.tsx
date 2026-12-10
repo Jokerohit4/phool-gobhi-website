@@ -19,34 +19,35 @@ const guidance = [
     summary: 'A month to build a routine you can repeat.',
     includes: [
       'Nutrition support',
-      'A weekly trainer session',
+      '4 trainer sessions during the 30-day term',
       'Unlimited gym visits at participating Gurugram gyms, or online home training elsewhere',
-      'A follow-up report prompt near the end',
+      'A plan for a follow-up HbA1c around Day 90',
     ],
-    fine: 'A repeat HbA1c test is not part of this plan. It can be added for ₹1,000.',
+    fine: 'A repeat HbA1c test is an optional ₹1,000 add-on for active Metabolic Guidance members in Gurugram, subject to availability.',
   },
   {
     key: '90',
     name: '90-day plan',
     price: '₹13,000',
-    note: 'Launch price. List price ₹20,000.',
+    note: 'Launch price',
     summary: 'Long enough to see what changed.',
     includes: [
-      'Everything in the 30-day plan, for 90 days',
-      'Your Day-90 follow-up HbA1c test',
+      'Nutrition support and 12 trainer sessions during the 90-day term',
+      'Unlimited gym visits at participating Gurugram gyms, or online home training elsewhere',
+      'One follow-up HbA1c test around Day 90, where the service is available',
       'A baseline from the report you upload, and a follow-up to compare it with',
     ],
-    fine: 'We line the two results up against your logs. We do not promise outcomes.',
+    fine: 'Before payment, confirm test availability in your city. After the refund window, request the test from your active membership in the app so the team can arrange it around Day 90.',
   },
 ];
 
 const wellness = [
   { name: 'Gym only', detail: 'Unlimited sessions at participating Gurugram gyms', price: '₹2,000' },
-  { name: 'Online trainer, weekly', detail: '30 days', price: '₹3,000' },
-  { name: 'Online trainer, bi-weekly', detail: '30 days', price: '₹5,000' },
-  { name: 'Online trainer, all workout days', detail: '30 days', price: '₹8,000' },
+  { name: 'Weekly online training', detail: '4 online trainer sessions', price: '₹3,000' },
+  { name: 'Twice-weekly online training', detail: '8 online trainer sessions', price: '₹5,000' },
+  { name: 'Online training', detail: '16 online trainer sessions', price: '₹8,000' },
   { name: 'Trainer and gym', detail: '16 trainer sessions and unlimited gym', price: '₹10,000' },
-  { name: 'Trainer, gym and nutritionist', detail: 'Includes 2 nutritionist sessions', price: '₹12,000' },
+  { name: 'Trainer, gym and nutritionist', detail: '16 in-person trainer sessions, unlimited gym and 2 nutritionist sessions', price: '₹12,000' },
 ];
 
 const addOns = [
@@ -77,10 +78,10 @@ export default function PricingPage() {
         <div className="container-custom max-w-4xl">
           <h2 className="mb-2 text-3xl font-semibold text-gray-900 dark:text-white">Free to start</h2>
           <p className="mb-6 max-w-3xl leading-relaxed text-gray-700 dark:text-gray-300">
-            Self-guided journeys in the app: everyday habits, weight management and building muscle. Set a goal, get a
-            weekly plan, log meals and workouts, and get back on track after a missed day.
+            Log meals, workouts and everyday habits for free in the app. Try the sample journeys to explore ways to
+            plan a week around your goals.
           </p>
-          <TrackedLink cta="pricing_free_journeys" href="/" className="btn-secondary inline-block">
+          <TrackedLink cta="pricing_free_journeys" href="/journeys" className="btn-secondary inline-block">
             Pick a free journey
           </TrackedLink>
         </div>
@@ -118,16 +119,20 @@ export default function PricingPage() {
             ))}
           </div>
           <ul className="mt-6 max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
-            <li>Refundable within 72 hours of purchase, even if you have used sessions.</li>
+            <li>Request a full refund to your original payment method within 72 hours of payment, even if you have used sessions. This window also starts at payment for a scheduled renewal.</li>
             <li>Gym and in-person trainers are in Gurugram only. Everywhere else, support is online at the same price.</li>
-            <li>Where your report calls for it, gym and trainer sessions start after clearance.</li>
+            <li>If your confirmed report requires clinical clearance, wait for the review outcome before starting covered gym or trainer sessions.</li>
             <li>
               Phool Gobhi is a companion, not a doctor. It does not diagnose, treat or cure anything, and it does not
               replace your doctor&apos;s advice.
             </li>
           </ul>
           <p className="mt-5 text-gray-700 dark:text-gray-300">
-            Fatty liver plans and other conditions are priced individually.{' '}
+            Fatty-liver guidance is priced individually based on the support available in your city.{' '}
+            <TrackedLink cta="pricing_request_fatty_liver_call" href="/story/book-call?plan=fatty-liver" className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300">
+              Ask about fatty-liver guidance
+            </TrackedLink>
+            {'. For other goals, '}
             <TrackedLink cta="pricing_request_call" href="/story/book-call" className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300">
               Request a plan call
             </TrackedLink>
@@ -146,10 +151,14 @@ export default function PricingPage() {
           <p className="mb-5 text-sm text-gray-600 dark:text-gray-400">For a 30-day term</p>
           <ul className="mb-6 list-disc space-y-1.5 pl-5 text-gray-700 dark:text-gray-300">
             <li>Unlimited sessions across participating Gurugram gyms.</li>
-            <li>One covered visit per gym per day.</li>
+            <li>One covered regular gym visit per gym per day, subject to available slots. Class bookings have their own terms.</li>
             <li>You renew yourself. There is no auto-debit, pause or transfer.</li>
           </ul>
-          <Link href="/gyms" className="btn-secondary inline-block">Browse participating gyms</Link>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/app" className="btn-primary inline-block">Find the membership in the app</Link>
+            <Link href="/gyms" className="btn-secondary inline-block">Browse gym listings</Link>
+          </div>
+          <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">In the app, look for Metabolic Strength Access. Check that your gym and time are covered in the app before booking. The web directory also lists separately priced sessions.</p>
         </div>
       </section>
 
@@ -181,7 +190,7 @@ export default function PricingPage() {
             </table>
           </div>
           <h3 className="mb-3 mt-8 text-xl font-semibold text-gray-900 dark:text-white">Add-ons</h3>
-          <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">Add-ons can be bought on top of an active plan.</p>
+          <p className="mb-3 text-sm text-gray-600 dark:text-gray-400">Add-ons require an eligible active plan. Eligible Metabolic Guidance plans may get a discount on four or more trainer sessions. Check the quote before paying.</p>
           <ul className="flex flex-wrap gap-3">
             {addOns.map((item) => (
               <li key={item.name} className="rounded-full border border-cream-200 bg-cream-100 px-4 py-2 text-sm font-medium text-gray-800 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-200">
@@ -200,8 +209,8 @@ export default function PricingPage() {
         <div className="container-custom max-w-3xl text-center">
           <h2 className="mb-3 text-3xl font-semibold text-gray-900 dark:text-white">Not sure which one fits?</h2>
           <p className="mx-auto mb-7 max-w-xl leading-relaxed text-gray-700 dark:text-gray-300">
-            Upload your report and tell us your city. We will suggest a starting point, and you can always begin with a
-            free journey.
+            Tell us your city and we can discuss the support available there. You can save and check your own report
+            in Health Vault and start logging for free.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <TrackedLink cta="pricing_upload_report" href="/story/upload-report" className="btn-primary inline-block">

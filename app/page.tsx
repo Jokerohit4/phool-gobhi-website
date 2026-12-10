@@ -22,13 +22,13 @@ export const metadata: Metadata = {
 const steps = [
   { day: 'Day 0', title: 'Save your report', body: 'Add your HbA1c result. It’s saved with its date, and you check every number before it counts.' },
   { day: 'Every day', title: 'Log real life', body: 'Snap the thali you actually ate and log a little strength. Missed a day? Do it today and carry on.' },
-  { day: 'Day 90', title: 'See what changed', body: 'Add your follow-up result. Gobhi lines it up against Day 0 and your logs, ready for your doctor.' },
+  { day: 'Follow-up', title: 'See what changed', body: 'When you have a follow-up, save the dated result and bring it to your doctor alongside your baseline and logs.' },
 ] as const;
 
 const concerns = [
   {
     worry: 'I don’t understand my report.',
-    answer: 'Upload it. Gobhi reads out the numbers and you check each one before it’s saved. Nothing counts until you say so.',
+    answer: 'Upload it to Health Vault. If the reading succeeds, check each number and unit before adding it to your health history.',
   },
   {
     worry: 'Do I have to give up roti?',
@@ -76,7 +76,7 @@ export default function Home() {
                     <TrackedLink cta="home_other_goals" className="hj-other-chip" href="/journeys">Not diabetes? See other goals <span aria-hidden="true">→</span></TrackedLink>
                     <p className="hj-welcome-greeting">Hi, I’m Gobhi · for prediabetes and type 2 diabetes</p>
                     <h1 id="welcome-title">{brandHeadline.first} <span>{brandHeadline.second}</span></h1>
-                    <p className="hj-welcome-description">Log the thali you actually eat and a little strength in the app. At 90 days, compare your HbA1c with Day 0 and see what changed.</p>
+                    <p className="hj-welcome-description">Log the thali you actually eat and a little strength in the app. Save your baseline and follow-up HbA1c with their dates. The comparison view is rolling out in newer app builds.</p>
                     <AppStoreLinks className="hj-store-links hj-welcome-stores" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
                     <div className="hj-welcome-links">
                       <TrackedLink cta="home_walkthrough" className="hj-welcome-app" href="/story">See the walkthrough <span aria-hidden="true">→</span></TrackedLink>
@@ -129,7 +129,7 @@ export default function Home() {
       <section id="app-download" tabIndex={-1} className="hj-app-preview" aria-labelledby="app-preview-heading">
         <div className="hj-shell hj-app-preview-layout">
           <div className="hj-app-preview-copy">
-            <h2 id="app-preview-heading">Your 90 days, all in one app.</h2>
+            <h2 id="app-preview-heading">Keep your meals, workouts and reports together.</h2>
             <p>{brandDescription}</p>
             <AppStoreLinks className="hj-store-links" androidUrl="/download/android" iosUrl={APP_STORE_URL} />
             <div className="hj-app-preview-links">
