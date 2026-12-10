@@ -71,7 +71,7 @@ export default function HowItWorksPage() {
         <div className="container-custom max-w-3xl relative z-10">
           <motion.div initial={{ y: 20 }} animate={{ y: 0 }} transition={{ duration: 0.6 }} className="text-center">
             <p className="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-4">
-              For Everyone · No Membership
+              Pay-per-session gym access
             </p>
             <h1 className="font-display text-6xl md:text-7xl mb-4">
               <PosterOutline>Book</PosterOutline> <PosterFill color="terracotta">A Session</PosterFill>
