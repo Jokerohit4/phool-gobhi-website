@@ -29,7 +29,7 @@ export default async function ReviewReportPage({ searchParams }: { searchParams:
           <Link href="/story/book-call" className="hj-text-button">Ask about a plan</Link>
           <Link href={routes.upload} className="hj-text-button">Upload a report</Link>
         </div>
-        <p className="hj-phone-note">Confirming a reading saves it to Health Vault. For guided or clinical review, complete the report review in app Guidance or ask the team how to start. If the link does not open, <Link href="/app">get the app</Link> and find your report in Guidance.</p>
+        <p className="hj-phone-note">Confirming a reading saves it to Health Vault. For guided or clinical review, complete the report review in app Guidance or ask the team how to start. If the link does not open, <Link href="/app">get the app</Link> and find your report in Guidance. Sign in to the app with the same phone number you used here, or the report will not appear.</p>
         {journey === 'diabetes' && <p className="hj-phone-note"><a href={`${scheme}://hba1c-comparison`} className="hj-text-button">Open HbA1c comparison</a> when available in your app build.</p>}
       </section>
     </div>

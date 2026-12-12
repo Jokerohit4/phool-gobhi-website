@@ -581,14 +581,14 @@ export default function HealthPlanWeek({ journey }: { journey: JourneyName }) {
         </aside>
       </div>
       <div className="hj-shell hj-ending">
-        <h2>{muscle ? 'Start your free muscle-building plan.' : liver ? 'Explore your fatty-liver plan.' : 'Start your weight journey for free.'}</h2>
-        {liver && <Link href="/contact" className="hj-button">Ask about the plan <span aria-hidden="true">↗</span></Link>}
+        <h2>{muscle ? 'Start your free muscle-building plan.' : liver ? 'Keep your liver report in one place.' : 'Start your weight journey for free.'}</h2>
+        {liver && <Link href="/contact" className="hj-button">Ask about guidance <span aria-hidden="true">↗</span></Link>}
         <JourneyDownloads />
         {!muscle && <details className="hj-addon" id={liver ? 'follow-up' : 'check-in'}>
           <summary>{liver ? 'Optional · Keep a report with your record' : 'Optional · Add a weight or waist check-in'}{addon && <span>Added</span>}</summary>
           {liver
             ? <>
-                <p>Start the plan whenever you’re ready. If you already have a liver report, keep it dated and bring the original to your next visit with your activity and meal record.</p>
+                <p>Start with the free plan whenever you’re ready; guided support is available on request. If you already have a liver report, keep it dated and bring the original to your next visit with your activity and meal record.</p>
                 <div className="hj-screen-item"><strong>Sample report note</strong><span>4 September · Abdominal ultrasound</span></div>
                 <p><a href="https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/diagnosis">How doctors assess fatty liver</a></p>
               </>
