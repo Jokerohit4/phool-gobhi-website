@@ -57,20 +57,30 @@ const plans = [
     points: ['Indian meal logging', 'Strength consistency', 'Dated blood report history'],
   },
   {
-    name: '30-Day & 90-Day Metabolic Guidance',
-    price: '₹5,000 / ₹13,000',
-    note: 'incl. GST',
+    name: '30-Day Metabolic Guidance',
+    price: '₹5,000',
+    note: 'Launch price',
+    points: [
+      'Personalised Indian nutrition guidance',
+      '4 trainer sessions during the 30-day term',
+      'Unlimited visits at participating Gurugram gyms, or online training across India',
+    ],
+  },
+  {
+    name: '90-Day Metabolic Guidance',
+    price: '₹13,000',
+    note: 'Launch price',
     points: [
       'Day-0 to Day-90 HbA1c tracking',
       'Personalised Indian nutrition guidance',
-      'Trainer sessions: in person in Gurugram, online across India',
-      'Unlimited Gurugram partner gym access',
+      '12 trainer sessions during the 90-day term',
+      'Unlimited visits at participating Gurugram gyms, or online training across India',
     ],
   },
   {
     name: 'Gurugram Metabolic Strength Pass',
-    price: '₹2,000 / 30 days',
-    note: 'incl. GST',
+    price: '₹2,000',
+    note: '30 days',
     points: ['Unlimited QR check-in access across participating Gurugram partner gyms', '1 scan per gym per day'],
   },
 ] as const;

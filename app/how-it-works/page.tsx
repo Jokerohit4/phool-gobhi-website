@@ -40,7 +40,7 @@ const STEPS = [
   {
     n: '04',
     title: 'Day 90: the follow-up',
-    body: 'When you have a follow-up HbA1c, save the result with its date. The comparison view is rolling out in newer app builds and shows how many days passed and what you logged between results. For the 90-day plan, confirm follow-up testing availability in your city before paying.',
+    body: 'When you have a follow-up HbA1c, save the result with its date. The comparison view shows how many days passed and what you logged between results. For the 90-day plan, confirm follow-up testing availability in your city before paying.',
   },
 ];
 
