@@ -1,16 +1,7 @@
-import Link from 'next/link';
 import { APP_STORE_URL } from '@/lib/appDeepLink';
 import AppStoreLinks from '@/components/AppStoreLinks';
 
-export function JourneyDownloadButtons({ buttonClass = 'hj-button' }: { buttonClass?: string }) {
-
-  return (
-    <>
-      <Link className={buttonClass} href="/download/android" aria-label="Download Phool Gobhi for Android">Download for Android</Link>
-      <a className={buttonClass} href={APP_STORE_URL} aria-label="Download Phool Gobhi for iOS on the App Store">Download for iOS</a>
-    </>
-  );
-}
+export { default as JourneyDownloadButtons } from './JourneyDownloadButtons';
 
 export default function JourneyDownloads() {
   return (
