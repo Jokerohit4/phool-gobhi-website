@@ -153,7 +153,10 @@ export default function Footer() {
           className="border-t border-gray-300 dark:border-gray-800 pt-8 origin-left"
         >
           <p className="text-center text-sm font-medium text-gray-500 dark:text-gray-600">
-            © 2026 Phool Gobhi. No shame. All rights reserved, even the florets.
+            © 2026 Brassikore Technologies Private Limited, operating as Phool Gobhi.
+          </p>
+          <p className="text-center text-sm font-medium text-gray-500 dark:text-gray-600 mt-1">
+            No shame. All rights reserved, even the florets.
           </p>
         </motion.div>
       </div>
