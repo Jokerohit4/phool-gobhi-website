@@ -191,6 +191,34 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <section className="section-padding" aria-labelledby="company-details-heading">
+        <div className="container-custom max-w-3xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
+            Company details
+          </p>
+          <h2 id="company-details-heading" className="mb-5 text-2xl font-semibold text-gray-900 dark:text-white">
+            Brassikore Technologies Private Limited
+          </h2>
+          <dl className="grid gap-x-6 gap-y-3 text-gray-700 dark:text-gray-300 sm:grid-cols-[11rem_1fr]">
+            <dt className="font-semibold text-gray-900 dark:text-white">Brand</dt>
+            <dd>Phool Gobhi</dd>
+            <dt className="font-semibold text-gray-900 dark:text-white">CIN</dt>
+            <dd>U62011UP2026PTC256007</dd>
+            <dt className="font-semibold text-gray-900 dark:text-white">Registered office</dt>
+            <dd>
+              C/O Sandya, Lata Bhawan, Azad Nagar Rustampur, Shivpuri New Colony, Gorakhpur Sadar, Gorakhpur 273016,
+              Uttar Pradesh, India
+            </dd>
+            <dt className="font-semibold text-gray-900 dark:text-white">Contact</dt>
+            <dd>
+              <a href="mailto:hello@phoolgobhi.com" className="font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300">
+                hello@phoolgobhi.com
+              </a>
+            </dd>
+          </dl>
+        </div>
+      </section>
     </div>
   );
 }
