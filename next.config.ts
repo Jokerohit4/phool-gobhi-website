@@ -1,5 +1,11 @@
 import type { NextConfig } from "next";
 
+// Optional unlisted document. Both values come from the Vercel project
+// settings, so nothing about it (path or origin) lives in the repository.
+// When either is unset, no rewrite is added.
+const privateDocPath = process.env.PRIVATE_DOC_PATH;
+const privateDocOrigin = process.env.PRIVATE_DOC_ORIGIN;
+
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
@@ -21,6 +27,9 @@ const nextConfig: NextConfig = {
         source: '/apple-app-site-association',
         destination: '/api/apple-app-site-association',
       },
+      ...(privateDocPath && privateDocOrigin
+        ? [{ source: privateDocPath, destination: `${privateDocOrigin}/deck` }]
+        : []),
     ];
   },
   async redirects() {
