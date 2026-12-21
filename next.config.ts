@@ -28,7 +28,11 @@ const nextConfig: NextConfig = {
         destination: '/api/apple-app-site-association',
       },
       ...(privateDocPath && privateDocOrigin
-        ? [{ source: privateDocPath, destination: `${privateDocOrigin}/deck` }]
+        ? [
+            { source: privateDocPath, destination: `${privateDocOrigin}/deck` },
+            // Pages that belong to the document, under the same unlisted path.
+            { source: `${privateDocPath}/:rest*`, destination: `${privateDocOrigin}/:rest*` },
+          ]
         : []),
     ];
   },
